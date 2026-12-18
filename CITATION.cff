@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "Please cite the accompanying preprint using the preferred citation below."
 type: software
-title: "The Eisenbud–Green–Harris conjecture for quadrics and for prime powers in matching characteristic"
-version: "1.0.0"
+title: "The Eisenbud–Green–Harris conjecture for equal degrees in arbitrary characteristic"
+version: "2.0.0"
 date-released: "2026-12-19"
 authors:
   - family-names: Wu
@@ -22,10 +22,11 @@ keywords:
   - complete intersections
   - lex-plus-powers ideals
   - division rings
-  - restricted Lie algebras
+  - cyclic pencils
+  - algebraic K-theory
 preferred-citation:
   type: unpublished
-  title: "The Eisenbud–Green–Harris conjecture for quadrics and for prime powers in matching characteristic"
+  title: "The Eisenbud–Green–Harris conjecture for equal degrees in arbitrary characteristic"
   authors:
     - family-names: Wu
       given-names: Peiwei
@@ -36,5 +37,5 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0009-2486-2485"
   year: 2026
   date-released: "2026-12-19"
-  version: "1.0.0"
+  version: "2.0.0"
   notes: "Preprint."

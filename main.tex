@@ -3,10 +3,10 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[unicode,hidelinks]{hyperref}
 \hypersetup{
-  pdftitle={The Eisenbud--Green--Harris conjecture for quadrics and for prime powers in matching characteristic},
+  pdftitle={The Eisenbud–Green–Harris conjecture for equal degrees in arbitrary characteristic},
   pdfauthor={Peiwei Wu and Qian Peng},
   pdfsubject={Hilbert functions of ideals containing a regular sequence},
-  pdfkeywords={complete intersections, lex-plus-powers, division rings, restricted Lie algebras}}
+  pdfkeywords={complete intersections, lex-plus-powers, division rings, cyclic pencils, K-theory}}
 \pagestyle{myheadings}
 \markright{\normalfont\small\textsc{Peiwei Wu and Qian Peng}\hfill Hilbert functions of complete intersections\hfill}
 \raggedbottom
@@ -14,154 +14,221 @@
 \widowpenalty=10000
 \clubpenalty=10000
 \numberwithin{equation}{section}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \DeclareMathOperator{\Hilb}{Hilb}
 \DeclareMathOperator{\Tor}{Tor}
-\DeclareMathOperator{\Ext}{Ext}
 \DeclareMathOperator{\Hom}{Hom}
-\DeclareMathOperator{\ad}{ad}
-\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Mat}{Mat}
 \DeclareMathOperator{\rank}{rank}
-\DeclareMathOperator{\Frac}{Frac}
-\newcommand{\bk}{\overline{k}}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\CH}{CH}
+\DeclareMathOperator{\ch}{ch}
 \newcommand{\bd}{\mathbf d}
 \newcommand{\be}{\mathbf e}
-\newcommand{\NN}{\mathbb N}
-\newcommand{\FF}{\mathbb F}
-\newcommand{\g}{\mathfrak g}
-\newcommand{\liep}{\mathfrak p}
 \newcommand{\boxset}{\mathcal B}
 \newcommand{\eps}{\varepsilon}
-\newcommand{\dual}{^{\vee}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\EGH}{\mathsf P}
+\newcommand{\SecQ}{\mathsf Q}
+\newcommand{\ci}[1]{[#1]_T}
+\newcommand{\lin}{\mathfrak l}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
 
-\title{\Large\bfseries The Eisenbud--Green--Harris conjecture for quadrics\\[2pt]
-  and for prime powers in matching characteristic}
+\title{\Large\bfseries The Eisenbud--Green--Harris conjecture\\[2pt]
+  for equal degrees in arbitrary characteristic}
 \author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
 \date{December 19, 2026}
 
 \begin{document}
 \maketitle
+
 \begin{abstract}
-We prove the Eisenbud--Green--Harris conjecture for regular sequences of
-quadrics over every field and, in characteristic $p>0$, for regular sequences
-of any common degree $p^e$. There is no restriction on the codimension or
-the number of ambient variables. In the Artinian case we construct commuting
-linear forms over a division ring whose powers vanish and whose product in
-the socle degree is nonzero. They identify two graded right vector spaces
-in a way that compares multiplication by linear forms. For quadrics the
-coefficient algebra is a graded Clifford algebra, including in characteristic
-two. For prime powers it is a quotient of an enveloping algebra; finiteness
-of a resolution is detected on central hypersurfaces. We also treat one
-smaller degree, certain powers of regular sequences, and extensions by
-sufficiently large degrees.
+We prove the Eisenbud--Green--Harris Hilbert function conjecture for
+regular sequences of any common degree $d\ge2$, in every codimension and
+over every field. The polynomial ring may have more variables than the
+length of the sequence. We construct commuting linear pencils over a
+division ring whose $d$th powers are independent generic members of a
+basepoint-free linear system. Cyclic products of distinct linear forms
+allow the construction in small characteristic. An integral calculation
+in $K$-theory on a product of projective lines forces every nonzero
+equivariant rational matrix to have full rank. Graded exact sequences
+then give a basis in which multiplication controls monomial shadows.
+For mixed degrees we reduce removal of the entire largest-degree block
+to a shadow inequality for modules with noncentral linear relations.
+We prove this inequality for separated prefixes, including equality in
+the separation condition. We do not prove the unrestricted mixed-degree
+case.
 \end{abstract}
 
 \section{Introduction}
-Let $S=k[x_1,\ldots,x_n]$ be standard graded over a field $k$. Suppose that
-$f_1,\ldots,f_r$ is a homogeneous regular sequence, with
-$1\le d_1\le\cdots\le d_r$ and $d_i=\deg f_i$. The Hilbert function
-conjecture of Eisenbud, Green and Harris \cite{EGH93,EGH96} asks whether,
-for every homogeneous $I\supseteq(f_1,\ldots,f_r)$, there is a homogeneous
-$J\supseteq(x_1^{d_1},\ldots,x_r^{d_r})$ with
+Let $k$ be a field and $S=k[x_1,\ldots,x_q]$ a standard graded polynomial
+ring. Fix a homogeneous regular sequence $f_1,\ldots,f_n$ with
+$1\le n\le q$ and degrees $d_1\le\cdots\le d_n$. The Hilbert function
+conjecture of Eisenbud, Green and Harris \cite{EGH93,EGH96} asks whether
+every homogeneous ideal $I\supseteq(f_1,\ldots,f_n)$ admits a homogeneous
+ideal $J\supseteq(x_1^{d_1},\ldots,x_n^{d_n})$ with
 \[
-              \dim_k(S/I)_t=\dim_k(S/J)_t\qquad(t\ge0).
+             \dim_k(S/I)_t=\dim_k(S/J)_t\qquad(t\ge0).
 \]
-We call this assertion for the given sequence \emph{EGH}. One may require
-$J$ to be \emph{lex-plus-powers}: modulo the indicated powers, its monomials
-in each degree form an initial segment in descending lexicographic order,
-$x_1>\cdots>x_n$.
+We write $\EGH(\bd)$ for this assertion for all sequences of the indicated
+degrees, over every field and in every ambient dimension $q\ge n$.
+One can require $J$ to be \emph{lex-plus-powers}: after the multiples of
+the powers are discarded, its monomials in each degree form an initial
+segment in descending lexicographic order, $x_1>\cdots>x_q$.
 
-\begin{theorem}\label{thm:main}
-Let $1\le r\le n$. EGH holds for every homogeneous regular sequence of
-length $r$ and common degree $q$ in either of the following cases:
+Write $d^{[r]}$ for a list of $r$ copies of $d$, not a power. Call a
+nondecreasing list $\be=(e_1,\ldots,e_m)$, with $e_i\ge2$, \emph{separated} if
+\begin{equation}\label{eq:separated}
+                 e_j\ge\sum_{i<j}(e_i-1)\qquad(1\le j\le m).
+\end{equation}
+The empty list is separated.
+
+\begin{mainthm}[Equal degrees and a constant suffix]\label{thm:A}
+For every $n\ge1$ and $q\ge n$, EGH holds when $d_1=\cdots=d_n=d\ge2$.
+That is, $\EGH(d^{[n]})$ holds over every field, including characteristic
+zero, with no restriction on the number $q-n$ of extra variables.
+
+More generally, $\EGH(\be,d^{[r]})$ holds for every separated prefix
+$\be$ with all $e_i\le d$ and every $r\ge1$. The comparison ideals can
+be taken lex-plus-powers.
+\end{mainthm}
+
+This includes $(a,d^{[r]})$, $(a,b,d^{[r]})$ and $(2,b,c,d^{[r]})$ in
+nondecreasing order: in the last example the third threshold is $b$.
+No separation is required at the transition to the constant suffix.
+
+\paragraph{The coefficient problem.}
+In the Artinian case $q=n$ we seek linear forms over a division ring, not
+a change of coordinates over $k$. Polynomial variables remain central.
+A linear system $F\subseteq S_d$ is basepoint-free if its members have no
+common projective zero over the algebraic closure.
+
+\begin{mainthm}[Cyclic coefficient algebras]\label{thm:B}
+Let $F\subseteq S_d$ be basepoint-free, $d\ge2$, and $r\ge1$. There exist
+a division ring $D$, a field $k\subseteq L\subseteq Z(D)$, and pairwise
+commuting linear pencils
+\[
+ Y_\nu=\sum_{i=1}^q x_i b_{i\nu}\in D[x_1,\ldots,x_q],\qquad
+ Y_\nu^d=h_\nu\in F\otimes_k L\qquad(1\le\nu\le r)
+\]
+such that the coordinates of the $h_\nu$ in a fixed $k$-basis of $F$ are
+jointly algebraically independent over $k$.
+\end{mainthm}
+
+The word cyclic refers to the construction of the pencils. We do not
+prescribe a cyclic central division algebra of degree $d$ over $k$.
+The rational matrices used to construct $D$ have size $d^{Nr}$, where
+$N$ is the number of cyclic blocks in each pencil. Merely constructing
+matrices with the displayed powers would not give division.
+
+\paragraph{The residual problem.}
+For a box of exponent bounds $0\le\alpha_i<e_i$, write
+$L_{\be,t}(u)$ for the number of distinct allowed increments of the
+first $u$ degree-$t$ monomials in descending lexicographic order.
+On a graded space with central variables let $\lin U=\sum_i x_iU$.
+The following definition allows division rings of arbitrary dimension
+over their center.
+
+Let $L\subseteq Z(D)$ be a field, $P=D[x_1,\ldots,x_{m+\ell}]$,
+$g_i\in L[x]$ of degrees $e_i$, and $Y_1,\ldots,Y_\ell\in P_1$ pairwise
+commuting. Suppose that, for integers $p_j\ge1$,
+\begin{equation}\label{eq:centraldata}
+ h_j=Y_j^{p_j}\in L[x],\qquad
+ g_1,\ldots,g_m,h_1,\ldots,h_\ell
+ \text{ form a regular sequence in }L[x].
+\end{equation}
+The $p_j$ need not be prime powers. The \emph{central-power sections} on
+the two sides are
+\begin{equation}\label{eq:sections}
+ V=P\Big/\Big(\sum_i g_iP+\sum_jY_jP\Big),\qquad
+ V^{\mathrm l}=P\Big/\Big(\sum_i Pg_i+\sum_jPY_j\Big).
+\end{equation}
+These are a right and a left module, respectively, not in general rings.
+Write $\SecQ(\be)$ for the following assertion for \emph{all} such data,
+including $\ell=0$:
+\begin{equation}\label{eq:Q}
+       \dim_D\lin U\ \ge\ L_{\be,t}(\dim_D U)
+       \qquad\text{for all right subspaces }U\subseteq V_t,\quad t\ge0.
+\end{equation}
+The left assertion is equivalent by passage to the opposite division ring.
+
+\begin{mainthm}[Largest-block removal and separated sections]\label{thm:C}
+\leavevmode
 \begin{enumerate}
-\item\label{case:quad} $q=2$ and $k$ is arbitrary, including fields of characteristic two;
-\item\label{case:prime} $\operatorname{char}k=p>0$ and $q=p^e$ with $e\ge1$.
+\item If $e_i<d$ for all $i$ and $r\ge1$, then
+$\SecQ(\be)\Longrightarrow\EGH(\be,d^{[r]})$. In the full case it suffices
+to have \eqref{eq:Q} for the section constructed from the degree-$d$ part
+of the defining ideal.
+\item If $\be$ satisfies \eqref{eq:separated}, then $\SecQ(\be)$ holds,
+on both sides, including every equality case in \eqref{eq:separated}.
 \end{enumerate}
-In both cases the comparison ideal can be taken lex-plus-powers.
-\end{theorem}
+\end{mainthm}
 
-The conclusion concerns all ideals containing the sequence, with no
-restriction on their additional generators. We will also prove EGH for
-degrees $(b,q,\ldots,q)$, $1\le b\le q$, and for certain sequences
-$g_1^{m_1},\ldots,g_r^{m_r}$ with $\deg g_i=q$. The latter assertion
-requires actual powers, not just the numbers $qm_i$. To any of these
-families one can append arbitrary regular forms successively, each of degree
-at least the sum of the preceding degrees minus the number of preceding
-forms, in nondecreasing order. See Section~\ref{sec:mixed} for precise
-hypotheses. We do not prove EGH for unrestricted degree sequences.
+The premise in the first part is \emph{not} $\EGH(\be)$. Relations in
+\eqref{eq:sections} on the degree-zero generator do not give scalar
+substitution rules on arbitrary vectors. General mixed degree sequences
+remain open in this approach. Section~\ref{sec:limits} isolates the
+uncontrolled degrees and gives an obstruction to prescribing separate
+nilpotence exponents directly.
 
-\paragraph{Background.}
-The quadratic problem already occurs in \cite{EGH93}. For the passage
-between Artinian and partial sequences, and for the range of rapidly
-increasing degrees, see Caviglia--Maclagan \cite{CM} and
-Caviglia--De Stefani \cite{CDS}. For five quadrics see
-\cite{GH} and the proof in \cite[Theorem~4.14]{CDSS}.
-Abedelfatah \cite{Ab} treats, in particular, quadratic almost complete
-intersections in six variables. The preprints \cite{DC,LPP} state results
-for arbitrary degrees in characteristic zero. In particular, the use of
-commuting forms with division-ring coefficients has a precedent in
-\cite{DC}. Our concern is a construction that works uniformly for the
-quadratic case and a second construction specific to positive
-characteristic. We use neither of the characteristic-zero results.
+\paragraph{Context.}
+For reduction to the Artinian problem and the fast-growth condition see
+Caviglia--Maclagan \cite{CM} and Caviglia--De Stefani \cite{CDS}.
+For quadratic results and background see \cite{GH,CDSS,Ab}.
+Commuting forms with division coefficients occur in \cite{DC}; see also
+\cite{LPP} for a stronger Betti-number question. A preprint of Chi
+\cite{Chi} announces results for arbitrary degrees via triangular
+relations over a central division algebra. We do not use or assess those
+claims. Our assertions concern Hilbert functions, and the scope of the
+mixed-degree conclusion here is that of Theorem~\ref{thm:C} and the
+extensions in Section~\ref{sec:extensions}.
 
-\paragraph{Idea of the proof.}
-For $r=n$ put $A=S/(f_1,\ldots,f_n)$ and
-$B=k[y_1,\ldots,y_n]/(y_1^q,\ldots,y_n^q)$. A change of variables
-identifying $B$ with $A$ is generally impossible. Instead we seek commuting
-$Y_i\in A_1\otimes_k D$, for a division ring $D$ with $k\subseteq Z(D)$,
-such that
-\[
-        Y_i^q=0,\qquad \prod_{i=1}^nY_i^{q-1}\ne0.
-\]
-These conditions make $y^\alpha c\mapsto Y^\alpha c$ an isomorphism of
-graded \emph{right} $D$-spaces. The left action of each $Y_i$ carries
-$U\otimes_kD$ into $(A_1U)\otimes_kD$. Thus a lower bound on the size of
-a monomial shadow in $B$ becomes a lower bound on $\dim_k A_1U$.
-
-The essential ring-theoretic issue is to make the columns of coefficients
-commute without sacrificing division. We first take ordinary tensor powers
-of a graded algebra finite free over a central polynomial ring. A finite
-resolution of the trivial module forces every nonzero homogeneous principal
-ideal to have full central rank. Only then do we pass to fractions.
-Sections~\ref{sec:box} and~\ref{sec:transfer} give these reductions.
-Section~\ref{sec:quadrics} proves the quadratic case by transposing the
-finite strands of a Tate resolution. Sections~\ref{sec:homology}
-and~\ref{sec:prime} use a different resolution and the restricted Lie
-operations in a tensor algebra. Section~\ref{sec:slicing} concludes the
-proof for arbitrary $r$. In particular, the quadratic proof does not
-require the Lie-theoretic argument.
+\paragraph{Structure of the proof.}
+Sections~\ref{sec:incidence}--\ref{sec:pencils} prove Theorem~\ref{thm:B}.
+Rather than polarize a $d$th power, we sum products of $d$ different linear
+forms. A family of subspaces equivariant under changes of frames and cyclic
+rotations has generic rank divisible by the full matrix size. The integral
+lift in $K$-theory is used \emph{only for this rank statement}. In
+Section~\ref{sec:graded}, graded exact sequences and homogeneous bases
+give the equal-degree assertion independently of the section inequality.
+Sections~\ref{sec:layers}--\ref{sec:induction} prove Theorem~\ref{thm:C}
+and finish Theorem~\ref{thm:A}. The finite checks of
+Section~\ref{sec:checks} are not inputs to any proof.
 
 \section{Shadows and Hilbert functions}\label{sec:box}
-For the rest of the paper all unspecified tensor products and dimensions
-are over $k$. Write
-\[
- A=S/(f_1,\ldots,f_r),\qquad
- B=k[y_1,\ldots,y_n]/(y_1^{d_1},\ldots,y_r^{d_r}).
-\]
-Multiplication by a regular form $f$ of degree $d$ on a graded ring $R$
-gives $0\to R(-d)\xrightarrow{f}R\to R/(f)\to0$. Consequently
+Write $A=S/(f_1,\ldots,f_n)$ and
+$B=k[y_1,\ldots,y_q]/(y_1^{d_1},\ldots,y_n^{d_n})$. For $a\ge1$ set
+$\ci a=1+T+\cdots+T^{a-1}$. The short exact sequence for multiplication
+by each successive regular form gives
 \begin{equation}\label{eq:hilbert}
- \Hilb_A(z)=\Hilb_B(z)=H(z)=
- \frac{\prod_{i=1}^r(1+z+\cdots+z^{d_i-1})}{(1-z)^{n-r}},
- \qquad H_t=[z^t]H(z).
+ \Hilb_A(T)=\Hilb_B(T)=\frac{\prod_{i=1}^n\ci{d_i}}{(1-T)^{q-n}},
+ \qquad H_t=\dim_k B_t.
 \end{equation}
-Let $\boxset_t$ be the set of standard monomials of $B_t$, the degree-$t$
-layer of the box. Its exponent bounds are $a_i=d_i-1$ for $i\le r$ and
-$a_i=\infty$ otherwise. Let $P_t(h)$ consist of the first $h$ members
-in descending lexicographic order, with $y_1>\cdots>y_n$. For
-$M\subseteq\boxset_t$ set
+Let $\boxset_t$ be the monomials of $B_t$, with upper exponent bounds
+$a_i=d_i-1$ for $i\le n$, $a_i=\infty$ otherwise. Write $P_t(u)$ for
+the first $u$ of these in descending lex order, $y_1>\cdots>y_q$, and put
 \[
- \partial M=\{y_i m:m\in M,\ 1\le i\le n\}\cap\boxset_{t+1},
- \qquad L_t(h)=|\partial P_t(h)|.
+  \partial M=\{y_i v:v\in M,\ 1\le i\le q\}\cap\boxset_{t+1},
+  \qquad L_t(u)=|\partial P_t(u)|.
 \]
-We add a superscript $\bd$ to $H_t$ and $L_t$ when comparing boxes.
+We subscript $L$ by the list of bounds on the powers when needed, including
+$\infty$ for unbounded coordinates. The empty box of variables has just the
+unit in degree zero. Empty layers and subspaces have shadow size zero.
 
-We include a compression proof of the box theorem; compare the approach
-to lex ideals in \cite{MP}.
+We recall the compression argument, since the same union of nested
+segments will be used for modules. Compare \cite{MP}.
 
 \begin{lemma}[Clements--Lindstr\"om {\cite{CL}}]\label{lem:CL}
 The shadow of a prefix is a prefix, and $|\partial M|\ge L_t(|M|)$.
@@ -184,7 +251,7 @@ Losing both requires at least two runs. Thus the minimum is $|E|+1$ if
 $t<a_1$ and $|E|$ otherwise, attained at the right end. The empty and full
 sets need no comparison.
 
-Suppose $n\ge3$. Among minimizers of the prescribed size choose the
+Suppose $q\ge3$. Among minimizers of the prescribed size choose the
 lexicographically earliest set $M$ (compare the sorted lists of its
 monomials). For any one coordinate, replace each slice of fixed exponent
 by a prefix in the remaining variables. The shadow in slice $j$ is the
@@ -198,22 +265,22 @@ membership: a third coordinate stays fixed.
 If $M$ is not a prefix, let $u$ be its first missing monomial and $v$ its
 last member, so $u>v$. Write $u_i,v_i$ for their exponents. They differ
 in every coordinate by the slice property, and $u_1>v_1$. We claim
-$u_n>0$. Otherwise redistribute all $v_n$ units to coordinates
-$n-1,\ldots,1$, filling available places in that order. There is room since
-$u_n=0$. The resulting member $w$ has
+$u_q>0$. Otherwise redistribute all $v_q$ units to coordinates
+$q-1,\ldots,1$, filling available places in that order. There is room since
+$u_q=0$. The resulting member $w$ has
 \[
- w_n=0,\qquad w_1=\max\{v_1,t-\textstyle\sum_{i=2}^{n-1}a_i\}\le u_1.
+ w_q=0,\qquad w_1=\max\{v_1,t-\textstyle\sum_{i=2}^{q-1}a_i\}\le u_1.
 \]
 Equality forces all intermediate coordinates of both $u$ and $w$ to be
 full, so $w=u$. Strict inequality contradicts the prefix property in the
 last slice of exponent zero. This proves the claim using only the slice
 property. Apply it also to the set of exponent complements of the missing
 monomials. This set has the same slice property, and its first missing
-monomial is the complement of $v$. Hence $v_n<a_n$.
+monomial is the complement of $v$. Hence $v_q<a_q$.
 
-Deleting $v$ loses $y_n v$ from the shadow, since all its other divisors
+Deleting $v$ loses $y_q v$ from the shadow, since all its other divisors
 of degree $t$ are later than $v$. Inserting $u$ adds at most one monomial:
-for $i<n$ every allowed $y_i u$ has the earlier divisor $y_i u/y_n$, still
+for $i<q$ every allowed $y_i u$ has the earlier divisor $y_i u/y_q$, still
 in the set. This gives an earlier set with no larger shadow, a contradiction.
 \end{proof}
 
@@ -254,635 +321,24 @@ of the same dimensions, so Lemma~\ref{lem:pivots} with $D=k$ gives the
 bound. This also proves that any comparison ideal can be recompressed.
 \end{proof}
 
-\subsection{Complementary degrees}\label{sec:duality}
-Suppose $r=n$ and put $s=\sum_i(d_i-1)$. Then $H_s=1$ and $A_{>s}=0$.
-The socle of $A$ is $A_s$: indeed $\Tor_n^S(k,A)$ computed on the
-Koszul complex of the variables is the socle shifted by $n$, and computed
-on the Koszul resolution of $A$ it is $k(-\sum_i d_i)$. Here Koszul
-exactness for a regular sequence follows by adjoining one form at a time
-as the mapping cone of its injective action on the preceding quotient.
-Every nonzero homogeneous element has a nonzero monomial multiple in the
-socle, by maximality of the degree of such a multiple. Hence the pairings
-$A_t\times A_{s-t}\to A_s$ are perfect.
+\subsection{Field extensions and extra variables}
+Regularity, the dimensions of homogeneous pieces and the dimensions of
+multiplication images are preserved by a field extension. The exponents of
+a monomial comparison ideal over the extension define the same comparison
+over $k$. In particular we may pass to an algebraic closure without any
+descent of the coefficient algebra. Linear members of the regular sequence
+can be put first and eliminated; in the comparison one restores their
+variables as generators. Henceforth all original degrees are at least two.
 
-For $0\le t<s$, let $j=s-t-1$. The largest subspace $W\subseteq A_j$
-with $UW=0$ is the orthogonal complement of $A_1U$: use the perfect
-pairing of $A_{s-1}$ with $A_1$ on each product $uw$. On the box side,
-for $0\le a\le H_t$ and $0\le b\le H_{t+1}$,
-\begin{equation}\label{eq:dual}
- b\le H_{t+1}-L_t(a)\quad\Longleftrightarrow\quad a\le H_t-L_j(b).
-\end{equation}
-Indeed the left side says there is no edge from the first $a$ monomials
-of degree $t$ to the last $b$ of degree $t+1$. Taking exponent complements
-reverses lex order and the edges, giving the right side. Thus a violation
-of \eqref{eq:shadow} by $U$ in degree $t$ gives one by $W$ in degree $j$,
-since $A_1W$ is orthogonal to $U$. It suffices to treat $t\le(s-1)/2$.
-At and above $s$ the inequality is automatic.
-
-\section{Division coefficients}\label{sec:transfer}
-In this section $r=n$. Give the coefficient division ring degree zero
-in every extension of a polynomial grading.
-
-\begin{lemma}[Transfer]\label{lem:transfer}
-Suppose $k\subseteq Z(D)$ for a division ring $D$ and that elements
-$Y_i=\sum_j x_j e_{ji}$ of $A_1\otimes D$ commute pairwise and satisfy
-\[
-      Y_i^{d_i}=0,\qquad Y_1^{d_1-1}\cdots Y_n^{d_n-1}\ne0.
-\]
-Then \eqref{eq:shadow} holds in every degree.
-\end{lemma}
-\begin{proof}
-Left multiplication by the $Y_i$ defines a left $B$-action commuting with
-right scalars. Thus
-\begin{equation}\label{eq:theta}
- \Theta:B\otimes D\longrightarrow A\otimes D,
- \qquad y^\alpha c\longmapsto Y^\alpha c
-\end{equation}
-is a graded $(B,D)$-bimodule map, not in general an algebra map over $D$.
-If the kernel is nonzero, a maximal nonzero monomial multiple of a kernel
-vector is killed by all the $y_i$. Multiplication by $y_i$ is injective on
-the surviving monomial positions, so this vector is necessarily
-$y_1^{d_1-1}\cdots y_n^{d_n-1}c$ with $c\ne0$. Its image is nonzero
-because $c$ is invertible. This contradiction proves injectivity; equality
-of graded right dimensions by \eqref{eq:hilbert} proves surjectivity.
-
-Put $V=\Theta^{-1}(U\otimes D)$. We have $\dim_D V=\dim U$, and
-\[
- \Theta\Big(\sum_i y_iV\Big)=\sum_iY_i(U\otimes D)
-       \subseteq (A_1U)\otimes D,
-\]
-since $Y_i(u\otimes c)=\sum_j x_j u\otimes e_{ji}c$.
-Taking right dimensions and applying Lemma~\ref{lem:pivots} finishes the proof.
-\end{proof}
-
-The rank here cannot be replaced by unrestricted block dimension. For
-instance in the squarefree box on four variables the four-dimensional
-space $B_1\otimes k v\subset B_1\otimes k^4$ for $v\ne0$ has shadow
-dimension six, whereas $4L_1(1)=12$.
-
-\begin{lemma}[Central rank]\label{lem:rank}
-Let $C=\bigoplus_{i\ge0} C_i$ be a graded algebra with $C_0=k$, finite
-free over a central polynomial subring $Z$ on finitely many homogeneous
-generators of positive degree. Suppose the trivial module $k$ admits a
-finite resolution by finite free $C$-modules on one side. For every
-$m\ge1$ the ordinary tensor power $R=C^{\otimes m}$ embeds in the
-division ring
-\[
-              R\otimes_{Z^{\otimes m}}\Frac(Z^{\otimes m}).
-\]
-\end{lemma}
-\begin{proof}
-First take $m=1$ and a finite left resolution of $k$. The algebra is
-Noetherian on both sides by module finiteness. A finite graded right
-module has a minimal graded free resolution with finite terms: successively
-lift homogeneous bases modulo $C_+=\bigoplus_{i>0}C_i$, using boundedness
-below for generation. Its differentials vanish on tensoring with $k$.
-Since $\Tor_i^C(-,k)$ can also be computed with the given left resolution,
-all these minimal resolutions terminate.
-
-For homogeneous $0\ne c\in C$ apply this to $cC$. If the free ranks are
-$b_i$ and $N=\rank_Z C$, exact central localization gives
-\[
-          0<\rank_Z(cC)=N\sum_i(-1)^i b_i\le N.
-\]
-The strict inequality uses $Z$-torsion-freeness. Thus the rank is $N$;
-the kernel of left multiplication $C\to cC$ is torsion-free of rank
-zero, hence zero. For a right resolution of $k$ use $Cc$ and right
-multiplication instead. Highest nonzero homogeneous parts now rule out
-arbitrary zero divisors. Localization is injective and remains a domain.
-In a finite-dimensional domain over a central field, left and right
-multiplication by any nonzero element are bijective, giving division.
-
-For general $m$ the total grading is connected and tensor bases give
-freeness over the polynomial ring in disjoint sets of central variables.
-Tensor the resolutions over $k$ and totalize; exactness follows by the
-K\"unneth formula over a field. Signs occur in the differential, not in
-the multiplication between factors. Apply the preceding argument to $R$
-itself. We have not tensorized division rings over a common fraction field.
-\end{proof}
-
-\begin{proposition}[One column suffices]\label{prop:column}
-Let all $d_i=q\ge2$. Suppose $C$ satisfies Lemma~\ref{lem:rank}, and
-$e_1,\ldots,e_n\in C$ satisfy
-\begin{equation}\label{eq:power}
-      \Big(\sum_j x_j e_j\Big)^q=\sum_b f_b(x) z_b
-                  \quad\text{in }S\otimes C
-\end{equation}
-for some $z_b\in C$. If the words of length $q-1$ in the $e_j$ are
-linearly independent over $k$, then \eqref{eq:shadow} holds.
-\end{proposition}
-\begin{proof}
-Use $n$ copies of $C$ in Lemma~\ref{lem:rank}, writing $e_{ji},z_{bi}$
-for the elements in copy $i$. The columns $Y_i=\sum_j x_j e_{ji}$ commute,
-and $Y_i^q=\sum_b f_b z_{bi}$ vanishes modulo $(f_1,\ldots,f_n)$.
-Write $Y_i^{q-1}=\sum_{|\alpha|=q-1}x^\alpha E_{\alpha,i}$.
-Each $E_{\alpha,i}$ is the sum of the distinct words of content $\alpha$;
-their supports are disjoint within a column. The products
-$\prod_i E_{\alpha_i,i}$ are independent over $k$ by the tensor product
-and remain so by injective localization. Independence over the center of
-the division ring is not needed.
-
-Since $A_{n(q-1)}\ne0$, some monomial of degree $n(q-1)$ survives. Split
-it into $n$ blocks of length $q-1$. The corresponding product of the $E$'s
-has this nonzero coefficient in $\prod_iY_i^{q-1}$. Tensoring over $k$
-with $A$ preserves injectivity. No multinomial coefficient enters, even
-when several splittings give the same monomial. Apply Lemma~\ref{lem:transfer}.
-\end{proof}
-
-\section{Quadrics over an arbitrary field}\label{sec:quadrics}
-Let $f_1,\ldots,f_n$ be a regular sequence of quadrics. Choose coefficients
-$c_{bj\ell}$ such that
-\[
-       f_b=\sum_j x_j\ell_{bj},\qquad
-       \ell_{bj}=\sum_{\ell}c_{bj\ell}x_\ell.
-\]
-One can take $c_{bj\ell}=0$ for $j>\ell$; no division by two is involved.
-Over $Z=k[z_1,\ldots,z_n]$, with $\deg z_b=2$, define the graded Clifford
-algebra $C$ by generators $e_j$ of degree one and relations
-\begin{equation}\label{eq:clifford}
- e_j^2=\sum_b c_{bjj}z_b,\qquad
- e_je_\ell+e_\ell e_j=\sum_b(c_{bj\ell}+c_{b\ell j})z_b\quad(j<\ell).
-\end{equation}
-The $z_b$ are central. Expansion gives \eqref{eq:power} for $q=2$.
-It matters in characteristic two that the squares are imposed separately.
-Ordering descending pairs and eliminating repeated adjacent letters shows,
-by induction on length and then inversions, that the strictly increasing
-words span over $Z$. We prove independence and the resolution required
-by Lemma~\ref{lem:rank} together.
-
-\subsection{The linear resolution over the complete intersection}
-Write $\Lambda=\bigwedge_k(\xi_1,\ldots,\xi_n)$ and let $\Gamma(\tau)$
-denote the divided-power space with basis
-$\tau^{(\alpha)}=\prod_b\tau_b^{(\alpha_b)}$, $\alpha\in\NN^n$,
-where $\NN$ includes zero. Write $P_b$ for lowering the $b$th index by one,
-giving zero at index zero. Each $\xi_j$ has homological and internal
-degree one, and $\tau^{(\alpha)}$ has both degrees $2|\alpha|$.
-Consider the Tate complex \cite{Tate}
-\begin{equation}\label{eq:tate}
- \mathcal T=A\otimes\Lambda\otimes\Gamma(\tau),\qquad
- d=\sum_j x_j\iota_j+\sum_b\eps_{w_b}P_b,
- \qquad w_b=\sum_j\ell_{bj}\xi_j.
-\end{equation}
-Here $\iota_j$ is contraction by the dual of $\xi_j$, and $\eps_w$ is
-exterior multiplication on the left. The Koszul differential sends $w_b$
-to $f_b=0$ in $A$. Exterior multiplication operators anticommute and each
-squares to zero, also in characteristic two. Thus $d^2=0$. In particular
-$d\tau_b^{(h)}=w_b\tau_b^{(h-1)}$ for $h>0$, without a factor $h$.
-
-Filter by $|\alpha|$. The first homology calculation is that of the Koszul
-complex $K_A(x)$. To identify the generators, augment either factor of
-\[
-                  K_S(f)\otimes_S K_S(x).
-\]
-Both augmentations are quasi-isomorphisms, since the two Koszul complexes
-resolve $A$ and $k$ and are bounded free. The difference of the $b$th
-generator of $K_S(f)$ and $\sum_j\ell_{bj}\xi_j$ is a cycle in this total
-complex. It maps to that generator in $K_S(f)\otimes_S k$ and to $-w_b$
-in $K_A(x)$. Consequently the Koszul homology is exterior on the classes
-$[w_b]$. The next differential gives the tensor product of the elementary
-complexes pairing $\tau_b^{(h)}$ with $[w_b]\tau_b^{(h-1)}$ for $h>0$.
-Only the unit survives. The filtration is finite in each internal degree,
-so \eqref{eq:tate} resolves $k$, with linear entries throughout.
-
-\subsection{Transposing the strands}
-Use the ordered exterior basis and its dual; write $(-)\dual$ for the
-ordinary vector-space dual of a finite-dimensional space. The graded dual
-of the exterior and divided-power factor is $\Lambda\dual\otimes Z$,
-identifying the dual of $\tau^{(\alpha)}$ with $z^\alpha$. In particular
-$P_b$ transposes to multiplication by $z_b$. The coefficient of $x_j$ in
-$d$ and its transpose are respectively
-\[
-   \iota_j+\sum_{b,\ell} c_{b\ell j}\eps_{\xi_\ell}P_b,
-   \qquad E_j=\eps_j+\sum_{b,\ell}c_{b\ell j}z_b\iota_\ell,
-\]
-where on the dual exterior space creation and contraction refer to the dual
-basis. The relations $\iota_\ell\eps_j+\eps_j\iota_\ell=\delta_{\ell j}$,
-together with the exterior relations, give precisely \eqref{eq:clifford}
-for the $E_j$. This defines a representation of $C$. For strictly increasing
-indices, $E_{j_1}\cdots E_{j_h}1$ is the corresponding exterior word plus
-terms of smaller exterior degree. The transition matrix over $Z$ is
-unitriangular. Thus evaluation $c\mapsto c\cdot1$ identifies $C$ with
-$\Lambda\dual\otimes Z$ as graded $Z$-modules, and $E_j$ corresponds to
-\emph{left} multiplication by $e_j$. This proves in particular that $Z$
-embeds and that the central rank is $2^n$.
-
-For $\mu_j:A_{i-1}\to A_i$ multiplication by $x_j$, consider the complex
-of free \emph{right} $C$-modules with terms and maps
-\begin{equation}\label{eq:rightres}
- F_i=A_i\dual\otimes C(-i),\qquad
- F_i\longrightarrow F_{i-1},\quad
- \phi\otimes c\longmapsto\sum_j\mu_j\dual(\phi)\otimes e_j c,
-\end{equation}
-augmented by $F_0=C\to k$. In internal degree $m$, $F_i$ has coefficient
-space $C_{m-i}$, dual to the exterior and divided-power part of homological
-degree $m-i$ in \eqref{eq:tate}. Hence this strand is the transpose of
-the finite degree-$m$ strand of \eqref{eq:tate}, with indices reversed,
-including the augmentation at $m=0$. This proves exactness. Since $A_i=0$
-for $i>n$, the resolution is finite.
-
-The one-letter words are independent and the hypotheses of
-Proposition~\ref{prop:column} now hold. The $n$-fold coefficient algebra
-has rank $2^{n^2}$ over its central polynomial subring before localization.
-This proves Theorem~\ref{thm:main}\,\eqref{case:quad} when $r=n$.
-
-\section{Central relations and finite resolutions}\label{sec:homology}
-We next give the homological argument for positive characteristic. The
-point is to pass from one relation at a time to their simultaneous quotient.
-We separate that step from the Lie algebra calculation. Resolutions in
-this section are of \emph{left} modules, and differentials lower homological
-degree by one. Bars on maps of free resolutions denote reduction by the
-augmentation.
-
-\subsection{A hypersurface test}
-Let $T$ be an augmented $k$-algebra, let $F\to k$ be a bounded resolution
-by finite free left $T$-modules, and let $g_1,\ldots,g_c$ be a central
-regular sequence in the augmentation ideal. Write $C=T/(g_1,\ldots,g_c)$.
-The following construction uses higher homotopies in the sense of
-Shamash \cite{Shamash}; we include its proof to specify the side conventions
-and the behavior at a point of the parameter space.
-
-\begin{lemma}\label{lem:centraltest}
-Suppose $k$ is algebraically closed. For every $0\ne\lambda\in k^c$ suppose
-that $g_\lambda=\sum_i\lambda_i g_i$ is regular on $T$ and
-\begin{equation}\label{eq:hypoth}
-                \Ext^j_{T/(g_\lambda)}(k,k)=0\qquad(j\gg0).
-\end{equation}
-Then $\bigoplus_{j\ge0}\Ext^j_C(k,k)$ is finite-dimensional over $k$.
-\end{lemma}
-\begin{proof}
-The assertion for $c=0$ is immediate. For $c>0$, we give the argument in
-four steps. No uniform bound in \eqref{eq:hypoth} is assumed.
-
-\smallskip\noindent\emph{Higher homotopies.}
-Write $d$ for the differential of $F$ and $R_g$ for multiplication by a
-central $g$. Choose $T$-linear maps $s_\alpha$ of homological degree
-$2|\alpha|-1$, $\alpha\in\NN^c$, such that $s_0=d$ and
-\begin{equation}\label{eq:higher}
-    \sum_{\beta+\gamma=\alpha}s_\beta s_\gamma=
-       \begin{cases}R_{g_i}&\alpha=\be_i,\\0&\text{otherwise},\end{cases}
-\end{equation}
-where $\be_i$ is the $i$th unit vector. The first homotopies exist since
-$g_i$ acts as zero on $k$. More explicitly, the endomorphism complex with
-differential $u\mapsto du-(-1)^{\deg u}ud$ maps quasi-isomorphically to
-$\Hom_T(F,k)$ by postcomposition with the augmentation: $F$ is bounded
-free. Thus positive homological shifts have zero homology, and degree-zero
-cycles acting trivially on $k$ are boundaries.
-
-Suppose the maps are chosen through order $h-1$, $h>1$. Form
-$S_{<h}=\sum_{|\alpha|<h}s_\alpha t^\alpha$ in commuting formal variables.
-The order-$h$ coefficients of $S_{<h}^2$ commute with $d$: compare that
-order in $S_{<h}S_{<h}^2=S_{<h}^2S_{<h}$, using centrality of the known
-linear coefficients of the square. These obstructions have even shift
-$2h-2>0$. Taking homotopies for their negatives gives \eqref{eq:higher}
-at order $h$. Boundedness forces all sufficiently high maps to vanish.
-
-\smallskip\noindent\emph{The resolution.}
-For any choice satisfying \eqref{eq:higher}, put
-\begin{equation}\label{eq:shamash}
- \mathcal G=(C\otimes_T F)\otimes\Gamma(u_1,\ldots,u_c),\qquad
- \delta(v u^{(\nu)})=\sum_{\alpha\le\nu}s_\alpha(v)u^{(\nu-\alpha)},
-\end{equation}
-where $u^{(\nu)}$ has homological degree $2|\nu|$ and maps are reduced to
-$C$. The square is zero by \eqref{eq:higher}. The filtration by $|\nu|$
-first gives $H(C\otimes_T F)\otimes\Gamma(u)$. We identify both the first
-factor and the operations induced by $s_{\be_i}$.
-
-Let $K$ be the \emph{right} Koszul complex of $T$ on the central sequence,
-with exterior generators $\eta_i$. It resolves $C$ by the successive cone
-argument. The two augmentations give quasi-isomorphisms
-\[
-       C\otimes_T F\ \longleftarrow\ K\otimes_T F
-                    \ \longrightarrow\ K\otimes_T k.
-\]
-On the middle total complex the degree-one map
-\[
-  a\otimes v\longmapsto (\eta_i\wedge a)\otimes v
-               -(-1)^{|a|}a\otimes s_{\be_i}(v)
-\]
-anticommutes with its differential: the two multiplications by $g_i$
-cancel. Under the augmentations it induces $-s_{\be_i}$ on the left and
-exterior insertion on the right. The right complex is an exterior space
-with zero differential. Thus the next differential, up to signs of the
-generators, is exterior insertion paired with lowering the corresponding
-divided-power index. As in \eqref{eq:tate}, only $k$ in degree zero
-survives. This filtration is finite in each homological degree. Hence
-\eqref{eq:shamash} is a free resolution, also for a single relation. No
-multiplication on a noncommutative Tor group is needed.
-
-\smallskip\noindent\emph{Exactness of the nonzero fibers.}
-Let $P=k[\chi_1,\ldots,\chi_c]$, $\deg\chi_i=2$, and
-$M_j=(k\otimes_T F_j)\dual$. Applying $\Hom_C(-,k)$ to
-\eqref{eq:shamash} gives the cochain complex
-\begin{equation}\label{eq:parity}
-       P\otimes\bigoplus_j M_j,\qquad
-       D(\chi)=\sum_\alpha \chi^\alpha \bar s_\alpha\dual.
-\end{equation}
-Here $M_j$ has degree $j$, and $D$ has total degree one. On folding by
-parity this is a pair of finite free $P$-modules with an odd square-zero
-operator. Its homology is the direct sum of the Ext groups, finitely
-generated over $P$ by Noetherianity.
-
-Fix $\lambda\ne0$. Set
-\[
-                s'_h=\sum_{|\alpha|=h}\lambda^\alpha s_\alpha.
-\]
-These satisfy \eqref{eq:higher} for the single relation $g_\lambda$, by
-substituting $t_i=\lambda_i t$ in the homotopy equations. They need not
-coincide with any homotopies used to prove \eqref{eq:hypoth}. By the
-resolution just proved, their dual complex over $k[u]$, $\deg u=2$, with
-differential $\sum_h u^h(\bar s'_h)\dual$, computes the same hypersurface
-Ext. In degree $N$ greater than the length of $F$ its terms are exactly
-\[
-           \bigoplus_{j\equiv N\ (2)} M_j u^{(N-j)/2}.
-\]
-Dropping the unique displayed power on each summand identifies every
-sufficiently high differential with the corresponding parity map
-$D(\lambda)$: the $h$th term sends $M_j$ to $M_{j-2h+1}$ and raises the
-power by $h$. By \eqref{eq:hypoth} the tail is exact in both parities.
-Thus the finite parity complex at $\chi=\lambda$ is exact. This uses the
-tail, not an interchange of homology with specialization.
-
-\smallskip\noindent\emph{From a fiber to a neighborhood.}
-Over $k$ an exact parity complex of vector spaces is contractible by
-splitting its boundaries. Lift the two contracting matrices at $\lambda$
-to an odd operator $H$ over $P_{\mathfrak m_\lambda}$, where
-$\mathfrak m_\lambda=(\chi_i-\lambda_i)_i$. The even operator
-$J=DH+HD$ reduces to the identity and hence is invertible over this local
-ring. Since $D^2=0$, $J$ commutes with $D$; therefore $HJ^{-1}$ contracts
-the localization. Its homology vanishes. The finite $P$-module in
-\eqref{eq:parity} given by homology thus has no closed support point except
-possibly the origin. By the Nullstellensatz a power of $(\chi_1,\ldots,\chi_c)$
-annihilates it. It is finite-dimensional over $k$, as asserted.
-\end{proof}
-
-\subsection{Partially imposed restricted powers}
-Let $\operatorname{char}k=p>0$. Let $\g$ be a finite-dimensional Lie
-algebra with a positive grading, using an ordinary alternating bracket,
-not a graded sign rule. Put $T=U(\g)$. Suppose a graded subspace
-$E\subseteq\g$ with homogeneous basis $X_1,\ldots,X_c$ is equipped with
-an operation $X\mapsto X^{[p]}\in\g$ defined also after scalar extension
-to $\bk$. Assume, over both fields, that for $X=\sum_i a_iX_i$,
-\begin{align}
- [X,X^{[p]}]&=0,\qquad (\ad X)^p=\ad(X^{[p]})\quad\text{on }\g,
-                                                       \label{eq:ad}\\
- g_X:=X^p-X^{[p]}&=\sum_i a_i^p g_{X_i}\quad\text{in }T,
- \qquad X_i^{[p]}\in\g_{p\deg X_i}.                  \label{eq:semi}
-\end{align}
-In particular $g_X$ is central, since $[X^p,-]=(\ad X)^p$ in any
-associative algebra of this characteristic. The final condition in
-\eqref{eq:semi} makes the defining relations homogeneous in the given
-grading. It does not follow just from the grading of $E$.
-
-\begin{proposition}\label{prop:restricted}
-If $X$ and $X^{[p]}$ are linearly independent for every $0\ne X\in
-E\otimes\bk$, the trivial left module over
-\[
-                  C=T/(g_{X_1},\ldots,g_{X_c})
-\]
-has a finite graded resolution by finite free modules.
-\end{proposition}
-\begin{proof}
-We first work over the algebraic closure, denoted again by $k$.
-Filter $T$ by word length in an ordered basis extending the $X_i$,
-independently of the given weights. The Poincar\'e--Birkhoff--Witt
-description gives $\gr T=\operatorname{Sym}(\g)$. To recall the basis
-argument, replace $ba$ for $b>a$ by $ab+[b,a]$. Length and then inversions
-decrease. Disjoint replacements commute; for $c>b>a$ the two orders of
-sorting $cba$ differ, after reducing the shorter commutators, by
-$[[b,a],c]+[b,[c,a]]+[[c,b],a]=0$. Induction on the reduction order gives
-unique ordered forms, proving the description in every characteristic.
-In particular $T$ is Noetherian by lifting generators of graded ideals
-of leading terms.
-
-The leading symbols of the $g_{X_i}$ are the $p$th powers of distinct
-polynomial variables. They form a regular sequence. A regular symbol
-forces multiplication to be injective and gives the associated graded of
-the quotient by dividing out that symbol: the symbol of each nonzero
-multiple is the product of the symbols. Iterating proves regularity of
-the central sequence. A nonzero scalar combination is also regular by its
-nonzero symbol in $\gr T$.
-
-Use the Chevalley--Eilenberg resolution $F_j=T\otimes\bigwedge^j\g$.
-With $v=v_1\wedge\cdots\wedge v_j$ and hats denoting omissions, our
-convention is
-\begin{align*}
- d(a\otimes v)={}&\sum_i(-1)^{i-1}a v_i\otimes v_{\widehat i}\\
- &+\sum_{i<h}(-1)^{i+h}a\otimes[v_i,v_h]\wedge v_{\widehat i\widehat h}.
-\end{align*}
-In $d^2$ the disjoint operations cancel in pairs, the two-letter terms
-cancel by $v_iv_h-v_hv_i=[v_i,v_h]$, and the three-letter terms vanish by
-Jacobi. Filtering by enveloping length plus exterior degree gives the
-polynomial Koszul resolution on the associated graded. Lifting boundaries
-and decreasing the filtration proves exactness with the usual augmentation.
-
-Every nonzero combination of the central relations is $g_X$ for
-$X=\sum_i\lambda_i^{1/p}X_i\ne0$ by \eqref{eq:semi}. Fix this $X$, not
-necessarily homogeneous, and put $Z=X^{[p]}$. Write $\eps_X$ for exterior
-insertion on the left, $R_X$ for right multiplication on $T$, and $A_X$
-for the derivation extending $\ad X$ on the exterior factor. The displayed
-formula for $d$ gives
-\[
-      d\eps_X+\eps_Xd=L_X:=R_X-A_X,\qquad dL_X=L_Xd.
-\]
-The two parts of $L_X$ commute. The $p$th power of a derivation of degree
-zero is a derivation in this characteristic, so $A_X^p=A_Z$ by
-\eqref{eq:ad}. Thus $L_X^p-L_Z=R_{g_X}$. Both $\eps_X$ and $\eps_Z$
-commute with $L_X$ by \eqref{eq:ad}. It follows that
-\begin{equation}\label{eq:hx}
- h_X=\eps_X L_X^{p-1}-\eps_Z,\qquad
- dh_X+h_Xd=R_{g_X},\qquad h_X^2=0.
-\end{equation}
-The last equality uses anticommutation and the vanishing of exterior
-squares. This calculation includes $p=2$.
-
-Modulo the augmentation of $T$ the map becomes
-$\bar h_X=\eps_X(-A_X)^{p-1}-\eps_Z$ on $\bigwedge\g$.
-The subspace $X\wedge\bigwedge\g$ is preserved by $A_X$ and killed by
-$\eps_X$. On that subspace and on the quotient the induced operator is
-$-\eps_Z$. Both complexes are contractible: use minus contraction with a
-functional that takes value one on $Z$ and zero on $X$, which exists by
-independence. It preserves the indicated subspace. Hence $\bar h_X$ is
-acyclic. So is the parity differential $\bar d+\bar h_X$: the highest
-exterior component of a cycle is a $\bar h_X$-cycle. Write it as a
-$\bar h_X$-boundary and subtract the \emph{full} boundary of that preimage.
-The highest degree strictly decreases, and the process terminates.
-
-For the one relation $g_X$ use \eqref{eq:shamash} with $s_1=h_X$ and
-$s_j=0$ for $j>1$, permissible by \eqref{eq:hx}. In sufficiently high
-homological degrees, tensoring this resolution with the trivial right
-module gives precisely the parity complex just considered: each exterior
-degree of the appropriate parity occurs once, with positive divided-power
-index. Dualizing the finite terms gives \eqref{eq:hypoth}.
-Lemma~\ref{lem:centraltest} now gives vanishing of $\Ext^j_C(k,k)$ for
-all sufficiently large $j$.
-
-Finally $C$ is connected graded by \eqref{eq:semi} and Noetherian. Its
-minimal graded left resolution of $k$ has finite terms and zero
-differentials after applying $\Hom_C(-,k)$, even forgetting the grading.
-Thus it terminates. Over the original field, the corresponding minimal
-resolution stays exact and minimal under scalar extension, with the same
-free ranks. Faithfulness gives the assertion over that field as well.
-\end{proof}
-
-\section{Prime powers in matching characteristic}\label{sec:prime}
-Let $q=p^e$, $e\ge1$, in characteristic $p>0$, and let $f_1,\ldots,f_n$
-be a regular sequence of degree $q$. We construct the single column of
-Proposition~\ref{prop:column}. The degree $q$ will be the truncation weight
-of a Lie algebra, \emph{not} of the coefficient algebra used for division.
-
-\subsection{The symmetric tensors}
-Take $V=S_1\dual$ with basis $v_1,\ldots,v_n$ dual to the $x_j$ and
-write $T(V)$ for the ordinary tensor algebra. Let $\liep$ be the smallest
-graded subspace containing $V$ and closed under commutators and associative
-$p$th powers. We use the following fact about these operations.
-
-\begin{lemma}\label{lem:sum}
-In any associative algebra in characteristic $p$, the mixed part of
-$(X+Y)^p$ is a universal sum of iterated commutators of $X,Y$. In particular
-\[
-      \mathcal S_q=(V^{\otimes q})^{\mathfrak S_q}\subseteq\liep_q.
-\]
-\end{lemma}
-\begin{proof}
-With $t$ a central indeterminate, differentiate formally:
-\[
- \frac{d}{dt}\big((tX+Y)^p-t^pX^p-Y^p\big)
- =\sum_{i=0}^{p-1}(tX+Y)^{p-1-i}X(tX+Y)^i
- =\big(\ad(tX+Y)\big)^{p-1}X.
-\]
-The final equality uses $\binom{p-1}{i}=(-1)^i$ in $k$. The polynomial
-being differentiated has only powers $t^1,\ldots,t^{p-1}$, whose indices
-are invertible. Recovering each coefficient proves the first assertion.
-Consequently, taking a $p$th power of a polynomial with central indeterminates
-and coefficients in $\liep$ again gives coefficients in $\liep$: apply the
-formula successively to its monomial terms. In particular the construction
-of $\liep$ commutes with field extension, since mixed terms are brackets
-and single terms use scalar $p$th powers.
-
-Iterate $e$ times starting with $\sum_j x_jv_j$. In its $q$th power the
-coefficient of $x^\alpha$ is the sum $\sigma_\alpha$ of the distinct
-words with that content. These orbit sums form a basis of the invariant
-space, since invariance is constancy of coefficients on each orbit.
-This proves the inclusion without interpolation or division by $q!$.
-\end{proof}
-
-The dual of the coinvariant space $S_q$ is $\mathcal S_q$; explicitly
-$\langle x^\alpha,\sigma_\beta\rangle=\delta_{\alpha\beta}$. Put
-\[
-     R=\{w\in\mathcal S_q:\langle f_b,w\rangle=0\text{ for all }b\}.
-\]
-The $f_b$ are independent, since a last nonzero coefficient of a dependence
-would contradict regularity. Thus $\mathcal S_q/R$ has dimension $n$.
-Let $z_b$ be its basis dual to the $f_b$. In the associative algebra
-\[
-       Q=T(V)/(T(V)_{>q}+R)
-\]
-the indicated subspace is a two-sided ideal before taking the quotient,
-since multiplying $R$ by a positive-weight word raises weight past $q$.
-Let $\g$ be the image of $\liep$ in $Q$, so that
-\begin{equation}\label{eq:trunc}
- \g=\bigoplus_{1\le a<q}\liep_a\ \oplus\ (\liep_q/R),
- \qquad E=\bigoplus_{1\le a\le q/p}\g_a.
-\end{equation}
-The top weight is central in $\g$. For $X\in E$ take $X^{[p]}$ to be its
-associative $p$th power in $Q$. This gives \eqref{eq:ad} and the weight
-condition of \eqref{eq:semi}. Applying Lemma~\ref{lem:sum} in both $Q$
-and $U(\g)$ gives exactly the same mixed Lie polynomials. Subtraction
-therefore gives the first identity in \eqref{eq:semi}, not additivity of
-associative powers. The construction and these identities hold over $\bk$.
-
-\subsection{The geometric nonvanishing condition}
-The only weight at which the quotient by $R$ could kill a lowest power is
-$q$. We use the following tensor observation to deal with it.
-
-\begin{lemma}\label{lem:puretensor}
-If $0\ne W\in V^{\otimes a}$ and $W^{\otimes h}$ is invariant under all
-permutations of its $ah$ positions for some $h\ge2$, then
-$W=c v^{\otimes a}$ for $0\ne v\in V$ and $c\ne0$.
-\end{lemma}
-\begin{proof}
-In each of two copies leave any one position free and contract all other
-positions by arbitrary covectors, obtaining $u$ and $v$. Contract every
-remaining copy to a nonzero scalar, possible since $W\ne0$. Interchanging
-the free positions gives $u\otimes v=v\otimes u$. Taking one nonzero
-contraction as fixed, all one-position contractions, in every position,
-belong to the same line. In a basis starting with that line, every
-coefficient involving any other basis vector must vanish.
-\end{proof}
-
-Work over $\bk$ and let $a$ be the smallest weight present in $0\ne X\in E$.
-If $a<q/p$, the weight-$pa$ part of $X^{[p]}$ is the tensor power of its
-weight-$a$ part, nonzero and below the quotient weight. If $a=q/p$ then
-$X$ is homogeneous, and vanishing would imply
-$X^{\otimes p}\in R\subseteq\mathcal S_q$. Lemma~\ref{lem:puretensor}
-would give $X=c v^{\otimes(q/p)}$, whence $v^{\otimes q}\in R$. Pairing
-with $f_b$ gives $f_b(v)=0$ for every $b$. This is impossible: by
-\eqref{eq:hilbert} the quotient after field extension has finite length,
-so a power of each variable lies in the ideal. In both cases $X^{[p]}$
-is nonzero of lowest weight strictly greater than $a$. In particular it
-is independent of $X$, as required by Proposition~\ref{prop:restricted}.
-
-\subsection{The enveloping quotient}
-Choose a homogeneous basis $X_1,\ldots,X_c$ of $E$ and extend it by
-homogeneous $T_1,\ldots,T_b$ of weights greater than $q/p$, including the
-$z_i$ among the latter. Set
-\begin{equation}\label{eq:env}
- C=U(\g)/(X_i^p-X_i^{[p]}:1\le i\le c),\qquad
- Z=k[T_1^p,\ldots,T_b^p]\subseteq C.
-\end{equation}
-The powers $T_j^p$ are central already in $U(\g)$, since $(\ad T_j)^p$
-vanishes on $\g$ by weight. Before quotienting, take products of arbitrary
-powers of $g_{X_i}$ and $T_j^p$ times ordered basis words having every
-exponent less than $p$. Their leading PBW monomials are distinct and
-exhaust all ordered monomials, by division of the exponents by $p$.
-Triangularity in PBW length proves both polynomial independence of these
-central generators and freeness over them. Setting the $g_{X_i}$ to zero
-leaves $C$ free over $Z$ of rank $p^{\dim\g}$. In particular $\g$ embeds
-as a Lie space in $C$, and the $z_i$ are central and algebraically
-independent: their $p$th powers are part of the polynomial generators.
-Proposition~\ref{prop:restricted} gives the finite free resolution needed
-in Lemma~\ref{lem:rank}.
-
-Let $e_j$ be the image of $v_j$ in $C$. In forming the successive $p$th
-powers of $\sum_j x_je_j$ up to $q$, each input has coefficients in a
-single weight at most $q/p$. On those coefficients the $p$th powers
-agree with the operation in $Q$ by \eqref{eq:semi} and \eqref{eq:env};
-the mixed terms agree by Lemma~\ref{lem:sum}. Thus the coefficient of
-$x^\alpha$ at the final step is the class of $\sigma_\alpha$ in
-$\mathcal S_q/R$, namely $\sum_i([x^\alpha]f_i)z_i$. We have proved
-\[
-                \Big(\sum_j x_je_j\Big)^q=\sum_i f_i z_i
-                      \qquad\text{in } S\otimes C.
-\]
-For independence in lower degrees use the maps $T(V)\to C\to Q$.
-The second exists because the Lie inclusion in $Q$ respects all imposed
-powers. Their composite is the natural projection, injective in weights
-less than $q$. In particular the words of length $q-1$ in $C$ are
-independent. Proposition~\ref{prop:column} proves
-Theorem~\ref{thm:main}\,\eqref{case:prime} for $r=n$.
-
-\section{Partial regular sequences}\label{sec:slicing}
-We give the reduction explicitly, including the field issue needed below.
-Passing to a field extension preserves regularity and every graded dimension
-by faithful flatness. A monomial comparison ideal over that extension
-descends by taking the very same list of monomials over $k$. No descent
-of a linear change of coordinates is required. Whenever we make such an
-extension, the result invoked over it holds uniformly over the fields in
-question.
-
-We recall three elementary facts used in the reduction. Homogeneous
-regular sequences of positive degrees can be permuted: for a regular
-pair $a,b$ on the preceding quotient, $bu=0$ implies $u\in(a)$ and,
-by cancellation, $u\in(a^j)$ for all $j$, hence $u=0$ by grading.
-If $au=bv$, reduction modulo $a$ gives $v=aw$ and $u=bw$. This proves
-the adjacent transposition. Moving a form to the end also shows that
-replacing it by a positive power, or replacing a power by its base,
-preserves regularity. Finally, if $r<n$, the quotient has zero socle:
-the calculation of $\Tor_n^S(k,A)$ in Section~\ref{sec:duality} now gives
-zero since the resolution has length $r$. Thus the irrelevant ideal is
-not associated. Over an infinite field, avoiding the finitely many proper
-linear subspaces cut out by the associated primes gives a regular linear
-form on $A$.
+We use that homogeneous regular sequences of positive degrees in a
+polynomial ring are permutable: the ideal has height the length of the
+sequence, so the forms are part of a system of parameters at the homogeneous
+maximal ideal, where the ring is Cohen--Macaulay. Regularity there suffices
+by homogeneity. Replacing members by positive powers or taking their bases
+preserves height and hence regularity. If $q>n$, the complete intersection
+$A$ has positive depth, so its irrelevant ideal is not associated. Over an
+infinite field the finitely many associated primes therefore omit a common
+linear form, by avoidance of proper linear subspaces.
 
 \begin{proposition}\label{prop:slice}
 Consider a family of regular sequences stable under field extension,
@@ -891,344 +347,1224 @@ on the complete intersection. If EGH holds for every full sequence in
 the family, it holds for every sequence in the family.
 \end{proposition}
 \begin{proof}
-Induct on $n-r$. For $n>r$ we may work over an infinite extension and
-choose $x_n$ regular on $A$. Permutation puts it first, so the restricted
-sequence in $S'=S/(x_n)$ is regular. For the given $I$ set
+Induct on $q-n$. For $q>n$ we may work over an infinite extension and
+choose $x_q$ regular on $A$. Permutation puts it first, so the restricted
+sequence in $S'=S/(x_q)$ is regular. For the given $I$ set
 \[
-       I_j=((I:x_n^j)+(x_n))/(x_n)\subseteq S',\qquad j\ge0.
+       I_j=((I:x_q^j)+(x_q))/(x_q)\subseteq S',\qquad j\ge0.
 \]
 These ideals contain the restricted forms and $I_j\subseteq I_{j+1}$.
-The map sending a lift $h$ to $x_n^jh$ identifies $(S'/I_j)(-j)$
-with $x_n^j(S/I)/x_n^{j+1}(S/I)$: its kernel before
+The map sending a lift $h$ to $x_q^jh$ identifies $(S'/I_j)(-j)$
+with $x_q^j(S/I)/x_q^{j+1}(S/I)$: its kernel before
 quotienting is exactly $I_j$. In particular
 \[
-             \Hilb_{S/I}(z)=\sum_{j\ge0}z^j\Hilb_{S'/I_j}(z).
+             \Hilb_{S/I}(T)=\sum_{j\ge0}T^j\Hilb_{S'/I_j}(T).
 \]
-This sum is degreewise finite; $x_n$ need not be regular on $S/I$.
+This sum is degreewise finite; $x_q$ need not be regular on $S/I$.
 Replace the $I_j$ by lex-plus-powers ideals $J_j$ by induction and
 Proposition~\ref{prop:shadow}. Their segments in the same box are nested
-by dimension. Identifying $S'$ with the subring in the first $n-1$
-variables, the sum $\bigoplus_{j\ge0}x_n^j J_j$ is therefore a monomial
-ideal closed also under $x_n$. It contains the required powers and has
+by dimension. Identifying $S'$ with the subring in the first $q-1$
+variables, the sum $\bigoplus_{j\ge0}x_q^j J_j$ is therefore a monomial
+ideal closed also under $x_q$. It contains the required powers and has
 the required quotient series. Recompress and descend as above.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
-The full cases follow from Sections~\ref{sec:quadrics} and~\ref{sec:prime}
-by Proposition~\ref{prop:shadow}. Restriction as in
-Proposition~\ref{prop:slice} preserves their degree conditions, proving
-both assertions for $1\le r\le n$.
+\subsection{Complementary ranks of a finite box}
+For a full sequence put $s=\sum_i(d_i-1)$. Complementation of exponents
+$\alpha_i\mapsto d_i-1-\alpha_i$ reverses lex order and reverses the
+edges between layers. Thus $H_t=H_{s-t}$ and, for $0\le t<s$,
+$0\le u\le H_t$, $0\le v\le H_{t+1}$,
+\begin{equation}\label{eq:dualbox}
+ v\le H_{t+1}-L_t(u)\quad\Longleftrightarrow\quad
+ u\le H_t-L_{s-t-1}(v).
+\end{equation}
+Indeed the left side says there is no edge from the first $u$ monomials
+at $t$ to the last $v$ at $t+1$, by Lemma~\ref{lem:CL}. Applying the same
+description after complementation gives the right side.
+
+\section{The incidence space of cyclic products}\label{sec:incidence}
+For the proof of Theorem~\ref{thm:B} we may assume $k$ algebraically
+closed: a central extension of its algebraic closure is also a central
+extension of the original field, and independence over the larger field
+suffices. Write $E=S_1$, $W=S_d/F$, $c=\dim W$, and $\pi:S_d\to W$.
+The point of using $d$ slots is that the products $v_1\cdots v_d$ with
+$v_i\in E$ span $S_d$ even when pure $d$th powers do not.
+
+\subsection{Contractions}
+For $\lambda\in W^*$ let
+\[
+    Q_\lambda(v_1,\ldots,v_d)=\lambda\pi(v_1\cdots v_d).
+\]
+This is a symmetric multilinear form, nonzero when $\lambda\ne0$.
+
+\begin{lemma}\label{lem:contract}
+For $0\ne\lambda\in W^*$ the locus in $E^{d-1}$ defined by
+$Q_\lambda(v_1,\ldots,v_{d-1},-)=0$ has codimension at least two.
+\end{lemma}
+\begin{proof}
+If it contained a divisor, the nonzero coordinates of the contraction
+would have a common nonconstant prime factor in the polynomial ring on
+the slots. This factor is multihomogeneous: the lowest and highest
+degrees of a product in any one slot are the sums of the corresponding
+degrees of its factors. In every slot used by the factor it exhausts the
+available degree one. We obtain a factorization
+\[
+ Q_\lambda=A(v_i:i\in I)B(v_j:j\notin I),\qquad
+ \varnothing\ne I\subseteq\{1,\ldots,d-1\}.
+\]
+Choose one slot on each side. Fix the other arguments on the second
+side so that its contraction $b$ is a nonzero linear functional. Every
+contraction $a$ on the first side then satisfies
+$a(u)b(v)=a(v)b(u)$ by symmetry, so $a\in kb$. Thus in the chosen slot
+the whole tensor takes values in this one line of $E^*$. By symmetry
+the same is true in every slot. In a basis beginning with $b$ only the
+coefficient of $b^{\otimes d}$ can be nonzero.
+
+It follows on all products, hence on $S_d$, that $\lambda\pi$ is a
+nonzero multiple of evaluation at the point represented by $b$. It
+annihilates $F$, contrary to basepoint-freeness. No recovery of a tensor
+from its diagonal values is involved.
 \end{proof}
 
-\section{Mixed degrees}\label{sec:mixed}
-In the first two results $q$ and $k$ are as in Theorem~\ref{thm:main}.
-By Proposition~\ref{prop:slice} it suffices in each proof to treat $r=n$.
+\subsection{Open charts and independent parameters}
+Choose an integer
+\begin{equation}\label{eq:N}
+ N\ge\max\{2,2c,\dim S_{d-1}+1\}.
+\end{equation}
+In each of $N$ blocks take $d$ slots $\ell_{b,a}\in E$ indexed by
+$a\in\ZZ/d\ZZ$, with representatives $0,\ldots,d-1$. Set
+\begin{equation}\label{eq:incidence}
+ h(\ell)=\sum_{b=1}^N\prod_{a=0}^{d-1}\ell_{b,a},\qquad
+ X=\{\ell\in E^{Nd}:\pi h(\ell)=0\}.
+\end{equation}
+For a choice $o=(o_1,\ldots,o_N)$ of one omitted slot in each block,
+the non-omitted slots form a base $E^{N(d-1)}$. On this base consider
+the map in the omitted entries
+\begin{equation}\label{eq:phi}
+ \Phi_o:E^N\longrightarrow W,\qquad
+ (v_b)_b\longmapsto\pi\Big(\sum_b v_b\prod_{a\ne o_b}\ell_{b,a}\Big).
+\end{equation}
+Let $X_o$ be the part of $X$ over the locus of surjectivity, and put
+$X^\circ=\bigcap_o X_o$.
 
-\begin{corollary}[One smaller degree]\label{cor:smaller}
-EGH holds for every regular sequence of degrees $(b,q,\ldots,q)$ with
-$1\le b\le q$.
+\begin{proposition}\label{prop:chart}
+Each $X_o$ is a kernel vector bundle over an open in $E^{N(d-1)}$.
+The complement of this base open and the complement of $X^\circ$ in
+$X_o$ both have codimension greater than $N$. The common open is smooth,
+irreducible and nonempty. The map $h:X^\circ\to F$ is dominant, as is the
+projection to the $d$ slots of any prescribed block.
+\end{proposition}
+\begin{proof}
+If $c>0$, a fixed obstruction $[\lambda]\in\PP(W^*)$ to surjectivity
+imposes the condition in Lemma~\ref{lem:contract} in each of $N$ disjoint
+blocks. Varying $[\lambda]$ costs at most $c-1$ dimensions. Thus the bad
+base locus has codimension at least $2N-c+1$. Over its complement the
+kernel bundle has rank $qN-c$, so $X_o$ is smooth irreducible of
+dimension $qdN-c$.
+
+Even if we allow all $qN$ omitted coordinates over a bad base point, the
+part of $X$ over the bad locus has dimension at most $qdN-(2N-c+1)$.
+This estimate for \emph{each} choice of omitted slots bounds its bad part
+inside \emph{every} good chart. The codimension there is at least
+\[
+                     2N-2c+1\ge N+1.
+\]
+There are only finitely many choices. Their common good open is therefore
+dense in each chart. If $c=0$ there are no deletions and $X^\circ=E^{Nd}$.
+
+For dominance, fix one chart. Choose the products of its $d-1$ retained
+slots to include all the monomials of degree $d-1$. Before applying $\pi$,
+the map in \eqref{eq:phi} then surjects onto $S_d$. Its inverse image of
+$F$ maps onto $F$ and lies over a good base point. To prescribe a whole
+block, use the other $N-1$ blocks to achieve this surjectivity and
+compensate for the prescribed product. The bound \eqref{eq:N} permits
+this. Restriction from the chart to the dense open preserves both
+dominances.
+\end{proof}
+
+\section{Integral rank divisibility}\label{sec:rank}
+We work with all $r$ copies at once. Put
+\[
+  \cX=(X^\circ)^r,\qquad
+  H=\bigotimes_{\nu=1}^r\bigotimes_{b=1}^N k^d,\qquad
+  M=\dim H=d^{Nr},\qquad K=k(\cX).
+\]
+The product is integral over the algebraically closed field. Index a
+block by $\beta=(\nu,b)$ and a basis state of $H$ by
+$\mathbf a=(a_\beta)_\beta$. The torus $\mathbb T=(\mathbb G_m)^{dNr}$
+acts by
+\begin{equation}\label{eq:torus}
+ \ell_{\beta,a}\longmapsto
+    t_{\beta,a+1}t_{\beta,a}^{-1}\ell_{\beta,a},\qquad
+ e_{\mathbf a}\longmapsto\Big(\prod_\beta t_{\beta,a_\beta}\Big)e_{\mathbf a}.
+\end{equation}
+For each block allow a generator rotating its parameters by
+$\ell'_{\beta,a}=\ell_{\beta,a-1}$ and shifting the corresponding basis
+index forward by one. It may also scale all slots of any other block by
+a common $d$th root of unity, with no further action on $H$. These
+operations preserve each cyclic product and permute the good charts;
+the common open, unlike an individual chart, is stable. The rotations
+normalize the torus, permuting its coordinate characters independently
+in the different blocks. The specific scalars will be fixed in
+Section~\ref{sec:pencils}.
+
+\begin{theorem}[Rank divisibility]\label{thm:rank}
+Let $U_K\subseteq H\otimes_k K$ be a rational family of subspaces,
+equivariant for \eqref{eq:torus} and the independent rotations just
+described. If $\rho=\dim_K U_K$, then $d^{Nr}\mid\rho$.
+In particular $\rho$ is zero or $M$.
+\end{theorem}
+
+We give the details of the integral lift and of the kernel for several
+factors. We use the following standard facts in their ordinary,
+nonequivariant forms \cite{Quillen,Weibel,Fulton}. Coherent $G_0$ has
+surjective restriction to an open and is invariant under vector-bundle
+pullback. On a smooth quasi-projective variety it agrees with the
+Grothendieck group $K_0$ of vector bundles by finite locally free
+resolutions. Chow groups have localization, vector-bundle homotopy
+invariance and the projective bundle formula, also in homological grading
+over a singular base. We use the projective bundle formula in $K_0$ and
+the natural Chern character to rational Chow groups on smooth varieties.
+
+\subsection{Twisting the parameter space}
+For each family take $P_\nu=(\PP^1)^{Nd}$ with one factor for every slot;
+write $P_* =\prod_\nu P_\nu$. Let $\cL_{\beta,a}$ be the pullback of
+$\mathcal O(1)$ from the corresponding line and $u_{\beta,a}=c_1(\cL_{\beta,a})$.
+Replace each slot by a vector in the bundle
+\[
+               E\otimes\cL_{\beta,a+1}\otimes\cL_{\beta,a}^{-1}.
+\]
+The twists cancel around each cycle. Hence the equation and open
+conditions of Section~\ref{sec:incidence} make sense over $P_\nu$.
+Write $p_\nu:\widetilde X_\nu\to P_\nu$ for this twisted common open and
+\[
+ p:\widetilde X=\prod_\nu\widetilde X_\nu\longrightarrow P_*,\qquad
+ \cV=\bigotimes_\beta\Big(\bigoplus_{a=0}^{d-1}\cL_{\beta,a}\Big).
+\]
+In frames of the lines the parameter family is locally a product with
+$\cX$, and the state bundle $p^*\cV$ has fiber $H$. Frame changes on both
+sides are precisely the associated weights in \eqref{eq:torus}.
+
+For a fixed choice of omitted slots, the construction over each $P_\nu$
+consists of four steps: take the vector bundle of non-omitted entries,
+restrict to the surjectivity open, take the kernel vector bundle of
+\eqref{eq:phi}, and restrict to the common good open. By local triviality
+both deletions are of codimension $>N$ by Proposition~\ref{prop:chart}.
+All intermediate spaces are smooth quasi-projective. In particular,
+applying the four steps one factor at a time gives a surjection
+\begin{equation}\label{eq:Ksurj}
+          p^*:K_0(P_*)\longrightarrow G_0(\widetilde X)=K_0(\widetilde X).
+\end{equation}
+
+\subsection{The kernel in separate degrees}
+Use the squarefree basis of
+\[
+ R=\CH^*(P_*)_{\QQ}=\QQ[u_{\beta,a}]/(u_{\beta,a}^2).
+\]
+The family degree of a monomial in family $\nu$ counts the variables
+whose block has first index $\nu$. Let $J$ be the span of monomials with
+family degree $>N$ in at least one family.
+
+\begin{lemma}\label{lem:product}
+The kernel of $p^*:R\to\CH^*(\widetilde X)_{\QQ}$ is contained in $J$.
+\end{lemma}
+\begin{proof}
+At each intermediate product $\prod_\nu T_\nu$ we claim that the map from
+$R$ is onto and its kernel is contained in $J$. This holds initially,
+and a vector-bundle step is an isomorphism. For a deletion of a closed
+$Z\subset T_\nu$ put $T'=\prod_{\mu\ne\nu}T_\mu$. By localization the
+restriction is onto and the new kernel on the previous space consists
+of pushforwards of classes from $Z\times T'$.
+
+Even if $Z$ is singular, the homological Chow groups of
+$Z\times\prod_{\mu\ne\nu}P_\mu$ are generated by products of cycles on
+$Z$ and hyperplane monomials in the other factors, by the projective
+bundle formula. Perform the already completed steps of the other factors
+with $Z$ held fixed. Vector-bundle pullbacks and open restrictions are
+surjective, with the appropriate dimension shifts, and preserve these
+products. Thus the same generators suffice on $Z\times T'$. This accounts
+also for classes not initially represented by product subvarieties.
+
+Pushing a generator forward, the factor in $T_\nu$ is zero or has
+codimension at least $\codim(Z,T_\nu)>N$. Lift this factor alone to
+$P_\nu$ in the same codimension, using the single-factor surjections.
+Multiplying by the other hyperplane monomials gives a lift in $J$.
+Every other lift differs by the preceding kernel, already in $J$.
+Induction proves the claim.
+\end{proof}
+
+In particular we do not assume a K\"unneth formula for the Chow groups
+of the opens, a multigrading on the target, or a bound $>Nr$ on the
+codimension of a deletion. The last bound would not follow from the
+one-family construction.
+
+\subsection{The sheaf, its lift and the diagonal}
+\begin{proof}[Proof of Theorem~\ref{thm:rank}]
+Regard $U_K$ as a rational map to the Grassmannian of $\rho$-planes in
+$H$. In frames it gives a rational subspace of $p^*\cV$. Equivariance
+for constant torus elements is an identity in the torus variables by
+density over the infinite field, so these subspaces glue under changes of
+frames. Intersect the generic subspace with the ambient locally free
+sheaf to define $\cE\subseteq p^*\cV$. On a domain chart with free
+ambient module this intersection is the kernel of rational linear
+equations with denominators cleared. It is coherent and localizes
+correctly. The construction respects the rotation isomorphisms over the
+permuted base. On a nonempty open in the model fiber $\cX$ a nonzero
+generic minor exhibits a subbundle with locally free quotient (the
+zero-rank case is immediate). In local frames this also describes
+$\cE$ near every point where these fiber coordinates are used.
+
+Choose an integral class $\eta\in K_0(P_*)$ lifting $[\cE]$ by
+\eqref{eq:Ksurj}. We are lifting a class, not asserting that the sheaf
+is pulled back. Write
+\begin{equation}\label{eq:ch}
+              \ch(\eta)=\sum_I c_I\prod_{(\beta,a)\in I}u_{\beta,a}.
+\end{equation}
+Every $c_I$ is an integer. Indeed the iterated projective bundle formula
+generates $K_0(P_*)$ over $\ZZ$ by products of the classes
+$[\cL_{\beta,a}]-1$, and $\ch([\cL_{\beta,a}]-1)=u_{\beta,a}$ since
+$u_{\beta,a}^2=0$. This integrality uses the particular base, not a
+general integral Chern character.
+
+By naturality and Lemma~\ref{lem:product}, the coefficients in
+\eqref{eq:ch} with degree at most $N$ in \emph{each} family are
+independent of the lift. Each rotation permutes the projective lines of
+one block and the corresponding summands of $\cV$; additional constant
+scalings act on fibers. Pulling back $\eta$ by that permutation yields
+another lift of the same class by equivariance. The coefficients selecting
+exactly one slot from each block therefore agree, say with value $C\in\ZZ$:
+these monomials have family degrees $(N,\ldots,N)$ and form one orbit.
+No averaging or invariant choice of lift is required.
+
+Now let $\Delta:(\PP^1)^{Nr}\to P_*$ identify the $d$ projective lines
+within each block. Denote their common line bundle by $\cL_\beta$ and
+its first Chern class by $u_\beta$. All parameter twists become trivial.
+Choose a constant $k$-point of the model fiber on the subbundle open
+above. It defines $\sigma:(\PP^1)^{Nr}\to\widetilde X$ with
+$p\sigma=\Delta$. Taking identical frames within each block, the remaining
+frame change fixes the parameters and acts on every state by the same
+scalar. Consequently, with $\Lambda=\bigotimes_\beta\cL_\beta$,
+\[
+       \sigma^*\cE\simeq\Lambda^{\oplus\rho},\qquad
+       \ch(\Delta^*\eta)=\rho\prod_\beta(1+u_\beta).
+\]
+Here pullback is in vector-bundle $K_0$ on the smooth spaces. The sheaf
+is locally free near the section, so the pulled-back class is represented
+by the displayed bundle. No flatness of the diagonal is asserted.
+
+In the pullback of \eqref{eq:ch} a repeated block gives zero, and a
+missing block cannot contribute to $\prod_\beta u_\beta$. Its coefficient
+is thus the sum of the $d^{Nr}$ equal integers $C$. Comparing gives
+\[
+                         \rho=d^{Nr} C.
+\]
+This is an equality in rational Chow coordinates with integral coefficients,
+not an equality of scalars in $k$; it retains the full characteristic
+factor of $d^{Nr}$.
+\end{proof}
+
+\section{Commuting pencils over a division ring}\label{sec:pencils}
+Put $m=d$ in characteristic zero. In characteristic $p>0$ write
+$d=mp^e$ with $p\nmid m$, allowing $e=0$. Choose a primitive $m$th root
+$\omega\in k$, with $\omega=1$ for $m=1$.
+
+\begin{lemma}[Skew sums]\label{lem:skew}
+In a $k$-algebra, if $BA=\omega AB$ then $(A+B)^d=A^d+B^d$.
+\end{lemma}
+\begin{proof}
+For $m>1$ the coefficient of $A^{m-j}B^j$ in the ordered expansion,
+$0<j<m$, is
+\[
+          \prod_{i=1}^j\frac{1-\omega^{m-j+i}}{1-\omega^i}=0.
+\]
+Indeed, right multiplication by $A+B$ gives the recurrence
+$c_{a+1,j}=\omega^j c_{a,j}+c_{a,j-1}$ with outer entries one; the
+displayed product with $m$ replaced by $a$ satisfies this recurrence up
+to row $m$ by putting the fractions over a common denominator. At row
+$m$ every denominator shown is nonzero and the numerator contains
+$1-\omega^m$. Thus $(A+B)^m=A^m+B^m$. This identity is automatic for
+$m=1$. The two $m$th powers commute, so ordinary Frobenius gives the
+remaining $p^e$ factor in positive characteristic.
+\end{proof}
+
+\subsection{The clock and the shift}
+Suppress the family index for a moment. On the $b$th factor set
+\[
+ T_b(x)e_a=\ell_{b,a}(x)e_{a+1},\qquad C_be_a=\omega^a e_a,
+ \qquad R_be_a=e_{a+1}.
+\]
+Operators on a single factor act by the identity elsewhere. The identities
+\[
+ C_bT_b=\omega T_bC_b,\qquad C_b^d=1,\qquad
+ T_b^d=\Big(\prod_a\ell_{b,a}\Big)I_H
+\]
+include the wrap from $d-1$ to $0$ since $\omega^d=1$. Put
+\begin{equation}\label{eq:pencil}
+     B_b=(C_1\cdots C_{b-1})T_b,\qquad Y=\sum_{b=1}^N B_b.
+\end{equation}
+For $b<b'$ we have $B_{b'}B_b=\omega B_bB_{b'}$. Thus each new
+summand satisfies the same relation with the entire preceding sum.
+Lemma~\ref{lem:skew} gives
+\begin{equation}\label{eq:power}
+             Y^d=\sum_b B_b^d=\Big(\sum_b\prod_a\ell_{b,a}\Big)I_H=hI_H.
+\end{equation}
+For example, when $d=6$ in characteristic two, the cubic step removes
+mixed terms using a clock of order three, and the commuting terms are
+then squared. In characteristic three the order is two and the last
+step cubes the commuting terms.
+
+The torus law \eqref{eq:torus} transforms $Y$ by conjugation: every arrow
+has weight target divided by source. For rotation of block $b$ use
+\[
+ (g_b\ell)_{j,a}=\begin{cases}
+   \ell_{j,a}&j<b,\\
+   \ell_{b,a-1}&j=b,\\
+   \omega^{-1}\ell_{j,a}&j>b.
+ \end{cases}
+\]
+Other families are unchanged. Indeed $R_b C_b R_b^{-1}=\omega^{-1}C_b$,
+and every later summand in \eqref{eq:pencil} contains this clock exactly
+once. Hence $Y(g_b\ell)=R_bY(\ell)R_b^{-1}$. The corrections preserve
+the products because $\omega^d=1$. The rotations commute and their
+orders divide $d$; the argument does not require that these orders be
+invertible in $k$.
+
+\subsection{Division and independent generic powers}
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Use $r$ independent copies of \eqref{eq:pencil} on the space $H$ of
+Section~\ref{sec:rank}. Let $\Gamma=\mathbb T(k)\rtimes(\ZZ/d\ZZ)^{Nr}$
+act by the torus and corrected rotations, the latter permuting the torus
+coordinates. Write $R(g)$ for its state action.
+Inside $\Mat_M(K)$ take the unital subring
+\begin{equation}\label{eq:division}
+ D=\{A:A(g\ell)=R(g)A(\ell)R(g)^{-1}\text{ rationally for all }g\in\Gamma\}.
+\end{equation}
+If $A\ne0$ its image is an equivariant rational family of positive
+generic rank. Theorem~\ref{thm:rank} forces this rank to be $M$. Thus
+$A$ has an inverse in $\Mat_M(K)$ and taking inverses in the conjugation
+identity shows $A^{-1}\in D$. This proves division at the generic point,
+not for matrices obtained by evaluating the parameters at a closed point.
+
+Every coefficient of $Y_\nu$ satisfies \eqref{eq:division}. Pencils in
+different families commute since they act on disjoint groups of tensor
+factors. The scalar matrices from $L=K^\Gamma$ are central in $D$; we
+need neither an identification of the whole center nor centrality of $K$
+in $D$. By \eqref{eq:incidence} and \eqref{eq:power}, each $Y_\nu^d$
+is a member $h_\nu$ of $F\otimes_k L$: its coefficients are invariant.
+The product of the dominant maps of Proposition~\ref{prop:chart} is
+dominant onto $F^r$. Its coordinate functions in the $r$ copies of a
+basis of $F$ are therefore jointly algebraically independent.
+\end{proof}
+
+\begin{corollary}[Short coefficient words]\label{cor:words}
+For each family fix a length $a_\nu<d$. Products of ordered words of
+these lengths in the respective coefficients $b_{i\nu}$, taken in fixed
+family order, are linearly independent over $k$.
 \end{corollary}
 \begin{proof}
-Work over an infinite extension if necessary. Put $I'=(f_2,\ldots,f_n)$
-and choose $g$ regular modulo $I'$ of degree $q-b$, by taking a power of
-a regular linear form, or $1$ if $b=q$. Both $g$ and $f_1$ are regular
-modulo $I'$, so $gf_1,f_2,\ldots,f_n$ is a regular sequence and
-\[
-       (I',gf_1):g=(I',f_1).
-\]
-Multiplication by $g$ embeds $A(-(q-b))$ as an $S$-module into
-$A'=S/(I',gf_1)$. In particular $\dim A'_1(gU)=\dim A_1U$.
-Multiplication by $y_1^{q-b}$ identifies the smaller box in degree $t$
-with the prefix in the equal-degree box in degree $t+q-b$ having first
-exponent at least $q-b$. It preserves order and precisely the surviving
-multiplication edges. Hence
-\[
-      L_t^{(b,q,\ldots,q)}(a)=L_{t+q-b}^{(q,\ldots,q)}(a).
-\]
-Apply \eqref{eq:shadow} to $gU$ and descend. This shift uses the first
-lexicographic coordinate.
+In each family choose one block. Read a product of matrices from right
+to left and take the entry from a fixed state to the state advanced by
+$a_\nu$ in that block alone in each family. Fewer than $d$ steps permit
+no complete turn, so all steps in the family must use the chosen block.
+The entry is a nonzero clock scalar times a monomial in coefficients of
+distinct successive slots. Different ordered words give different
+monomials. The joint projection to these chosen blocks is dominant by
+Proposition~\ref{prop:chart} and independence of the families, proving
+the assertion. Interleavings of different families are not asserted
+independent.
 \end{proof}
 
-The extension of the field can be necessary for this proof. Over $\FF_2$
-the forms $x^3+x^2y+y^3$ and $x^2y(x+y)$ are coprime, but every nonzero
-linear form divides the second. Thus no linear multiplier of the first
-works over the given field even for $q=4$.
+\section{Graded transfer and equal degrees}\label{sec:graded}
+For a division ring $D$ with central subfield $L$, write
+$P=D[x_1,\ldots,x_q]$, graded with $D$ in degree zero. On a right
+$D$-space we use left multiplication by $z\in P$, whose initial image
+is $zP$. Commuting operators descend through one another's images. On
+left spaces reverse the sides. In either case Hilbert series use the
+dimension on the indicated side.
 
-\begin{theorem}[Powers of a sequence]\label{thm:powers}
-Let $g_1,\ldots,g_r$ be a regular sequence of degree $q$ and let
-$1\le m_1\le\cdots\le m_r$. Then EGH holds for $g_1^{m_1},\ldots,g_r^{m_r}$
-if $r=1$ or if the following conditions hold:
+\subsection{Replacing powers by operators}
+Call a commuting list of positive-degree operators on a graded space
+\emph{permutably regular} if each is injective modulo the sum of the
+images of any subset of the others. This is the usual successive
+injectivity condition in all orders.
+
+\begin{lemma}\label{lem:powers}
+If a permutably regular list contains $z^a$, with $a\ge1$ and $z$
+commuting with the other operators, then replacing $z^a$ by $z$ preserves
+permutable regularity. This works for right and left spaces.
+\end{lemma}
+\begin{proof}
+Work modulo any subset of the remaining operators, on a space $M$.
+Injectivity of $z^a$ implies injectivity of $z$. To test another operator
+$w$ modulo $z$, take the preceding subset to exclude $w$ and suppose
+$wv=zu$. Then
+\[
+                 w z^{a-1}v=z^a u.
+\]
+Injectivity of $w$ modulo $z^aM$ gives $z^{a-1}v\in z^aM$. Cancellation
+gives $v\in zM$. The subset was arbitrary, so this also tests $w$ after
+any intervening operators in an ordering. The proof is independent of
+the scalar side.
+\end{proof}
+
+The extension from $L[x]$ to $P$ is free on both sides by choosing an
+$L$-basis of $D$. A central regular sequence over $L$ is thus permutably
+regular on $P$. In each replacement we use the actual exact sequences,
+for an injective homogeneous operator of degree $b$ on a successive quotient,
+\begin{equation}\label{eq:exact}
+      0\longrightarrow M_{t-b}\xrightarrow{\ z\ }M_t
+           \longrightarrow (M/zM)_t\longrightarrow0.
+\end{equation}
+They multiply the series by $1-T^b$. No assertion about graded dimensions
+is obtained from an ungraded Grothendieck group.
+
+\begin{proposition}[Section bases]\label{prop:bases}
+For \eqref{eq:centraldata} let
+$C=P/(g_1,\ldots,g_m,h_1,\ldots,h_\ell)$, a quotient by central equations.
+For the sections of \eqref{eq:sections} one has
+\begin{equation}\label{eq:seriesV}
+ \Hilb_V(T)=\Hilb_{V^{\mathrm l}}(T)=\prod_{i=1}^m\ci{e_i},\qquad
+ \Hilb_C(T)=\Hilb_V(T)\prod_{j=1}^\ell\ci{p_j}.
+\end{equation}
+Lift a homogeneous right basis of $V$ to $C$, writing $\widetilde v$ for
+the lifts. A homogeneous right basis of $C$ is
+\begin{equation}\label{eq:basis}
+          Y^\alpha\widetilde v,\qquad 0\le\alpha_j<p_j.
+\end{equation}
+On the left, use lifts from $V^{\mathrm l}$ and put $Y^\alpha$ on the right.
+\end{proposition}
+\begin{proof}
+Start with the central list and replace the powers one at a time by
+Lemma~\ref{lem:powers}. Replacing a degree-$p_j$ operator by a linear one
+changes the numerator factor $1-T^{p_j}$ to $1-T$ by \eqref{eq:exact}.
+This gives \eqref{eq:seriesV}. Since $h_j=Y_j^{p_j}$, the natural map
+$C\to V$ has kernel $\sum_j Y_j C$. Modulo this sum the lifts span.
+Express the remainder as $\sum_j Y_j w_j$ and repeat on the $w_j$ in
+smaller degree. The $Y_j$ commute with one another, and overflow at
+exponent $p_j$ vanishes in $C$. Thus \eqref{eq:basis} spans with scalars
+on the right. Its counting series agrees degree by degree with $\Hilb_C$
+by \eqref{eq:seriesV}, proving independence. Reverse sides for the left
+basis. The argument includes $p_j=1$.
+\end{proof}
+
+\subsection{Scalar spaces and shadow pivots}
+For $A=S/(f_1,\ldots,f_n)$, write $A_D=A\otimes_kD$ and, for a
+$k$-subspace $U\subseteq A_t$, put $U_D=U\otimes_k D$. Its right dimension
+is $\dim_k U$. Any pencil $Y=\sum_i x_i b_i$ satisfies
+\begin{equation}\label{eq:scalar}
+     Y(u\otimes a)=\sum_i x_i u\otimes b_i a,\qquad
+     YU_D\subseteq (\lin U)_D.
+\end{equation}
+The inclusion is for an extended \emph{scalar} subspace, not for every
+right subspace of $A_D$. In particular it is applied before taking any
+of the layers of Section~\ref{sec:layers}.
+
+\begin{proof}[Proof of the equal-degree assertion of Theorem~\ref{thm:A}]
+By Proposition~\ref{prop:slice} assume $q=n$. A full homogeneous regular
+sequence has finite-colength ideal and hence no common projective zero.
+Its members of common degree $d$ form a basis of their span $F$, since
+regularity in any order precludes redundancy. Apply Theorem~\ref{thm:B}
+with $r=n$. The matrix of the $h_i$ in this basis has nonzero determinant
+in $L$ by algebraic independence. Consequently
+\[
+     (h_1,\ldots,h_n)=(f_1,\ldots,f_n)\quad\text{in }L[x].
+\]
+The $h_i$ form a homogeneous system of parameters, hence a regular
+sequence. In Proposition~\ref{prop:bases} we have $C=A_D$, $m=0$ and
+all $p_j=d$. The section has series $1$ and its unit lifts to $1$.
+Thus the $Y^\alpha$ with $0\le\alpha_i<d$ are a right basis; in particular
+$Y_1^{d-1}\cdots Y_n^{d-1}\ne0$. Equivalently the map
+\[
+ B\otimes_kD\longrightarrow A_D,\qquad y^\alpha a\longmapsto Y^\alpha a
+\]
+is an isomorphism of graded right spaces intertwining multiplication by
+$y_i$ with left multiplication by $Y_i$. It need not be a $D$-algebra map.
+
+In that basis the $\dim_k U$ leading monomials of a right echelon basis
+of $U_D$ have every surviving increment as a pivot of a product. Terms
+overflowing the box vanish. By Lemma~\ref{lem:pivots} and \eqref{eq:scalar},
+\[
+  \dim_k\lin U=\dim_D(\lin U)_D
+     \ge\dim_D\sum_iY_iU_D\ge L_{d^{[n]},t}(\dim_k U).
+\]
+Proposition~\ref{prop:shadow} now proves the claim, including $n=1$.
+\end{proof}
+
+Division is essential for this dimension argument. For example, in the
+squarefree box on four variables and for $0\ne v\in k^4$, the space
+$B_1\otimes kv\subset B_1\otimes k^4$ has dimension four and shadow
+dimension six, not at least $4L_1(1)=12$. Dividing arbitrary matrix-space
+dimensions by the size of a block cannot replace elimination over $D$.
+
+\section{Removing the largest block}\label{sec:layers}
+Let $q=n=m+r$ and let the equations be $g_1,\ldots,g_m,f_1,\ldots,f_r$
+of degrees $e_1\le\cdots\le e_m<d$ and $d^{[r]}$. Write $I_0$ for their
+ideal, $G=(g_1,\ldots,g_m)$, and $A=S/I_0$. Now use
+\begin{equation}\label{eq:whole}
+                          F=(I_0)_d,
+\end{equation}
+not merely the span of the last $r$ equations. At each projective point
+some generator is nonzero, and multiplying it by a power of a coordinate
+nonzero there gives a member of $F$ nonzero at that point. Thus $F$ is
+basepoint-free. The images of the $f_j$ are a basis of $F/G_d$. They span
+by degree, and a dependence would make a member redundant modulo the
+others, in contradiction to regularity after permutation.
+
+Use Theorem~\ref{thm:B} with this $F$ and $r$. The matrix of the images
+of the $h_j$ in $F/G_d$ is invertible over $L$: its determinant as a
+polynomial on $F^r$ does not vanish on the tuple $(f_1,\ldots,f_r)$.
+Lifting the two basis changes modulo $G_d$ proves the ideal equality
+\begin{equation}\label{eq:replacement}
+   (g_1,\ldots,g_m,h_1,\ldots,h_r)=I_0L[x]\quad\text{in }L[x].
+\end{equation}
+These new generators are again parameters, hence regular. Therefore
+\eqref{eq:sections} with $\ell=r$ and $p_j=d$ is defined, and
+Proposition~\ref{prop:bases} gives $C=A_D$ with its graded right basis
+of lifted section elements. Only the section, not $A_D$, has Hilbert
+series $\prod_i\ci{e_i}$.
+
+\subsection{Leading layers}
+Order the indices $\alpha\in\{0,\ldots,d-1\}^r$ by increasing total
+degree and then increasing lexicographic order. For a right subspace
+$H'\subseteq (A_D)_t$ define $H'_\alpha\subseteq V_{t-|\alpha|}$ as
+follows. Use the chosen homogeneous lifts to write each vector uniquely as
+\[
+                         \sum_\gamma Y^\gamma\widetilde v_\gamma.
+\]
+Take the image $v_\alpha$ of the subspace on which $v_\gamma=0$ for all
+$\gamma<\alpha$. Thus the leading index is the \emph{least} nonzero one.
+Successive kernels give
+\begin{equation}\label{eq:layers}
+                     \dim_D H'=\sum_\alpha\dim_D H'_\alpha.
+\end{equation}
+
+\begin{lemma}[Layer transfer]\label{lem:layer}
+If the section just constructed satisfies \eqref{eq:Q} in every degree
+for every right subspace, then $A$ satisfies \eqref{eq:shadow}.
+\end{lemma}
+\begin{proof}
+For $U\subseteq A_t$ take the layers $U_\alpha$ of $U_D$ and $W_\alpha$
+of $(\lin U)_D$. In each target layer we have both inclusions
+\begin{equation}\label{eq:incoming}
+  \lin U_\alpha\subseteq W_\alpha,\qquad
+  U_{\alpha-\eps_j}\subseteq W_\alpha\quad(\alpha_j>0),
+\end{equation}
+where $\eps_j$ denotes a coordinate vector. For the first, the central
+variable $x_i$ commutes past $Y^\alpha$. The difference
+$x_i\widetilde v-\widetilde{x_iv}$ lies in $\sum_jY_j C$, so after
+multiplication by $Y^\alpha$ all its surviving terms have strictly higher
+total index degree. Later layers cannot affect the current layer, even if
+the diagonal image is zero. For the second inclusion, use
+\eqref{eq:scalar} on the scalar extension before projecting. Left
+multiplication by $Y_j$ translates each surviving index by $\eps_j$,
+preserving order; all other terms vanish. Neither argument substitutes a
+noncentral coefficient into a scalar equation.
+
+For every $\alpha$ take the initial segment $M_\alpha$ of size
+$\dim_D U_\alpha$ in degree $t-|\alpha|$ of the $\be$-box. Attach suffix
+exponent $\alpha$ to each of its monomials. The resulting set in the full
+box has size $\dim_k U$ by \eqref{eq:layers}. Its shadow at suffix $\alpha$
+identifies in the small box with
+\begin{equation}\label{eq:union}
+             \partial M_\alpha\ \cup\!
+               \bigcup_{j:\alpha_j>0} M_{\alpha-\eps_j}.
+\end{equation}
+All these sets are initial segments of the same degree by
+Lemma~\ref{lem:CL}. Their union has size the maximum of their sizes,
+not their sum. Each size is at most $\dim_D W_\alpha$ by \eqref{eq:Q}
+and \eqref{eq:incoming}. Sum over $\alpha$ and apply Lemma~\ref{lem:CL}
+in the full box. This gives $L_{(\be,d^{[r]}),t}(\dim_k U)\le\dim_k\lin U$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}, part 1]
+The section in \eqref{eq:replacement} is among the data quantified over
+in $\SecQ(\be)$. Apply Lemma~\ref{lem:layer} and
+Propositions~\ref{prop:shadow} and~\ref{prop:slice}.
+\end{proof}
+
+\section{Duality and strict growth for sections}\label{sec:duality}
+Return to arbitrary data \eqref{eq:centraldata}, without a restriction
+on the exponents $p_j$. In this section and the next, put $q=m+\ell$,
+$s=\sum_i(e_i-1)$ and $b=\sum_j(p_j-1)$. The variables act centrally
+on both modules. Each is generated by its degree-zero element $1$ over
+the polynomial ring on the appropriate side. In particular scalar
+monomials span each graded piece over $D$ on that side.
+
+\subsection{A pairing across the two quotients}
+\begin{lemma}\label{lem:pair}
+There are perfect pairings
+\begin{equation}\label{eq:pair}
+ V^{\mathrm l}_{s-t}\times V_t\longrightarrow D,\qquad
+ \langle w,v\rangle=\tau(wY_{\rm top}v),\qquad
+ Y_{\rm top}=\prod_jY_j^{p_j-1},
+\end{equation}
+left $D$-linear in the first argument and right $D$-linear in the second.
+Each $x_i$ is self-adjoint for these pairings.
+\end{lemma}
+\begin{proof}
+Let $C_0'=L[x]/(g_1,\ldots,g_m,h_1,\ldots,h_\ell)$, so that
+$C=C_0'\otimes_L D$. Its scalar socle is one-dimensional in degree
+$s+b$. Indeed compute $\Tor_q^{L[x]}(L,C_0')$ in two ways. The Koszul
+resolution on the equations gives a single generator of internal degree
+$\sum_i e_i+\sum_j p_j$; the Koszul complex on the variables gives the
+socle shifted up by $q$. Every nonzero homogeneous element has a nonzero
+monomial multiple in the socle, by taking a multiple of maximal degree.
+Hence projection onto a nonzero top coordinate gives a perfect
+complementary-degree multiplication pairing. This argument does not use
+a trace or a Jacobian in the ground field.
+
+Extend that coordinate to a $D$-bimodule functional $\tau:C\to D$,
+zero off the top degree. The pairing on $C$ is still perfect, as is seen
+in dual scalar bases. In \eqref{eq:pair} lifts are multiplied in $C$.
+The left relations end with a $Y_j$ and the right relations start with
+one; the inserted $Y_{\rm top}$ kills both because the $Y_j$ commute and
+$Y_j^{p_j}=0$ there. Moreover $v\mapsto Y_{\rm top}v$ injects the right
+section into $C$ by the top layer of \eqref{eq:basis}, with degree shift
+$b$. Likewise $w\mapsto wY_{\rm top}$ injects the left section. Perfection
+on $C$ thus detects every nonzero vector on either side in the indicated
+complementary degree. The dimensions agree by \eqref{eq:seriesV}, and
+centrality of the variables gives adjunction.
+\end{proof}
+
+Two consequences will be used repeatedly. First, no nonzero vector of
+$V_t$ can be killed by every scalar monomial of degree $s-t$, since
+those monomials span the opposite piece on the left. Second, with
+$U\subseteq V_t$ and $t<s$,
+\begin{equation}\label{eq:perp}
+ W=(\lin U)^\perp\subseteq V^{\mathrm l}_{s-t-1},\qquad
+                     \lin W\subseteq U^\perp.
+\end{equation}
+If the left inequality holds in degree $s-t-1$, set $u=\dim_D U$,
+$v=\dim_D\lin U$ and use $H_t=\dim_D V_t$. Then
+$L_{s-t-1}(H_{t+1}-v)\le H_t-u$ for the $\be$-box. By
+\eqref{eq:dualbox} this gives $L_t(u)\le v$, the required right inequality.
+The top and higher degrees are automatic.
+
+\subsection{Generic contraction without a determinant over a division ring}
+In proving $\SecQ$ we may assume the central field $L$ infinite. Otherwise
+extend $D$ to the division ring of Laurent series $D((w))$ in a central
+indeterminate. A nonzero series is invertible by removing its leading
+term and inverting a series with constant term one. The field $L((w))$
+is central. The central sequence stays regular after extending $L$;
+extension of right spaces along $D\subseteq D((w))$ is exact, preserves
+dimensions and carries the presentations, subspaces and multiplication
+images to their extensions. Thus the inequality upstairs implies the
+original one. The same holds on the left.
+
+\begin{lemma}\label{lem:generic}
+Let a matrix with entries in $D[t_1,\ldots,t_h]$, with central
+indeterminates, have full column rank at one point of $L^h$. It has full
+column rank on a nonempty Zariski open of $L^h$.
+\end{lemma}
+\begin{proof}
+Choose a square row submatrix invertible at the given point and translate
+the point to zero. Its rows are left independent over the polynomial
+ring: in a polynomial relation take the lowest nonzero homogeneous part
+of the coefficient row and multiply it by the invertible constant matrix.
+
+The polynomial ring is a domain by leading terms. For nonzero polynomials
+$a,b'$ there are nonzero $u,v$ with $ua=vb'$. Indeed, on polynomials
+of degree at most $j$, the map $(u,v)\mapsto ua-vb'$ is left $D$-linear.
+For $j$ sufficiently large,
+\[
+         2\binom{j+h}{h}>\binom{j+\max(\deg a,\deg b')+h}{h}.
+\]
+Thus there is a nonzero kernel vector, with neither entry zero. These
+common left multiples allow elimination without division: to clear an
+entry $a$ below pivot $b'$ replace its row by $u$ times that row minus
+$v$ times the pivot row. Row independence persists since $u\ne0$ and
+there are no zero divisors. With row and column permutations this gives
+a triangular matrix with nonzero polynomial diagonal entries.
+
+For each such entry take a nonzero scalar coordinate in the finite
+$L$-span of its coefficients. All these nonzero scalar polynomials stay
+nonzero on a common nonempty open because $L$ is infinite. There the
+triangular matrix is invertible, so the original submatrix had full rank
+as well. No finite-dimensionality over the center has been assumed.
+\end{proof}
+
+Write $\mathcal D_a=\Hom_L(L[x]_a,D)$, a right space by multiplication
+of values. Contraction by $z\in L[x]_1$ is the map
+$(z\varphi)(f)=\varphi(zf)$ to $\mathcal D_{a-1}$. These are divided
+powers, so contraction has no integer differentiation factors.
+
+\begin{lemma}\label{lem:contraction}
+If $E'\subseteq\mathcal D_a$ is a right subspace of dimension at most $a$,
+then contraction by a general $z\in L[x]_1$ is injective on $E'$.
+\end{lemma}
+\begin{proof}
+Induct on $\dim_D E'$, the zero case being trivial. A single injective
+contraction suffices by Lemma~\ref{lem:generic} in bases. Otherwise choose
+a variable $x$ with $xE'\ne0$; one exists by evaluation on monomials.
+Then $0<\dim_D xE'<\dim_D E'$, so $\dim_D xE'\le a-1$. Induct on
+$xE'$ in degree $a-1$ and on $\ker(x|_{E'})$ in degree $a$. Choose $z$
+in the intersection of the two opens. If $zv=0$, then $z(xv)=x(zv)=0$,
+so $xv=0$ and the second injectivity gives $v=0$, a contradiction.
+\end{proof}
+
+\subsection{Strict growth}
+\begin{lemma}\label{lem:strict}
+Suppose $m\ge1$, $0\ne U\subseteq V_t$, and
+\begin{equation}\label{eq:strict}
+                 a=s-t\ge e_m,\qquad \dim_D U\le a-1.
+\end{equation}
+Then $\dim_D\lin U>\dim_D U$. The same holds on the left.
+\end{lemma}
+\begin{proof}
+Suppose $\dim_D\lin U\le\dim_D U$. By Lemma~\ref{lem:pair},
+$v\mapsto(f\mapsto\langle f\cdot1,v\rangle)$ embeds $V_t$ in
+$\mathcal D_a$ and $V_{t+1}$ in $\mathcal D_{a-1}$. These embeddings
+intertwine linear multiplication with contraction. By
+Lemma~\ref{lem:contraction} choose $z=\sum_i z_i x_i$ injective on both
+$U$ and $\lin U$. Then $zU=\lin U$. There are unique right-linear maps
+$T_i:U\to U$ such that
+\begin{equation}\label{eq:T}
+                  x_i u=zT_i u,\qquad T_z:=\sum_i z_i T_i=1.
+\end{equation}
+Since $z^2$ is injective on $U$, comparison of $x_ix_ju$ and $x_jx_iu$
+gives $T_iT_j=T_jT_i$.
+
+Use specifically the top coordinate $V_s\to D$ given by pairing with
+the left generator $1$, and put
+\[
+       \mu(u)=\langle1,z^a u\rangle,\qquad
+       (\mu\circ T^\alpha)(u)=\langle x^\alpha\cdot1,u\rangle
+                         \quad(|\alpha|=a).
+\]
+The last equality follows by iterating \eqref{eq:T}. These evaluations
+separate $U$ by perfect duality. For each $g_j$ the equation
+$z^{a-e_j}g_j(x)u=0$ gives $\mu\circ g_j(T)=0$ by \eqref{eq:strict}.
+For $Y_j=\sum_i x_i b_{ij}$ use its relation on the \emph{left} generator
+in degree one, paired with $z^{a-1}u$:
+\begin{equation}\label{eq:leftcoeff}
+       0=\langle Y_j,z^{a-1}u\rangle
+          =\sum_i b_{ij}(\mu\circ T_i)(u).
+\end{equation}
+The chosen top coordinate matters here; an arbitrary right-linear
+identification with $D$ could conjugate these coefficients.
+
+On $U^*=\Hom_D(U,D)$ put $\widehat T_i(\rho)=\rho\circ T_i$. They
+commute and are left $D$-linear. In the ring of \emph{additive}
+endomorphisms of $U^*$ send $x_i$ to $\widehat T_i$ and $b'\in D$ to
+left multiplication of values by $b'$. This defines a homomorphism from
+$P$ since these multiplications commute with the $\widehat T_i$; they
+need not themselves be left-linear. By \eqref{eq:leftcoeff},
+$Y_j(\widehat T)\mu=0$. Taking the $p_j$th power therefore gives
+$h_j(\widehat T)\mu=0$ with no bound on $p_j$. The $g_j(\widehat T)$
+also annihilate $\mu$. The full central parameter ideal contains some
+power $z^B$, so $\widehat T_z^B\mu=0$. But $\widehat T_z=1$, whence
+$\mu=0$. Separation now forces $U=0$, a contradiction. Passing to the
+opposite ring proves the left statement.
+\end{proof}
+
+\section{The separated-prefix induction}\label{sec:induction}
+We prove part 2 of Theorem~\ref{thm:C} simultaneously on the right and
+left. The empty prefix gives series $1$ by \eqref{eq:seriesV} and the
+assertion is immediate. Suppose $m\ge1$. Set
+\[
+  \be'=(e_1,\ldots,e_{m-1}),\qquad c=e_m,\qquad
+  s_0=\sum_{i<m}(e_i-1),\qquad s=s_0+c-1,\qquad R=\prod_{i<m}e_i.
+\]
+The induction hypothesis is $\SecQ(\be')$; the only numerical hypothesis
+at this step will be $c\ge s_0$. Work over an infinite central field as
+justified in Section~\ref{sec:duality}.
+
+\subsection{The one-dimensional intermediate section}
+Temporarily omit $g_m$ and set
+\begin{equation}\label{eq:M}
+ M=P\Big/\Big(\sum_{i<m}g_iP+\sum_jY_jP\Big),\quad
+ \Hilb_M(T)=\frac{\prod_{i<m}\ci{e_i}}{1-T},\quad V=M/g_mM.
+\end{equation}
+Indeed the remaining central equations before power replacement form a
+one-dimensional complete intersection over $L$. Choose a linear form
+$z\in L[x]_1$ regular on this central quotient by prime avoidance, as in
+Section~\ref{sec:box}. Apply Lemma~\ref{lem:powers} first with $z$ as the
+last equation and separately with $g_m$ as the last equation. Both $z$ and
+$g_m$ are injective on $M$, and \eqref{eq:exact} gives \eqref{eq:M}.
+The section $N=M/zM$ has residual degrees $\be'$: append $z$ as a pencil
+of exponent one. Thus the induction hypothesis applies to $N$.
+
+For $t\le c-2$ both degrees $t,t+1$ are unaffected by $g_m$. Filter the
+pieces of $M$ by $z^aM$; the layer
+$z^aM_{t-a}/z^{a+1}M_{t-a-1}$ is $N_{t-a}$ by injectivity. For a right
+subspace in degree $t$ take the images of its intersections with these
+filtration steps. Their dimensions sum to the original dimension. In
+output layer $a$ the shadow contains the $N$-shadow of input layer $a$
+and the image of input layer $a-1$ by $z$. The latter is available since
+$z$ is a central linear combination of the variables. As in
+\eqref{eq:union}, compress into segments of the $\be'$-box and take the
+maximum of the two sizes in each layer. This gives the shadow comparison
+for $(\be',\infty)$, identical to that for $(\be',c)$ in these two
+degrees. On the left the same filtration gives the same conclusion.
+
+By \eqref{eq:perp} and \eqref{eq:dualbox} the complementary assertion
+follows when $s-t-1\le c-2$. We have proved the comparison in the ranges
+\begin{equation}\label{eq:ranges}
+                t\le c-2\qquad\text{and}\qquad t\ge s_0.
+\end{equation}
+When $c>s_0$ they cover all degrees. When $c=s_0$ one degree remains.
+
+\subsection{The precise shadow at equality}
+Assume $c=s_0$, so $s=2c-1$. Forgetting the last coordinate identifies
+the degree-$(c-1)$ box with the entire $\be'$-box except its top, and the
+degree-$c$ box with that same box except its unit. Both have size $R-1$.
+The order is lex on the prefix vectors. For a proper nonempty segment
+in the first layer, the unit is absent, so every member survives via
+the last variable. An allowed prefix increment moves to an earlier prefix
+and thus adds nothing except possibly the missing top. The first vector
+is one increment below the top (decrease the last prefix exponent by
+one), so the top is indeed added. Hence
+\begin{equation}\label{eq:critical}
+       L_{\be,c-1}(u)=u+1\quad(0<u<R-1),\qquad
+       L_{\be,c-1}(R-1)=R-1.
+\end{equation}
+The full-space assertion on the module side holds by generation in degree
+zero. We prove strict growth for every nonzero proper subspace.
+
+\subsection{Dehomogenizing along the regular form}
+Localize at $z$ and write
+\begin{equation}\label{eq:dehom}
+ E=M[z^{-1}]_0,\qquad F_j=z^{-j}M_j\subseteq E\ (j\ge0),\qquad
+ F_j=0\ (j<0),\qquad T_i=x_i/z,\quad f=g_m/z^c.
+\end{equation}
+The $T_i$ act as commuting right-linear maps, $T_z=1$, and $f=g_m(T)$.
+Division by $z^j$ embeds $M_j$ in $E$. The images increase with $j$ and
+exhaust $E$. By \eqref{eq:M} their dimensions are the partial sums of
+the $\be'$-box Hilbert function. In particular
+\[
+  \dim_D F_0=1,\quad \dim_D F_{c-1}=R-1,\quad F_c=E,\quad \dim_D E=R.
+\]
+The map $f$ is injective by regularity of $g_m$ and hence bijective on
+the finite space $E$. Passing from $M$ to $V$ gives
+\begin{equation}\label{eq:criticalpieces}
+       V_{c-1}=F_{c-1},\qquad V_c=E/fF_0,\qquad
+       V_{2c-1}=E/fF_{c-1}.
+\end{equation}
+
+\begin{proposition}\label{prop:border}
+When $c=s_0$, every nonzero proper right subspace $U\subset V_{c-1}$
+satisfies $\dim_D\lin U\ge\dim_D U+1$.
+\end{proposition}
+\begin{proof}
+Let $u=\dim_D U$ and suppose $\dim_D\lin U\le u$. In $E$ put
+\[
+             P_a=\sum_{|\alpha|\le a}T^\alpha U.
+\]
+Since $T_z=1$ we can equally use all products of length exactly $a$.
+In particular $U\subseteq P_1=\sum_iT_iU$, and $\lin U$ is its image
+modulo $fF_0$. By Lemma~\ref{lem:pair} some degree-$c$ product of $U$
+is nonzero in $V_{2c-1}$. Equivalently,
+\begin{equation}\label{eq:hyperplane}
+                         P_c\not\subseteq fF_{c-1}.
+\end{equation}
+
+If $P_1=U$, then $U$ is stable under each $T_i$ and hence under $f$.
+Invertibility implies $fU=U$. This would give
+$P_c=U=fU\subseteq fF_{c-1}$, contrary to \eqref{eq:hyperplane}.
+Quotienting by $fF_0$ loses at most one dimension. Thus we must have
+\begin{equation}\label{eq:oneedge}
+ \dim_D P_1=u+1,\qquad fF_0\subseteq P_1,\qquad \dim_D\lin U=u.
+\end{equation}
+Choose $p=T_jv\notin U$ with $v\in U$. Then $P_1=U+pD$. For every $i$,
+\[
+              T_ip=T_jT_iv\in T_jP_1\subseteq P_1+T_jpD.
+\]
+Commuting $T_i$ past $T_j^b$ gives
+$T_iT_j^bp\in T_j^bP_1+T_j^{b+1}pD$. Since $T_jU\subset P_1$,
+iteration shows
+\begin{equation}\label{eq:slow}
+       P_a\subseteq U+\sum_{b=0}^{a-1}T_j^bpD,
+       \qquad \dim_D P_a\le u+a.
+\end{equation}
+Generation of $M$ in degree zero gives
+$F_{c-1}=\sum_{|\alpha|\le c-1}T^\alpha F_0$. It follows from
+\eqref{eq:oneedge} that $fF_{c-1}\subseteq P_c$. This is a hyperplane,
+so \eqref{eq:hyperplane} forces $P_c=E$. By \eqref{eq:slow}, $R\le u+c$.
+
+Finally take $W=(\lin U)^\perp$ in the left section at degree $c-1$.
+Equations \eqref{eq:perp} and \eqref{eq:oneedge} give
+\[
+     0<\dim_D W=R-1-u\le c-1,\qquad
+     \dim_D\lin W\le\dim_D U^\perp=R-1-u.
+\]
+Its complementary degree is $c=e_m$. Lemma~\ref{lem:strict} on the left
+requires strict growth, a contradiction.
+\end{proof}
+
+\begin{proof}[Completion of Theorems~\ref{thm:C} and~\ref{thm:A}]
+Proposition~\ref{prop:border} and its opposite-ring statement give
+\eqref{eq:critical} as a lower bound in the missing degree. Together
+with \eqref{eq:ranges} this proves the induction for $\SecQ(\be)$ and
+part 2 of Theorem~\ref{thm:C}. For the constant-suffix assertion of
+Theorem~\ref{thm:A}, absorb any trailing entries of the prefix equal to
+$d$ into the suffix. The shortened prefix is still separated and now
+strictly smaller than $d$. Apply both parts of Theorem~\ref{thm:C}.
+\end{proof}
+
+\section{Further consequences}\label{sec:extensions}
+\subsection{Appending a large degree}
+\begin{corollary}\label{cor:append}
+Suppose $\EGH(d_1,\ldots,d_n)$ holds. Then
+$\EGH(d_1,\ldots,d_n,c)$ holds if $c\ge d_n$ and
+\begin{equation}\label{eq:append}
+                        c\ge\sum_{i=1}^n(d_i-1).
+\end{equation}
+This can be iterated. The same implication works for families of forms
+stable under the operations in Proposition~\ref{prop:slice}, provided the
+comparison is known for that family over the fields in question.
+\end{corollary}
+\begin{proof}
+Reduce to a full sequence. Use the proof of Section~\ref{sec:induction}
+with $D=L$ and no section pencils before adjoining $z$. The only
+lower-dimensional input in \eqref{eq:ranges} is the shadow inequality for
+$N$, the scalar quotient by the first $n$ forms and the regular linear
+form $z$. After eliminating $z$, the restricted forms are regular in
+$n$ variables, so the hypothesis supplies this input by
+Proposition~\ref{prop:shadow}. The equality argument of
+Proposition~\ref{prop:border} needs no further hypothesis on the prefix.
+\end{proof}
+
+For example, $\EGH(3,4,5,20^{[r]})$ holds for every $r\ge1$ since
+$5=(3-1)+(4-1)$. We can then append a degree at least $9+19r$. In this
+corollary the use of ordinary EGH is legitimate because the smaller
+section is scalar; in Lemma~\ref{lem:layer} this need not be the case.
+
+\subsection{Actual powers of forms of one degree}
+The coefficient construction also applies before imposing powers of
+the given equations. Here it matters that the equations themselves are
+powers, not just that their degrees have a common divisor.
+
+\begin{theorem}\label{thm:actualpowers}
+Let $g_1,\ldots,g_n$ be regular of common degree $d\ge2$, and let
+$1\le m_1\le\cdots\le m_n$. EGH holds for
+$g_1^{m_1},\ldots,g_n^{m_n}$ if $n=1$, or under the following conditions
+for $n\ge2$:
 \begin{enumerate}
-\item in characteristic $p>0$, $m_1,\ldots,m_{r-1}$ are powers of $p$
-(including $1$); in characteristic zero, $m_1=\cdots=m_{r-1}=1$;
-\item $m_{r-1}$ divides $m_r$.
+\item In characteristic $p>0$, $m_1,\ldots,m_{n-1}$ are powers of $p$
+(including $1$); in characteristic zero, $m_1=\cdots=m_{n-1}=1$.
+\item $m_{n-1}$ divides $m_n$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Regularity of the powers, and stability of this class under slicing, follow
-from Section~\ref{sec:slicing}: the regularity of the restricted powers
-implies that of their bases. In one variable the result is immediate.
-Suppose $r=n\ge2$. Use the division ring and columns for the $g_b$ before
-reducing the polynomial variables. We have
-\begin{equation}\label{eq:inv}
-       Y_i^q=\sum_b g_b z_{bi},\qquad
-       g_b=\ell_b(Y_1^q,\ldots,Y_n^q),
-\end{equation}
-where the $\ell_b$ form an invertible linear system over $K=Z(D)$.
-Indeed, the $z_{bi}$ are central and algebraically independent over $k$
-within and across copies by the two basis constructions. Their determinant
-is nonzero and invertible in $K$. In \eqref{eq:env} it is their $p$th
-powers that were included in the chosen polynomial base. We use the actual
-center of $D$, not an assumption that the entries belong to the smaller
-fraction field. No extension of $D$ is involved.
-
-The right $D$-linear map
+This family is stable under slicing, as regularity of the restricted
+powers implies regularity of the restricted bases. Reduce to $q=n$;
+the one-variable case is immediate. As in the equal-degree proof apply
+Theorem~\ref{thm:B} to the span of the $g_i$. There are invertible linear
+coordinates $\lambda_i$ over $L$ such that
 \[
-   K[y_1,\ldots,y_n]\otimes_K D\longrightarrow S\otimes D,
-   \qquad y^\alpha c\longmapsto Y^\alpha c
+                  g_i=\lambda_i(Y_1^d,\ldots,Y_n^d)\quad\text{in }P.
 \]
-is an isomorphism. Modulo $(g_1,\ldots,g_n)$ the images with $\alpha_i<q$
-are a basis by \eqref{eq:theta}. To lift spanning in degree $t$, subtract
-a combination of these images. The remainder is $\sum_b g_b h_b$ with
-$h_b$ homogeneous of degree $t-q$. Rewrite $g_b$ by \eqref{eq:inv} and
-use induction on $t$ for $h_b$. Equality of polynomial dimensions gives
-bijectivity. This isomorphism intertwines multiplication by $y_i$ with
-left multiplication by $Y_i$, and by central scalars with their usual
-action. In particular it descends to a right-space isomorphism
+The graded right map
+\[
+ L[y_1,\ldots,y_n]\otimes_LD\longrightarrow P,\qquad
+                      y^\alpha a\longmapsto Y^\alpha a
+\]
+is bijective. Indeed modulo the $g_i$ the truncated monomials are a basis
+by Proposition~\ref{prop:bases}. In degree $t$ subtract a combination of
+these representatives; the remainder is $\sum_i g_i w_i$ with $w_i$ in
+degree $t-d$. Use induction on degree and the displayed identities for
+$g_i$ to lift spanning. The polynomial dimensions agree in each degree.
+The map intertwines the $y_j$ with left multiplication by $Y_j$ and
+respects central scalars. Applying it to generator multiples on both
+sides therefore induces a right-space isomorphism
 \begin{equation}\label{eq:lift}
- \frac{K[y_1,\ldots,y_n]}{(\ell_b(y_1^q,\ldots,y_n^q)^{m_b}:1\le b\le n)}
-       \otimes_K D\ \simeq\ S/(g_1^{m_1},\ldots,g_n^{m_n})\otimes D.
+ \frac{L[y]}{(\lambda_i(y_1^d,\ldots,y_n^d)^{m_i}:1\le i\le n)}
+       \otimes_LD\ \simeq\ \frac{S}{(g_1^{m_1},\ldots,g_n^{m_n})}\otimes_k D.
 \end{equation}
-Here equality of the subspaces being factored out follows by applying
-the intertwining identity to each generator times an arbitrary vector.
-We do not assert compatibility with arbitrary left $D$-coefficients.
 
-Row reduce the $\ell_i$ in order, permitting permutations of the columns
-to choose successive pivots. Write $u_i=y_i^q$. For $i<n$, adding a
-combination of previous rows to $\ell_i$ does not change its $m_i$th power
-modulo the preceding powers: in positive characteristic
+Put $u_i=y_i^d$ and eliminate the rows $\lambda_i$ in order, permuting
+columns as needed to choose pivots. For $i<n$ adding earlier rows to row
+$i$ changes its $m_i$th power by an element of the preceding power ideal:
+in characteristic $p$ use
 \[
-       \Big(\ell_i+\sum_{b<i}c_b\ell_b\Big)^{m_i}
-       =\ell_i^{m_i}+\sum_{b<i}c_b^{m_i}\ell_b^{m_i},
+       \Big(\lambda_i+\sum_{j<i}a_j\lambda_j\Big)^{m_i}
+       =\lambda_i^{m_i}+\sum_{j<i}a_j^{m_i}\lambda_j^{m_i},
 \]
-and $m_i\ge m_b$; in characteristic zero the exponent is one. For the last
-row first make this comparison at exponent $m_{n-1}$, then raise the
-congruence to $m_n/m_{n-1}$. Rescaling pivots by units gives triangular
-rows $u_i+\sum_{j>i}a_{ij}u_j$ without changing the ideal of powers.
+and $m_i\ge m_j$. In characteristic zero the exponent is one. For the
+last row compare first at exponent $m_{n-1}$, then raise the congruence
+to the power $m_n/m_{n-1}$. Rescaling pivots by units now gives rows
+$u_i+\sum_{j>i}a_{ij}u_j$ without changing the ideal of powers.
 
-The resulting monic relations have leading monomials $y_i^{qm_i}$.
-Reduction over $K$ strictly decreases lex order in each degree, so the
-corresponding box spans. By \eqref{eq:lift} and \eqref{eq:hilbert} its
-cardinality in each degree is exactly the right dimension after extension
-to $D$. Thus these are basis monomials, and any out-of-box product reduces
-to smaller terms. Applying Lemma~\ref{lem:pivots} to the inverse image of
-$U\otimes D$ in \eqref{eq:lift} proves \eqref{eq:shadow} by the same
-inclusion as in Lemma~\ref{lem:transfer}.
+The resulting relations are monic with leading monomials $y_i^{dm_i}$.
+Reduction decreases lex order in a fixed degree, so the corresponding
+box spans. Its cardinality agrees degree by degree with the right dimension
+by \eqref{eq:hilbert} and \eqref{eq:lift}, hence this is a basis. Products
+outside the box reduce to strictly smaller terms. Apply
+Lemma~\ref{lem:pivots} to the inverse image of $U_D$ in \eqref{eq:lift}
+and use \eqref{eq:scalar} to obtain \eqref{eq:shadow}.
 \end{proof}
 
-The exponent condition enters the elimination, not the Hilbert series.
-For example, in characteristic zero take $X=y_1^2$, $Y=y_2^2$, $Z=y_3^2$
-and the relations $X+Y+Z,X^2,(X+Z)^2$. Modulo the first, the latter two
-give $(Y+Z)^2,Y^2$. Their difference has leading monomial $YZ$, outside
-$(X,Y^2,Z^2)$. Thus this fixed-order initial ideal is not the desired one
-for the excluded exponents $(1,2,2)$. This is not a failure of EGH.
+The exponent restriction enters the elimination step. For instance, in
+characteristic zero set $X=y_1^2$, $Y=y_2^2$, $Z=y_3^2$ and consider the
+relations $X+Y+Z,X^2,(X+Z)^2$. After eliminating $X$ the latter two give
+$(Y+Z)^2,Y^2$. Their difference has leading monomial $YZ$, outside
+$(X,Y^2,Z^2)$. This concerns the fixed elimination order, not a failure
+of the Hilbert function conjecture.
 
-\subsection{Adjoining a large degree}
-We give the extension argument, including the equality case, in a form
-that keeps track of the hypothesis on the preceding \emph{forms}. Compare
-the fast-growth theorems of \cite{CM,CDS}.
-
-\begin{theorem}\label{thm:append}
-Start with any family as in Proposition~\ref{prop:slice} for which EGH
-holds in all ambient dimensions over the fields under consideration.
-Append a form of degree $d\ge d_r$ regular on the preceding quotient. If
-\begin{equation}\label{eq:append}
-                      d\ge m:=\sum_{i=1}^r(d_i-1),
-\end{equation}
-then EGH holds for the enlarged sequence. This operation can be iterated.
-\end{theorem}
-\begin{proof}
-The enlarged family is stable under slicing by permutation of regular
-sequences. We may therefore suppose $r=n-1$ and $k$ infinite. Put
-$C=S/(f_1,\ldots,f_{n-1})$ and $A=C/(f_n)$ with $\deg f_n=d$.
-The socle degree of $A$ is $m+d-1$. By Section~\ref{sec:duality} we need
-only test steps ending in degree at most $\lfloor(m+d)/2\rfloor$. For
-$t+1<d$ both the multiplication problem and the two box layers are
-unchanged by appending the last equation. Use Proposition~\ref{prop:shadow}
-for the preceding partial sequence. This suffices for $d>m$.
-
-Let $d=m$. Only $t=m-1$ remains. After factoring out any linear members
-of the prefix and deleting the corresponding zero-width coordinates,
-relabel the variables and forms. At least three variables remain: with
-at most one nonlinear preceding form, $m$ would be strictly less than $d$.
-In particular all the remaining degrees are at least two.
-
-\smallskip\noindent\emph{The two box layers.}
-Index both layers by the exponents in the first $n-1$ variables, the last
-exponent being determined by total degree. The source omits only the top
-tuple, and the target omits only the zero tuple. A nonempty proper prefix
-of the source avoids zero, so multiplication by $y_n$ reproduces all its
-tuples. Multiplication by the other variables gives earlier tuples, adding
-exactly the top tuple: the first source tuple is one step below it. Hence
-the shadow size is $a+1$ for $0<a<H_{m-1}$, and is $H_m$ for the full
-layer. The full and empty cases are automatic in $A$.
-
-\smallskip\noindent\emph{Dehomogenization.}
-Choose a regular linear form $x$ on $C$ and put
+\section{Limits of the comparison}\label{sec:limits}
+\subsection{The remaining module inequality}
+For $\be=(\be',c)$ as in Section~\ref{sec:induction}, suppose only that
+$\SecQ(\be')$ is available. The proof of \eqref{eq:ranges} still applies,
+so the unaccounted interval before the equality argument is
 \[
-    R=(C_x)_0,\qquad F_i=\{h/x^i:h\in C_i\}\subset R,\qquad F_{-1}=0.
+                              c-1\le t\le s_0-1.
 \]
-These are spaces of fractions. Injectivity of $x$ identifies
-$F_i/F_{i-1}$ with $(C/(x))_i$, compatibly with products. The associated
-graded algebra is therefore an Artinian complete intersection of socle
-degree $m$. The filtration is exhaustive, so $F_m=R$ is finite-dimensional
-and $F_{m-1}$ is a hyperplane. It contains no nonzero ideal of $R$:
-the associated graded of such an ideal, with the induced filtration, would
-be nonzero and miss the socle, contrary to the perfect pairings.
+If $c<s_0$ this has $s_0-c+1$ degrees. In \eqref{eq:dehom} the filtration
+now stabilizes at $F_{s_0}=E$ by \eqref{eq:M}, and $f$ is still invertible.
+We have $V_t=F_t/fF_{t-c}$. For the inverse image $\widetilde U$ of
+$U\subseteq V_t$ in $F_t$, dehomogenization gives exactly
+\begin{align*}
+ \dim_D U&=\dim_D\widetilde U-\dim_D F_{t-c},\\
+ \dim_D\lin U&=\dim_D\Big(\sum_i T_i\widetilde U+fF_{t+1-c}\Big)
+                               -\dim_D F_{t+1-c}.
+\end{align*}
+Indeed one must add the target relation space before quotienting and
+subtract its full dimension. A comparison on the associated graded
+pieces does not by itself control the intersection with that relation
+space. For example $\EGH(2,2,2,2)$ does not establish
+$\SecQ(2,2,2,2)$: the latter asks also about noncentral sections, with
+$c=2$, $s_0=3$ and remaining degrees $1,2$. This is why the conditional
+step in Theorem~\ref{thm:C} cannot simply be iterated as a scalar induction.
 
-Set $K=F_1$. It contains $1$, generates $R$ as an algebra and has dimension
-$n$. Since $f_n$ is regular on $C$, $g=f_n/x^m$ acts injectively on $R$,
-so is a unit. For $0\ne V\subsetneq F_{m-1}$ corresponding to the subspace
-in degree $m-1$, its shadow in $A$ identifies with $KV/(KV\cap kg)$.
-We have $V\subsetneq KV$, since equality would make $V$ an ideal. The
-only way to miss the desired bound is therefore
-\begin{equation}\label{eq:bad}
-                \dim KV=\dim V+1,\qquad g\in KV.
-\end{equation}
-
-\smallskip\noindent\emph{Excluding the one-dimensional increase.}
-Assume \eqref{eq:bad}. The unit $g$ might itself be in $V$. Instead choose
-$h\in KV\setminus V$ and take $w=g+th$ with $t\in k$. The determinant of
-multiplication by $g+th$ is nonzero at $t=0$, and at most one $t$ puts
-$g+th$ in $V$. Since $k$ is infinite we can choose a unit $w\in KV\setminus V$.
-Replace $V$ by $w^{-1}V$ and $KV$ by $w^{-1}KV$. This preserves the
-absence of nonzero ideals in $V$, since multiplication by a unit fixes each
-ideal as a set. We now have
+\subsection{An obstruction to prescribing all powers}
+Even when the original equations are simple, it can be impossible to
+find nonzero pencils with the individual smaller nilpotence exponents.
+In five variables take
 \[
-                 W=KV=V\oplus k1\ne R,
+                 f_i=x_i(x_i-x_5)\quad(1\le i\le4),\qquad f_5=x_5^3.
 \]
-where properness follows from the original strict inclusion in the hyperplane.
+The equations form a regular sequence: their only common affine zero
+over the algebraic closure is the origin. Their pairwise coprime leading
+monomials are the indicated pure powers. Suppose a linear form
+$Y=\sum_{i=1}^5 x_i a_i$ over a division ring containing $k$ centrally
+satisfies $Y^2=0$ modulo these equations. Only the first four equations
+can occur in degree two. Evaluate their polynomial identity for $Y^2$
+at $p_\epsilon=(\epsilon_1,\ldots,\epsilon_4,1)$ with
+$\epsilon_i\in\{0,1\}$. Then $Y(p_\epsilon)^2=0$, whence
+$Y(p_\epsilon)=0$. The zero choice gives $a_5=0$ and the four unit
+choices give $a_1=\cdots=a_4=0$. These are points over $k$ itself; no
+extension of the center of $D$ is used. This obstructs the proposed
+pencils, not EGH.
 
-Let $H=\{h\in R:hV\subseteq V\}$. By commutativity this unital subalgebra
-preserves $W=KV$. Its action on $W/V$ gives a surjection $H\to k$, with
-kernel $J=\{h\in H:hW\subseteq V\}$. Evaluating at $1$ gives $J\subseteq V$.
-Also $KJ\subseteq H$ since $jKV\subseteq V$ for $j\in J$.
-
-If some $j\in J$ is not nilpotent, $J$ contains a nonzero idempotent $e$.
-Indeed, factor its minimal polynomial as $t^a b(t)$ with $b(0)\ne0$ and
-$\deg b>0$; $a\ge1$ since $j$ acts as zero on $W/V$. Take a polynomial
-zero modulo $t^a$ and one modulo $b$, and evaluate at $j$. Now
-$Ke\subseteq H$ and $Ke=(Ke)e\subseteq He\subseteq J$. Repeating this
-argument gives $K^i e\subseteq J$ for all $i$, so $Re\subseteq V$, a
-contradiction. Thus every $j\in J$ is nilpotent. Each $aj$, $a\in K$,
-is then nilpotent in $H$, so acts trivially on $W/V$. This gives
-$KJ\subseteq J$, making $J$ an $R$-ideal in $V$. Hence $J=0$ and $H=k1$.
-
-For $a\in K$ write $av=T_a(v)+\lambda_a(v)1$ on $V$, with $T_a(v)\in V$.
-Computing $bav=abv$ modulo $W$ gives
-\[
-       \lambda_a(v)\bar b=\lambda_b(v)\bar a\quad\text{in }R/W.
-\]
-The map $a\mapsto\lambda_a$ has kernel $K\cap H=k1$ and rank $n-1\ge2$.
-Two independent functionals force both corresponding classes to vanish.
-Using one of them against each other element of $K$ gives $K\subseteq W$.
-Now $KW=KV+K\subseteq W$ and $1\in W$, forcing $W=R$. This contradiction
-excludes \eqref{eq:bad} and proves the theorem.
-\end{proof}
-
-\section{Limits of the comparison and finite checks}\label{sec:limits}
-\subsection{Changing several degrees}
-Here is a quantitative comparison that does not require the smaller
-sequence to have any special form. Let $r=n$, $e_i\ge d_i$ coordinatewise,
-and suppose EGH holds uniformly for all regular sequences of the ordered
-degrees $\be=(e_1,\ldots,e_n)$, including after field extension. Put
-$\delta=\sum_i(e_i-d_i)$ and $\Delta_j=H_j^{\be}-H_j^{\bd}$.
-For $U\subseteq A_t$ of dimension $a$ one has
-\begin{equation}\label{eq:pad}
- \dim A_1U\ge\max\{L_{t+\delta}^{\be}(a),
-                           L_t^{\be}(a+\Delta_t)-\Delta_{t+1}\}.
+\subsection{Changing the degrees by multiplication}
+There is a simpler scalar argument for a single smaller degree, which
+also shows why increasing several degrees can lose information. For a
+full sequence let $\bd'=(d'_1,\ldots,d'_n)$ be nondecreasing with
+$d'_i\ge d_i$ and suppose $\EGH(\bd')$ holds. Write
+$\delta=\sum_i(d'_i-d_i)$, $\Delta_t=H^{\bd'}_t-H^{\bd}_t$ for the
+difference of the box dimensions. For $U\subseteq A_t$, $u=\dim_k U$,
+\begin{equation}\label{eq:padding}
+ \dim_k\lin U\ \ge\ \max\{L_{\bd',t+\delta}(u),
+                         L_{\bd',t}(u+\Delta_t)-\Delta_{t+1}\}.
 \end{equation}
-Indeed over an infinite extension replace $f_i$ by $h_i f_i$ one at a
-time, taking $h_i$ of the required degree regular modulo the other current
-forms as in Corollary~\ref{cor:smaller}. This preserves regularity at each
-step. Composing the colon injections embeds $A(-\delta)$ in the new
-quotient by multiplication by $\prod_i h_i$, giving the first bound. Under
-the natural surjection back to $A$ the inverse image of $U$ in degree $t$
-has dimension $a+\Delta_t$. Its shadow maps onto $A_1U$ with kernel of
-dimension at most $\Delta_{t+1}$, giving the second. Both dimensions are
-unchanged by extension of the field.
+Over an infinite extension, change one form $f_i$ at a time to $h_if_i$,
+where $h_i$ is a power of a regular linear form modulo the other current
+forms, or $1$ for an unchanged degree. If $I'$ is their ideal then
+$(I',h_if_i):h_i=(I',f_i)$. Multiplication by $\prod_i h_i$ thus
+embeds $A(-\delta)$ into the new quotient, giving the first bound.
+Under the natural surjection back to $A$, the inverse image of $U$ in
+degree $t$ has dimension $u+\Delta_t$. Its shadow maps onto $\lin U$
+with kernel of dimension at most $\Delta_{t+1}$, giving the second.
 
-In positive characteristic a sufficiently large common power of $p$ is
-available for $\be$. But even with $\bd=(2,2,2,2)$, $\be=(3,3,3,3)$,
-$t=1$, $a=2$, the required bound is $5$, whereas the terms of
-\eqref{eq:pad} are $3$ and $7-4=3$. This is a limitation of those two
-comparisons, not a counterexample to EGH.
+When $\bd=(a,d^{[n-1]})$ and $\bd'=d^{[n]}$, multiplication by
+$y_1^{d-a}$ identifies the smaller box layer with the prefix in the larger
+layer having first exponent at least $d-a$. It preserves the order and
+all surviving increments, so the first bound is exact as a box comparison.
+On the other hand, for $\bd=2^{[4]}$, $\bd'=3^{[4]}$, $t=1$, $u=2$,
+the required bound is $5$ and the two terms are $3$ and $7-4=3$.
 
-Nor do the two coefficient constructions directly cover general degrees.
-For example, in characteristic zero the Lie subalgebra generated by $V$
-in $T(V)$ consists of primitive elements for the coproduct with
-$\Delta(v)=v\otimes1+1\otimes v$, since brackets preserve primitivity.
-But $\Delta(v^3)$ has the mixed term $3v^2\otimes v$ for $v\ne0$.
-For unequal degrees, suppose a column $Y=\sum_j x_je_j$ satisfies
-$Y^{d_1}\in(f_1,\ldots,f_n)(S\otimes D)$. Only the degree-$d_1$ equations
-can occur on the right in this degree. At a common nonzero $k$-point $v$
-of those equations we would have $(\sum_j v_j e_j)^{d_1}=0$, hence
-$\sum_j v_j e_j=0$ in $D$. This obstructs independence over $k$ for such
-a column. A merely geometric point does not justify this evaluation in
-$D$: extending its center need not preserve division.
+\section{Finite checks}\label{sec:checks}
+The accompanying \texttt{verify.py} uses exact arithmetic. We describe
+the inputs and counts to distinguish checks on finite flags from
+exhaustive calculations. None of the tests certifies the generic division
+argument, a Chow or $K$-theory assertion, or a universal shadow inequality.
 
-\subsection{An example in characteristic two}
-Consider $A=\FF_2[x,y,z]/(x^2+yz,y^3,z^4)$. Monicity in $x$ after
-imposing $y^3,z^4$ proves regularity and gives the box basis. Its Hilbert
-function is $(1,3,5,6,5,3,1)$. By \eqref{eq:dual} only degrees zero, one
-and two need checking. The first is immediate. In degree one a space of
-dimension $a$ generates $6-\binom{4-a}{2}$ quadrics in the polynomial
-ring, by a change of variables. At most one dimension is lost in the
-quotient, giving the bounds $0,2,4,5$ (use zero for the empty space).
-In degree two the comparison prefix runs through $xy,xz,y^2,yz,z^2$,
-with successive shadow sizes $2,3,4,5,6$.
+\paragraph{Cyclic products.}
+For $d=2,\ldots,6$ in characteristics $0,2,3,5,7$, the script computes
+the Gaussian row at $d$ and expands the two-block pencil on every state,
+regarding the slot labels as independent commuting indeterminates. For
+$d=3,4$ it also uses three blocks. Coefficients in the clock variable
+are reduced modulo the cyclotomic polynomial of its prime-to-characteristic
+order, then modulo the characteristic if positive. This checks $25$ rows
+and $35$ pencil identities, including the torus weights, wrap and rotation
+correction. A wrong clock and an omitted nontrivial correction serve as
+controls. For $(d,N,r)=(3,4,1),(3,2,2),(4,2,2),(4,3,1)$ it enumerates
+$3{,}030$ squarefree terms of total degree $Nr$ in all, comparing the
+survivors on the diagonal with the four independent-rotation orbits.
 
-The fourth-degree relation is invisible in this step. The partial
-quotient by $x^2+yz,y^3$ is free over $\FF_2[z]$ on $x^a y^b$ for
-$a<2$, $b<3$. Dehomogenizing at $z=1$ identifies the degree-two and
-degree-three pieces with $\langle1,x,x^2,x^3,x^4\rangle$ and all of
-$\FF_2[x]/(x^6)$, respectively, since $y=x^2$. Multiplication by $z$ is
-the inclusion. If a nonzero space in the first piece did not grow, its
-image would be stable under $x$ and hence an ideal. Every nonzero ideal
-contains $x^5$, a contradiction. This gives precisely the lower bounds
-without enumeration.
+\paragraph{Incidence.}
+For binary cubics modulo $\langle x^3,y^3\rangle$ take retained factors
+$ax+by,cx+dy$. At a dual obstruction $(1,t)$ the two contractions are
+\[
+              A=ad+bc+tbd,\qquad B=ac+t(ad+bc).
+\]
+The leading monomials of $A$ and $cA-dB$ for weights $(3,0,2,0)$ on
+$(a,b,c,d)$ are $ad$ and $bc^2$, both with coefficient one. The script
+checks this coprime pair over $\ZZ$ on both charts, interchanging the
+coordinates for the second. It witnesses the codimension bound for this
+example, not the entire determinantal scheme.
 
-\subsection{Finite checks}
-The accompanying \texttt{verify.py} uses exact arithmetic. The following
-counts distinguish exhaustive tests from tests on flags. For the quadratic
-systems in the script, the middle two columns count subspaces over
-$\FF_2$ in layers of dimension at most six and additional flag steps over
-$\FF_2,\FF_5,\mathbb Q$, respectively. The last column concerns a separate
-characteristic-two family with coefficients in a localized Weyl algebra.
+\paragraph{Scalar quotients.}
+For each of the following six pairs $(n,d)$ the script uses two systems
+over $\QQ,\FF_2,\FF_3,\FF_5,\FF_7$. The first consists of
+$x_i^{d-1}(x_i-x_{i+1})$ for $i<n$ and
+$x_n^d+x_n^{d-2}x_1(x_1-x_2)$. The second is cyclic, with forms
+\[
+      x_i^{d_i}-\lambda_i x_i^{d_i-2}x_{i+1}x_{i+2},\qquad
+      \lambda_i=1\ (i<n),\quad\lambda_n=2.
+\]
+Here $d_i=d$ in the table. All monomial multiples of the equations in
+each degree are put in echelon form, without assuming that box monomials
+are a basis. The resulting dimensions through the first zero are
 \begin{center}
-\begin{tabular}{rrrr}
+\begin{tabular}{ccl}
 \toprule
-$n$ & Binary subspaces & Flag steps & Right-division flag steps\\
+$n$ & $d$ & Hilbert function from degree zero \\
 \midrule
-3 & 36 & 48 & 24\\
-4 & 2963 & 96 & 48\\
-5 & 752 & 252 & 96\\
-6 & 5654 & 534 & 192\\
-7 & 4 & 1146 & 384\\
-\midrule
-Total & 9409 & 2076 & 744\\
+3 & 3 & $1,3,6,7,6,3,1,0$ \\
+3 & 4 & $1,3,6,10,12,12,10,6,3,1,0$ \\
+4 & 3 & $1,4,10,16,19,16,10,4,1,0$ \\
+4 & 4 & $1,4,10,20,31,40,44,40,31,20,10,4,1,0$ \\
+5 & 3 & $1,5,15,30,45,51,45,30,15,5,1,0$ \\
+5 & 4 & $1,5,15,35,65,101,135,155,155,135,101,65,35,15,5,1,0$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-Only $n=3,4$ are exhaustive across all binary layers in the first family.
-The script checks the positive strands through $n+1$ of \eqref{eq:rightres}
-and, for $x^q+xy^{q-1},y^q$, the parity operator of \eqref{eq:hx} in all
-nonzero ground-field directions of $E$. Its ranks are $16$ of $32$ for
-$(p,q)=(3,3)$ and $512$ of $1024$ for $(2,4)$. It enumerates $3609$
-subspaces in the preceding example and as many in its pure-powers
-comparison. These calculations test finite instances only;
-neither generic division nor support over the algebraic closure is inferred
-from them.
+The same cycle is used for $(2,3,4,4)$ and $(2,3,3,4,4)$. In these
+$70$ systems the computed multiplication maps commute and the script
+checks $56{,}610$ nonempty flag prefixes. For both ternary cubic systems
+over $\FF_2$ it also checks every subspace in each nonzero layer by
+reduced row echelon enumeration: $69{,}796$ instances across systems and
+degrees. Three all-ones cycles retain a nonzero degree-seven piece, as
+expected for the nonregular controls.
+
+Further tests over the same five fields use $x_1^6$, the ternary cycles
+of degrees two and six, and $x_i^{d-1}(x_i-x_{i+1})$ for $i=1,2$ in
+four variables for $d=2$ and three variables for $d=6$. The partial
+systems are checked through degree $2d+1$, with the unbounded coordinates
+truncated beyond that degree. These $15$ full and $10$ partial systems
+give $8{,}385$ more flag prefixes. Separately the script tests $2{,}416$
+subsets of box layers and every proper segment length for five instances
+of \eqref{eq:critical}.
+
+\paragraph{A noncommutative section.}
+In Hamilton's quaternion division algebra over $\QQ$ use
+$Y=\mathrm i x_1+\mathrm j x_2+\mathrm k x_4$ and $Z=x_5$.
+The norm is a positive sum of squares on nonzero elements and
+$Y^2=-(x_1^2+x_2^2+x_4^2)$. The central equations are
+\[
+        x_1^2,\ x_2^3,\ x_3^3,\ (x_1^2+x_2^2+x_4^2)^2,\ x_5^4.
+\]
+In proposed coordinates $Y^aZ^b x_1^i x_2^j x_3^k$ times a right
+quaternion unit, the script checks the central equations and commutation
+of the variable maps on all $1{,}152$ rational basis columns. Scalar
+monomials and their four right translates generate with full rank, and
+the pencil action is checked on the scalar monomials. This tests the
+coordinate description independently by dimension. The script checks
+both inclusions of \eqref{eq:incoming} and the small and full shadow
+bounds, with $113$ leading layers and $1{,}244$ incoming rational basis
+rows. The residual list $(2,3,3)$ is an equality case. This example is
+not asserted to specialize the generic division algebra.
 
 \paragraph{Author contributions and use of AI.} Peiwei Wu and Qian Peng conceived the project, designed the research strategy, and supervised the verification and manuscript preparation. Large language models (Antigravity) were used as research assistants for proof exploration, computational verification scripts, and LaTeX drafting; all mathematical arguments and final claims were reviewed and verified by the authors.
 
@@ -1255,6 +1591,11 @@ theorem of Macaulay}, J. Combinatorial Theory \textbf{7} (1969), 230--238.
 G. Caviglia and D. Maclagan, \emph{Some cases of the Eisenbud--Green--Harris
 conjecture}, Math. Res. Lett. \textbf{15} (2008), 427--433.
 
+\bibitem[Chi]{Chi}
+B. Chi, \emph{The Eisenbud--Green--Harris and Lex-Plus-Powers conjectures
+in arbitrary characteristic}, preprint, December 13, 2026,
+doi:\texttt{10.5281/zenodo.25142464}.
+
 \bibitem[DC]{DC}
 \emph{Commuting Division-Coefficient Forms and the Artinian
 Eisenbud--Green--Harris Conjecture}, preprint, September 23, 2026,
@@ -1268,6 +1609,10 @@ Ast\'erisque \textbf{218} (1993), 187--202.
 D. Eisenbud, M. Green and J. Harris, \emph{Cayley--Bacharach theorems and
 conjectures}, Bull. Amer. Math. Soc. (N.S.) \textbf{33} (1996), 295--324.
 
+\bibitem[Fu]{Fulton}
+W. Fulton, \emph{Intersection Theory}, second edition, Ergebnisse der
+Mathematik und ihrer Grenzgebiete (3), vol.~2, Springer, 1998.
+
 \bibitem[GH]{GH}
 S. G\"unt\"urk\"un and M. Hochster, \emph{The Eisenbud--Green--Harris conjecture
 for defect two quadratic ideals}, Math. Res. Lett. \textbf{27} (2020), 1341--1365.
@@ -1280,12 +1625,14 @@ September 23, 2026, MathDB problem \texttt{of155e8629a9}, manuscript 200-01.
 J. Mermin and I. Peeva, \emph{Hilbert functions and lex ideals},
 J. Algebra \textbf{313} (2007), 642--656.
 
-\bibitem[Sh]{Shamash}
-J. Shamash, \emph{The Poincar\'e series of a local ring},
-J. Algebra \textbf{12} (1969), 453--470.
+\bibitem[Qu]{Quillen}
+D. Quillen, \emph{Higher algebraic $K$-theory I}, in \emph{Algebraic
+$K$-Theory I: Higher $K$-Theories}, Lecture Notes in Math. \textbf{341},
+Springer, 1973, 85--147.
 
-\bibitem[Ta]{Tate}
-J. Tate, \emph{Homology of Noetherian rings and local rings},
-Illinois J. Math. \textbf{1} (1957), 14--27.
+\bibitem[We]{Weibel}
+C. A. Weibel, \emph{The $K$-book: An Introduction to Algebraic $K$-theory},
+Graduate Studies in Mathematics \textbf{145}, American Mathematical Society,
+2013.
 \end{thebibliography}
 \end{document}
