@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint using the preferred citation below."
+type: software
+title: "The Eisenbud–Green–Harris conjecture for quadrics and for prime powers in matching characteristic"
+version: "1.0.0"
+date-released: "2026-12-19"
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+contact:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+keywords:
+  - Eisenbud–Green–Harris conjecture
+  - Hilbert functions
+  - complete intersections
+  - lex-plus-powers ideals
+  - division rings
+  - restricted Lie algebras
+preferred-citation:
+  type: unpublished
+  title: "The Eisenbud–Green–Harris conjecture for quadrics and for prime powers in matching characteristic"
+  authors:
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+  year: 2026
+  date-released: "2026-12-19"
+  version: "1.0.0"
+  notes: "Preprint."

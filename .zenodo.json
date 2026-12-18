@@ -1,0 +1,37 @@
+{
+  "title": "The Eisenbud–Green–Harris conjecture for quadrics and for prime powers in matching characteristic",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-19",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "type": "ContactPerson",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "notes": "Corresponding author: Qian Peng (qianpeng@student.unimelb.edu.au).",
+  "description": "<p>We prove the Eisenbud–Green–Harris conjecture for regular sequences of quadrics over every field, including characteristic two, and for regular sequences of common degree p<sup>e</sup> in characteristic p &gt; 0. Both results hold for every sequence length and every ambient dimension at least that length.</p><p>Commuting linear forms with division-ring coefficients transfer a monomial shadow bound to a complete intersection. We construct the coefficient rings using graded Clifford algebras and quotients of enveloping algebras. Mixed-degree consequences cover one smaller degree, specified powers of equal-degree regular sequences, and sufficiently large regular extensions. The accompanying Python script performs exact finite checks.</p>",
+  "keywords": [
+    "Eisenbud–Green–Harris conjecture",
+    "Hilbert functions",
+    "complete intersections",
+    "lex-plus-powers ideals",
+    "division rings",
+    "restricted Lie algebras"
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0"
+}
