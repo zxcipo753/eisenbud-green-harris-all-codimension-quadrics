@@ -9,7 +9,12 @@ from fractions import Fraction
 from functools import lru_cache
 from itertools import combinations, product
 from math import prod
+from platform import python_implementation, python_version
 from random import Random
+
+__version__ = '2.1.0'
+SCALAR_SEED = 202612
+SECTION_SEED = 11235
 
 
 def accumulate(target, source, scale, prime=0):
@@ -113,7 +118,9 @@ def check_boxes():
         assert len(sizes) == prod(prefix) == sizes[-1] + 1
         assert all(size == count + 1 for count, size in enumerate(sizes)
                    if 0 < count < len(sizes) - 1)
-    print('Box subsets:', subsets, '| borderline prefixes: 5')
+    sizes, masks = shadows((3, 2), 1)
+    assert sizes[1] == 2 and bin(masks[1]).count('1') == 1
+    print('Box subsets:', subsets, '| borderline prefixes: 5 | unordered (3,2) control: 1 < 2')
 
 
 def equations(degrees, family, extra=0):
@@ -204,8 +211,9 @@ def binary_exhaustion(maps, sizes):
 
 
 def test_quotient(degrees, family, prime, extra=0):
+    """Restart the mixed-flag stream per system, then advance in degree order."""
     forms = equations(degrees, family, extra)
-    rng = Random(202612 + prime)
+    rng = Random(SCALAR_SEED + prime)
     previous = None
     previous_maps = None
     flags = exhaustive = 0
@@ -506,8 +514,11 @@ def check_quaternion_layers():
             assert not image
         assert not sum_squares(sum_squares(vector))
 
-    rng = Random(11235)
+    rng = Random(SECTION_SEED)
     checked = incoming = 0
+    critical = proper = sharp = 0
+    critical_degree = prefix[-1] - 1
+    critical_width = len(box(prefix)[critical_degree])
     for degree, words in enumerate(box(degrees)[:-1]):
         columns = []
         full = Span()
@@ -555,16 +566,28 @@ def check_quaternion_layers():
                             target = increment(alpha, axis)
                             assert not output_layers[target].add(image), (degree, alpha, 'shift')
                             incoming += 1
-                minimum = shadows(prefix, degree - sum(alpha))[0][len(part) // 4]
+                residual = degree - sum(alpha)
+                dimension = len(part) // 4
+                minimum = shadows(prefix, residual)[0][dimension]
                 assert len(shadow) % 4 == 0 and len(shadow) >= 4 * minimum
+                if residual == critical_degree:
+                    critical += 1
+                    if 0 < dimension < critical_width:
+                        proper += 1
+                        assert minimum == dimension + 1
+                        sharp += len(shadow) == 4 * minimum
                 checked += 1
     print('H(Q) | scalar columns:', 4 * len(states), '| leading layers:', checked,
           '| incoming Q-basis rows:', incoming)
+    print('Residual (2,3,3) degree 2 | layers:', critical,
+          '| nonzero proper:', proper, '| sharp among these:', sharp)
 
 
 def main():
     if not __debug__:
         raise SystemExit('Assertions required; run without -O or PYTHONOPTIMIZE.')
+    print('Verifier', __version__, '|', python_implementation(), python_version(),
+          '| seeds: scalar', SCALAR_SEED, '+ characteristic, section', SECTION_SEED)
     check_cyclic()
     check_diagonal()
     check_incidence()

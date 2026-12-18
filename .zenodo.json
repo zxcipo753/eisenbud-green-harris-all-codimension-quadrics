@@ -2,7 +2,7 @@
   "title": "The Eisenbud–Green–Harris conjecture for equal degrees in arbitrary characteristic",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "publication_date": "2026-12-19",
   "language": "eng",
   "creators": [
@@ -22,8 +22,8 @@
       "orcid": "0009-0009-2486-2485"
     }
   ],
-  "notes": "Corresponding author: Qian Peng (qianpeng@student.unimelb.edu.au).",
-  "description": "<p>We prove the Eisenbud–Green–Harris Hilbert function conjecture for regular sequences of any common degree d &ge; 2, in every codimension and over every field, including characteristic zero. The result allows extra ambient variables. Cyclic linear pencils yield generic powers in a basepoint-free linear system. Integral rank divisibility in K-theory gives a division ring of equivariant rational matrices, and graded exact sequences and homogeneous bases transfer the monomial shadow bound.</p><p>For mixed degrees we reduce removal of the largest equal-degree block to a stronger shadow inequality for central-power section modules. We prove that inequality for nondecreasing prefixes in which each degree is at least the sum of the preceding degrees minus the number of preceding forms. General mixed degree sequences remain open in this approach. The accompanying Python verifier performs exact finite checks, not a certification of the universal results.</p>",
+  "notes": "Corresponding author: Qian Peng (qianpeng@student.unimelb.edu.au). Zenodo concept DOI (all versions): 10.5281/zenodo.25393457.",
+  "description": "<p>We give an independent proof of the Eisenbud–Green–Harris Hilbert function conjecture for homogeneous regular sequences of any common degree d &ge; 2 over every field, allowing extra variables. Cyclic products and integral rank divisibility in K-theory give commuting pencils over a division ring with independent generic powers. We explain how the existence assertion also follows conditionally from Proposition 2.2 of B. Chi's preliminary note of December 13, 2026. Our proof does not assume that proposition.</p><p>For mixed degrees we reduce removal of the largest equal-degree block to a shadow inequality for central-power sections. We prove the inequality for arbitrary one-sided subspaces over any division ring when the residual list is separated: it is empty or nondecreasing with entries at least two, each at least the sum of the preceding entries minus their number. The residual forms and positive powers of the pairwise commuting linear pencils must together form a homogeneous regular sequence over a central subfield. General mixed degrees remain open in this approach. The accompanying Python verifier performs exact finite checks, not a certification of the universal results.</p>",
   "keywords": [
     "Eisenbud–Green–Harris conjecture",
     "Hilbert functions",
@@ -35,7 +35,8 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "10.5281/zenodo.25393458",
+      "identifier": "10.5281/zenodo.25394612",
+      "scheme": "doi",
       "relation": "isNewVersionOf",
       "resource_type": "publication-preprint"
     }

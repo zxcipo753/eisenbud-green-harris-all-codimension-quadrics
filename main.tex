@@ -55,16 +55,15 @@
 \maketitle
 
 \begin{abstract}
-We prove the Eisenbud--Green--Harris Hilbert function conjecture for
-regular sequences of any common degree $d\ge2$, in every codimension and
-over every field. The polynomial ring may have more variables than the
-length of the sequence. We construct commuting linear pencils over a
-division ring whose $d$th powers are independent generic members of a
-basepoint-free linear system. Cyclic products of distinct linear forms
-allow the construction in small characteristic. An integral calculation
-in $K$-theory on a product of projective lines forces every nonzero
-equivariant rational matrix to have full rank. Graded exact sequences
-then give a basis in which multiplication controls monomial shadows.
+We give an independent proof of the Eisenbud--Green--Harris Hilbert
+function conjecture for regular sequences of any length and common
+degree $d\ge2$ over every field, allowing extra variables. We construct
+commuting linear pencils over a division ring whose $d$th powers are
+independent generic members of a basepoint-free system. Cyclic products
+work even when the characteristic divides $d$. Over the algebraic closure,
+an integral $K$-theory calculation on a product of projective lines forces
+full rank for nonzero equivariant rational matrices. Graded exact sequences
+then give a basis for comparing monomial shadows.
 For mixed degrees we reduce removal of the entire largest-degree block
 to a shadow inequality for modules with noncentral linear relations.
 We prove this inequality for separated prefixes, including equality in
@@ -100,9 +99,9 @@ For every $n\ge1$ and $q\ge n$, EGH holds when $d_1=\cdots=d_n=d\ge2$.
 That is, $\EGH(d^{[n]})$ holds over every field, including characteristic
 zero, with no restriction on the number $q-n$ of extra variables.
 
-More generally, $\EGH(\be,d^{[r]})$ holds for every separated prefix
-$\be$ with all $e_i\le d$ and every $r\ge1$. The comparison ideals can
-be taken lex-plus-powers.
+More generally, for $d\ge2$ and $r\ge1$, $\EGH(\be,d^{[r]})$ holds for
+every separated prefix $\be$ with all $e_i\le d$. The comparison ideals
+can be taken lex-plus-powers.
 \end{mainthm}
 
 This includes $(a,d^{[r]})$, $(a,b,d^{[r]})$ and $(2,b,c,d^{[r]})$ in
@@ -134,45 +133,58 @@ $N$ is the number of cyclic blocks in each pencil. Merely constructing
 matrices with the displayed powers would not give division.
 
 \paragraph{The residual problem.}
-For a box of exponent bounds $0\le\alpha_i<e_i$, write
+Fix an integer $m\ge0$ and an ordered list $\be=(e_1,\ldots,e_m)$ of integers,
+either empty or with $2\le e_1\le\cdots\le e_m$. In the box
+$0\le\alpha_i<e_i$, write
 $L_{\be,t}(u)$ for the number of distinct allowed increments of the
-first $u$ degree-$t$ monomials in descending lexicographic order.
-On a graded space with central variables let $\lin U=\sum_i x_iU$.
-The following definition allows division rings of arbitrary dimension
-over their center.
+first $u$ degree-$t$ monomials in descending lexicographic order, with
+the first coordinate most significant. The empty list gives just the unit.
 
-Let $L\subseteq Z(D)$ be a field, $P=D[x_1,\ldots,x_{m+\ell}]$,
-$g_i\in L[x]$ of degrees $e_i$, and $Y_1,\ldots,Y_\ell\in P_1$ pairwise
-commuting. Suppose that, for integers $p_j\ge1$,
+Let $\ell\ge0$ be an integer, let $D$ be any division ring, of possibly infinite
+dimension over its center, and let $L\subseteq Z(D)$ be a field. Set
+$P=D[x_1,\ldots,x_{m+\ell}]$ with central variables of degree one and
+$D$ in degree zero. Write $\lin U=\sum_i x_iU$. Choose homogeneous forms
+$g_i\in L[x]_{e_i}$, pairwise commuting pencils $Y_1,\ldots,Y_\ell\in P_1$
+and integers $p_j\ge1$ such that
 \begin{equation}\label{eq:centraldata}
- h_j=Y_j^{p_j}\in L[x],\qquad
+ h_j=Y_j^{p_j}\in L[x]_{p_j},\qquad
  g_1,\ldots,g_m,h_1,\ldots,h_\ell
  \text{ form a regular sequence in }L[x].
 \end{equation}
-The $p_j$ need not be prime powers. The \emph{central-power sections} on
-the two sides are
+The $p_j$ need not be ordered or prime powers. The pencils need not be
+central. The two \emph{central-power sections} are
 \begin{equation}\label{eq:sections}
  V=P\Big/\Big(\sum_i g_iP+\sum_jY_jP\Big),\qquad
  V^{\mathrm l}=P\Big/\Big(\sum_i Pg_i+\sum_jPY_j\Big).
 \end{equation}
 These are a right and a left module, respectively, not in general rings.
-Write $\SecQ(\be)$ for the following assertion for \emph{all} such data,
-including $\ell=0$:
+For the ordered list $\be$, write $\SecQ(\be)$ for the following
+assertion for \emph{all} such data, including $\ell=0$:
 \begin{equation}\label{eq:Q}
        \dim_D\lin U\ \ge\ L_{\be,t}(\dim_D U)
-       \qquad\text{for all right subspaces }U\subseteq V_t,\quad t\ge0.
+       \qquad\text{for every }t\ge0\text{ and right }D\text{-subspace }U\subseteq V_t.
 \end{equation}
-The left assertion is equivalent by passage to the opposite division ring.
+The analogous assertion for left $D$-subspaces of $V^{\mathrm l}_t$ is
+equivalent by passage to the opposite division ring.
+
+Order is essential. For $(3,2)$ the inequalities \eqref{eq:separated}
+alone hold, but in $k[x_1,x_2]/(x_1^3,x_2^2)$ the first monomial $x_1$
+has two successors whereas $kx_2$ has shadow dimension one.
+Homogeneity is needed even to define the graded pieces: the regular
+element $x^2-1$ has degree two but does not give a graded quotient.
 
 \begin{mainthm}[Largest-block removal and separated sections]\label{thm:C}
-\leavevmode
+Let $\be$ be empty or satisfy $2\le e_1\le\cdots\le e_m$.
 \begin{enumerate}
-\item If $e_i<d$ for all $i$ and $r\ge1$, then
-$\SecQ(\be)\Longrightarrow\EGH(\be,d^{[r]})$. In the full case it suffices
-to have \eqref{eq:Q} for the section constructed from the degree-$d$ part
-of the defining ideal.
-\item If $\be$ satisfies \eqref{eq:separated}, then $\SecQ(\be)$ holds,
-on both sides, including every equality case in \eqref{eq:separated}.
+\item For $d\ge2$, $r\ge1$ and all $e_i<d$, we have
+$\SecQ(\be)\Longrightarrow\EGH(\be,d^{[r]})$. A weaker input suffices:
+for \emph{each} full homogeneous regular sequence of these degrees
+($q=m+r$) over every field, construct a section with $\ell=r$ and all
+$p_j=d$ as in Section~\ref{sec:layers} from the degree-$d$ part of its
+own defining ideal. For that section require \eqref{eq:Q} in every degree
+for every right $D$-subspace.
+\item If $\be$ is separated in the sense of the definition above, then
+$\SecQ(\be)$ holds on both sides, including equality in \eqref{eq:separated}.
 \end{enumerate}
 \end{mainthm}
 
@@ -183,17 +195,95 @@ remain open in this approach. Section~\ref{sec:limits} isolates the
 uncontrolled degrees and gives an obstruction to prescribing separate
 nilpotence exponents directly.
 
-\paragraph{Context.}
-For reduction to the Artinian problem and the fast-growth condition see
-Caviglia--Maclagan \cite{CM} and Caviglia--De Stefani \cite{CDS}.
-For quadratic results and background see \cite{GH,CDSS,Ab}.
-Commuting forms with division coefficients occur in \cite{DC}; see also
-\cite{LPP} for a stronger Betti-number question. A preprint of Chi
-\cite{Chi} announces results for arbitrary degrees via triangular
-relations over a central division algebra. We do not use or assess those
-claims. Our assertions concern Hilbert functions, and the scope of the
-mixed-degree conclusion here is that of Theorem~\ref{thm:C} and the
-extensions in Section~\ref{sec:extensions}.
+\paragraph{Known scalar cases.}
+Caviglia--Maclagan \cite[Theorem~2]{CM} proved the strict fast-growth
+case. Caviglia--De Stefani \cite[Theorem~3.6, Corollary~3.7 and
+Proposition~3.8]{CDS} proved the non-strict scalar append theorem, hence
+EGH for separated lists, and treated $(3,d,d)$ and $(2,2,d,d)$; see
+also \cite[Theorem~4.1]{CDSS}. A constant suffix in
+Theorem~\ref{thm:A} need not satisfy any growth condition. The distinction
+in Theorem~\ref{thm:C}(2) is the quantification over one-sided sections.
+
+For five quadrics see the independent proof in \cite[Theorem~4.14]{CDSS}.
+As pointed out in \cite[\S3]{Ab}, the nonzero-combination assertion used
+in \cite[Proposition~3.12]{GH} fails: equal dimensions of $gA_1$ and
+$hA_1$ do not identify the two images. Indeed, in the example of
+\cite{Ab}, take $A=k[x_1,\ldots,x_5]/(x_1^2,\ldots,x_5^2)$,
+$g=x_1x_2+x_3x_4$ and $h=x_1x_5+x_2x_3$. If
+$(\alpha g+\beta h)\sum_i c_ix_i=0$ with $\alpha\ne0$, the coefficients
+of the triples $124,134,345$ give $c_4=c_1=c_5=0$, then $123,234$ give
+$c_3=c_2=0$. For $\alpha=0$, $\beta\ne0$, use $123,125,135,145,235$.
+Thus every nonzero member acts injectively on $A_1$. This objection
+concerns an intermediate assertion, not the defect-two bound or EGH;
+we do not use that assertion.
+
+\paragraph{Earlier preprints.}
+The two preprints of September 23, 2026 already claim the full scalar
+results in characteristic zero. In the full complex case
+\cite[Theorem~1.1]{DC} gives triangular relations and an ordered basis
+of the polynomial algebra using commuting forms with division
+coefficients. Its Corollaries~1.2--1.3 state Artinian EGH and then EGH
+for arbitrary lengths over every field of characteristic zero.
+The companion \cite[Theorem~1.1 and Corollary~1.2]{LPP} claims also the
+graded Betti bounds; its Theorem~2.1 imports \cite[Theorem~1.1]{DC},
+so this is not a second construction. We share with \cite[\S2 and
+\S\S6--7]{DC} the strategy of transferring exponents by division
+coefficients and proving division by divisibility of ranks. Our proof
+does not use its existence theorem or its geometric and topological
+arguments.
+
+B.~Chi announced arbitrary-characteristic EGH on December 5, 2026
+\cite{ChiEarly}. The preliminary note of December 13
+\cite[Theorem~A, p.~2]{Chi} claims EGH and the lex-plus-powers Betti
+comparison for arbitrary degrees over every field. This includes all
+our scalar conclusions, even those for actual powers in
+Section~\ref{sec:extensions}. We make no priority claim for these
+statements and prove no Betti comparison.
+
+\paragraph{The relative root assertion and Theorem~\ref{thm:B}.}
+There is a more specific overlap. Chi's relative root assertion
+\cite[Proposition~2.2, p.~8]{Chi}, if valid, implies the existence
+assertion of Theorem~\ref{thm:B}. Start with an infinite extension
+$K_0/k$ (one indeterminate suffices) and $D_0=K_0$. At step $\nu$ use
+the base changes of $S_1$ and $F$, degree $d$, and the prior central
+division algebra $D_{\nu-1}/K_{\nu-1}$. Geometric basepoint-freeness
+persists under each extension. The proposition asserts that
+over an extension $K_\nu/K_{\nu-1}$ there is a central division algebra
+$E_\nu/K_\nu$ such that
+\[
+ D_\nu=(D_{\nu-1}\otimes_{K_{\nu-1}}K_\nu)\otimes_{K_\nu}E_\nu
+ \quad\text{is again a division algebra}.
+\]
+By the realization convention on p.~7, the degree-one root maps to a
+pencil $Y_\nu\in E_\nu[x]_1$ in central variables, with $Y_\nu^d$ a
+projectively generic member of $F$ over $K_{\nu-1}$. The old coefficients
+embed in the first factor and commute with the new ones. Repeating this
+step $r$ times therefore gives commuting pencils in $D_r[x]$.
+
+In a fixed basis of $F$ of size $b$, write the coordinates of $Y_\nu^d$
+as $a_\nu(1,u_{\nu2},\ldots,u_{\nu b})$. Projective genericity gives
+$a_\nu\ne0$ and algebraic independence of the $b-1$ ratios over the
+whole preceding center. Thus all $r(b-1)$ ratios are jointly independent
+over $k$. Adjoin independent central indeterminates $s_1,\ldots,s_r$,
+using $D_r((s_1))\cdots((s_r))$ and its central subfield
+$L=K_r(s_1,\ldots,s_r)$. Replace each $Y_\nu$ by $s_\nu Y_\nu$.
+The first coordinates $a_\nu s_\nu^d$ are independent over $K_r$ since
+multiplication of exponent vectors by $d$ is injective. The new coordinates
+generate over $k$ the same field as these first coordinates and the ratios,
+of transcendence degree $rb$. This proves affine independence, even for
+$b=1$ or in characteristic dividing $d$, without extracting separable roots.
+
+\paragraph{What we prove independently.}
+The deduction concerns existence, not our $d$-slot cyclic construction,
+matrix size, integral rotation argument or short-word property
+(Corollary~\ref{cor:words}). Our self-contained proof of
+Theorem~\ref{thm:B} uses none of the preceding preprint claims. Unlike
+the reduction to binary forms in \cite[\S\S2--4]{Chi}, our method
+requires no index theorem for compactified Jacobians or field gerbes.
+Nor does scalar EGH supply the comparison for arbitrary subspaces of
+noncentral sections over arbitrary division rings in
+Theorem~\ref{thm:C}(2). We prove that comparison independently of
+Theorem~\ref{thm:B}.
 
 \paragraph{Structure of the proof.}
 Sections~\ref{sec:incidence}--\ref{sec:pencils} prove Theorem~\ref{thm:B}.
@@ -228,7 +318,8 @@ $\infty$ for unbounded coordinates. The empty box of variables has just the
 unit in degree zero. Empty layers and subspaces have shadow size zero.
 
 We recall the compression argument, since the same union of nested
-segments will be used for modules. Compare \cite{MP}.
+segments will be used for modules. Compare \cite{MP} and the ideal
+formulation in \cite[Theorem~2.1(i)]{CDSS}.
 
 \begin{lemma}[Clements--Lindstr\"om {\cite{CL}}]\label{lem:CL}
 The shadow of a prefix is a prefix, and $|\partial M|\ge L_t(|M|)$.
@@ -290,9 +381,10 @@ $D$-subspace $V\subseteq B_t\otimes D$,
 \[
              \dim_D\sum_i y_i V\ \ge\ L_t(\dim_D V).
 \]
-The same bound holds on a graded right space with the box basis if the
-operators $y_i$ multiply basis monomials as usual inside the box and
-replace an out-of-box product by a combination of strictly smaller monomials.
+The same bound holds on a graded right $D$-space with the box basis if
+the $y_i$ are right $D$-linear operators of degree one that multiply
+basis monomials as usual inside the box and replace an out-of-box product
+by a combination of strictly smaller monomials of the product degree.
 \end{lemma}
 \begin{proof}
 Choose a basis with distinct leading monomials by elimination on the right:
@@ -340,8 +432,14 @@ $A$ has positive depth, so its irrelevant ideal is not associated. Over an
 infinite field the finitely many associated primes therefore omit a common
 linear form, by avoidance of proper linear subspaces.
 
+The passage from a full sequence to extra variables for a fixed degree
+list is the classical reduction of Caviglia--Maclagan
+\cite[Propositions~3 and~10]{CM}. We use the one-linear-form step of
+\cite[Proposition~3.1]{CDSS}, tracking the family of sequences to which
+it applies.
+
 \begin{proposition}\label{prop:slice}
-Consider a family of regular sequences stable under field extension,
+Consider a family of homogeneous regular sequences stable under field extension,
 linear coordinate change and restriction modulo a linear form regular
 on the complete intersection. If EGH holds for every full sequence in
 the family, it holds for every sequence in the family.
@@ -370,7 +468,9 @@ the required quotient series. Recompress and descend as above.
 \end{proof}
 
 \subsection{Complementary ranks of a finite box}
-For a full sequence put $s=\sum_i(d_i-1)$. Complementation of exponents
+For scalar reflection of adjacent degrees see \cite[Lemma~12]{CM} and
+\cite[Proposition~3.2]{CDSS}. For a full sequence put $s=\sum_i(d_i-1)$.
+Complementation of exponents
 $\alpha_i\mapsto d_i-1-\alpha_i$ reverses lex order and reverses the
 edges between layers. Thus $H_t=H_{s-t}$ and, for $0\le t<s$,
 $0\le u\le H_t$, $0\le v\le H_{t+1}$,
@@ -509,22 +609,30 @@ in the different blocks. The specific scalars will be fixed in
 Section~\ref{sec:pencils}.
 
 \begin{theorem}[Rank divisibility]\label{thm:rank}
-Let $U_K\subseteq H\otimes_k K$ be a rational family of subspaces,
-equivariant for \eqref{eq:torus} and the independent rotations just
-described. If $\rho=\dim_K U_K$, then $d^{Nr}\mid\rho$.
+Assume $k$ is algebraically closed as in Section~\ref{sec:incidence}.
+Let $U_K\subseteq H\otimes_k K$ be a rational family of subspaces
+equivariant for every element of $\mathbb T(k)$ in \eqref{eq:torus}
+and the independent rotations just described.
+If $\rho=\dim_K U_K$, then $d^{Nr}\mid\rho$.
 In particular $\rho$ is zero or $M$.
 \end{theorem}
 
-We give the details of the integral lift and of the kernel for several
-factors. We use the following standard facts in their ordinary,
-nonequivariant forms \cite{Quillen,Weibel,Fulton}. Coherent $G_0$ has
-surjective restriction to an open and is invariant under vector-bundle
-pullback. On a smooth quasi-projective variety it agrees with the
-Grothendieck group $K_0$ of vector bundles by finite locally free
-resolutions. Chow groups have localization, vector-bundle homotopy
-invariance and the projective bundle formula, also in homological grading
-over a singular base. We use the projective bundle formula in $K_0$ and
-the natural Chern character to rational Chow groups on smooth varieties.
+We use ordinary, nonequivariant groups. Coherent $G_0$ restricts
+surjectively to opens by localization \cite[\S7]{Quillen},
+\cite[Ch.~V, \S2.6, scheme localization]{Weibel}. On smooth quasi-projective varieties finite
+locally free resolutions identify vector-bundle $K_0$ with $G_0$
+\cite[V.3.4]{Weibel}. Here vector-bundle pullback is an isomorphism:
+compactify the bundle by a hyperplane at infinity and apply the projective
+bundle formula \cite[V.1.5]{Weibel}. The tautological line becomes trivial
+on the complement, giving surjectivity by localization, and the zero
+section gives injectivity.
+
+For homological Chow groups, even on a singular base, we use localization,
+compatibility of exterior products with proper pushforward and flat
+pullback, and the bundle formulas \cite[\S\S1.7--1.10, 3.3]{Fulton}.
+On smooth varieties we use the intersection ring and the natural Chern
+character from $K_0$ to rational Chow groups
+\cite[\S3.2 and Chapters~8, 15]{Fulton}.
 
 \subsection{Twisting the parameter space}
 For each family take $P_\nu=(\PP^1)^{Nd}$ with one factor for every slot;
@@ -609,10 +717,12 @@ sheaf to define $\cE\subseteq p^*\cV$. On a domain chart with free
 ambient module this intersection is the kernel of rational linear
 equations with denominators cleared. It is coherent and localizes
 correctly. The construction respects the rotation isomorphisms over the
-permuted base. On a nonempty open in the model fiber $\cX$ a nonzero
-generic minor exhibits a subbundle with locally free quotient (the
-zero-rank case is immediate). In local frames this also describes
-$\cE$ near every point where these fiber coordinates are used.
+permuted base. On a nonempty open $O$ in the model fiber $\cX$ a nonzero
+generic minor exhibits the plane as a graph of regular functions (the
+zero-rank case is immediate). In a frame chart $B\times\cX$ these
+equations involve only the fiber coordinates. On all of $B\times O$,
+$\cE$ is therefore the pullback of that graph subbundle, with locally
+free quotient. This includes the points used on the diagonal below.
 
 Choose an integral class $\eta\in K_0(P_*)$ lifting $[\cE]$ by
 \eqref{eq:Ksurj}. We are lifting a class, not asserting that the sheaf
@@ -731,6 +841,8 @@ invertible in $k$.
 
 \subsection{Division and independent generic powers}
 \begin{proof}[Proof of Theorem~\ref{thm:B}]
+Continue over the algebraic closure as in Section~\ref{sec:incidence};
+we do not use density of torus points over a finite ground field.
 Use $r$ independent copies of \eqref{eq:pencil} on the space $H$ of
 Section~\ref{sec:rank}. Let $\Gamma=\mathbb T(k)\rtimes(\ZZ/d\ZZ)^{Nr}$
 act by the torus and corrected rotations, the latter permuting the torus
@@ -757,9 +869,10 @@ basis of $F$ are therefore jointly algebraically independent.
 \end{proof}
 
 \begin{corollary}[Short coefficient words]\label{cor:words}
-For each family fix a length $a_\nu<d$. Products of ordered words of
-these lengths in the respective coefficients $b_{i\nu}$, taken in fixed
-family order, are linearly independent over $k$.
+For the pencils constructed in \eqref{eq:pencil}, fix integer lengths
+$0\le a_\nu<d$. Products of ordered words of these lengths in the
+respective coefficients $b_{i\nu}$, taken in fixed family order, are
+linearly independent over $k$. A word of length zero is the unit.
 \end{corollary}
 \begin{proof}
 In each family choose one block. Read a product of matrices from right
@@ -774,6 +887,11 @@ the assertion. Interleavings of different families are not asserted
 independent.
 \end{proof}
 
+Not every pencil satisfying Theorem~\ref{thm:B} has this word property. In
+characteristic three take $F=\langle x^3,y^3\rangle$,
+$D=L=k(s,t)$ for independent indeterminates $s,t$, and $Y=sx+ty$.
+The power has independent coordinates $s^3,t^3$, yet $st=ts$.
+
 \section{Graded transfer and equal degrees}\label{sec:graded}
 For a division ring $D$ with central subfield $L$, write
 $P=D[x_1,\ldots,x_q]$, graded with $D$ in degree zero. On a right
@@ -783,14 +901,16 @@ left spaces reverse the sides. In either case Hilbert series use the
 dimension on the indicated side.
 
 \subsection{Replacing powers by operators}
-Call a commuting list of positive-degree operators on a graded space
+Call a commuting list of homogeneous operators of positive degree on a
+graded $D$-space, $D$-linear on the indicated side,
 \emph{permutably regular} if each is injective modulo the sum of the
 images of any subset of the others. This is the usual successive
 injectivity condition in all orders.
 
 \begin{lemma}\label{lem:powers}
-If a permutably regular list contains $z^a$, with $a\ge1$ and $z$
-commuting with the other operators, then replacing $z^a$ by $z$ preserves
+If a permutably regular list contains $z^a$, with $a\ge1$ and $z$ a
+homogeneous operator of the same linearity commuting with the other
+operators, then replacing $z^a$ by $z$ preserves
 permutable regularity. This works for right and left spaces.
 \end{lemma}
 \begin{proof}
@@ -808,7 +928,7 @@ the scalar side.
 \end{proof}
 
 The extension from $L[x]$ to $P$ is free on both sides by choosing an
-$L$-basis of $D$. A central regular sequence over $L$ is thus permutably
+$L$-basis of $D$. A central homogeneous regular sequence over $L$ is thus permutably
 regular on $P$. In each replacement we use the actual exact sequences,
 for an injective homogeneous operator of degree $b$ on a successive quotient,
 \begin{equation}\label{eq:exact}
@@ -826,12 +946,15 @@ For the sections of \eqref{eq:sections} one has
  \Hilb_V(T)=\Hilb_{V^{\mathrm l}}(T)=\prod_{i=1}^m\ci{e_i},\qquad
  \Hilb_C(T)=\Hilb_V(T)\prod_{j=1}^\ell\ci{p_j}.
 \end{equation}
-Lift a homogeneous right basis of $V$ to $C$, writing $\widetilde v$ for
-the lifts. A homogeneous right basis of $C$ is
+Choose homogeneous lifts in $C$ of a homogeneous right $D$-basis of $V$,
+preserving degrees. Extend the choice right $D$-linearly to a graded
+section $v\mapsto\widetilde v$ of $C\to V$. A homogeneous right basis
+of $C$, with $v$ ranging over the chosen basis, is
 \begin{equation}\label{eq:basis}
           Y^\alpha\widetilde v,\qquad 0\le\alpha_j<p_j.
 \end{equation}
-On the left, use lifts from $V^{\mathrm l}$ and put $Y^\alpha$ on the right.
+On the left, extend homogeneous lifts from $V^{\mathrm l}$ left
+$D$-linearly and put $Y^\alpha$ on the right.
 \end{proposition}
 \begin{proof}
 Start with the central list and replace the powers one at a time by
@@ -897,8 +1020,10 @@ dimension six, not at least $4L_1(1)=12$. Dividing arbitrary matrix-space
 dimensions by the size of a block cannot replace elimination over $D$.
 
 \section{Removing the largest block}\label{sec:layers}
-Let $q=n=m+r$ and let the equations be $g_1,\ldots,g_m,f_1,\ldots,f_r$
-of degrees $e_1\le\cdots\le e_m<d$ and $d^{[r]}$. Write $I_0$ for their
+Let $q=n=m+r$, $m\ge0$, $r\ge1$ and $d\ge2$. Fix any full homogeneous
+regular sequence $g_1,\ldots,g_m,f_1,\ldots,f_r$ in $S$ with degrees
+$(\be,d^{[r]})$, where $\be$ is empty or $2\le e_1\le\cdots\le e_m<d$.
+Write $I_0$ for its
 ideal, $G=(g_1,\ldots,g_m)$, and $A=S/I_0$. Now use
 \begin{equation}\label{eq:whole}
                           F=(I_0)_d,
@@ -983,8 +1108,9 @@ Propositions~\ref{prop:shadow} and~\ref{prop:slice}.
 \end{proof}
 
 \section{Duality and strict growth for sections}\label{sec:duality}
-Return to arbitrary data \eqref{eq:centraldata}, without a restriction
-on the exponents $p_j$. In this section and the next, put $q=m+\ell$,
+Return to arbitrary homogeneous data \eqref{eq:centraldata}, with ordered
+residual degrees and arbitrary positive exponents $p_j$.
+In this section and the next, put $q=m+\ell$,
 $s=\sum_i(e_i-1)$ and $b=\sum_j(p_j-1)$. The variables act centrally
 on both modules. Each is generated by its degree-zero element $1$ over
 the polynomial ring on the appropriate side. In particular scalar
@@ -1104,7 +1230,8 @@ so $xv=0$ and the second injectivity gives $v=0$, a contradiction.
 
 \subsection{Strict growth}
 \begin{lemma}\label{lem:strict}
-Suppose $m\ge1$, $0\ne U\subseteq V_t$, and
+Suppose $m\ge1$, $2\le e_1\le\cdots\le e_m$, and $U\subseteq V_t$ is a
+nonzero right $D$-subspace with $t\ge0$ and
 \begin{equation}\label{eq:strict}
                  a=s-t\ge e_m,\qquad \dim_D U\le a-1.
 \end{equation}
@@ -1132,8 +1259,8 @@ the left generator $1$, and put
                          \quad(|\alpha|=a).
 \]
 The last equality follows by iterating \eqref{eq:T}. These evaluations
-separate $U$ by perfect duality. For each $g_j$ the equation
-$z^{a-e_j}g_j(x)u=0$ gives $\mu\circ g_j(T)=0$ by \eqref{eq:strict}.
+separate $U$ by perfect duality. Since $a\ge e_m\ge e_j$ for every $j$,
+the homogeneous relation $z^{a-e_j}g_j(x)u=0$ gives $\mu\circ g_j(T)=0$.
 For $Y_j=\sum_i x_i b_{ij}$ use its relation on the \emph{left} generator
 in degree one, paired with $z^{a-1}u$:
 \begin{equation}\label{eq:leftcoeff}
@@ -1165,8 +1292,9 @@ assertion is immediate. Suppose $m\ge1$. Set
   \be'=(e_1,\ldots,e_{m-1}),\qquad c=e_m,\qquad
   s_0=\sum_{i<m}(e_i-1),\qquad s=s_0+c-1,\qquad R=\prod_{i<m}e_i.
 \]
-The induction hypothesis is $\SecQ(\be')$; the only numerical hypothesis
-at this step will be $c\ge s_0$. Work over an infinite central field as
+The induction hypothesis is $\SecQ(\be')$. In addition to the standing
+order $2\le e_1\le\cdots\le e_m$, this step requires only $c\ge s_0$.
+Work over an infinite central field as
 justified in Section~\ref{sec:duality}.
 
 \subsection{The one-dimensional intermediate section}
@@ -1303,15 +1431,17 @@ strictly smaller than $d$. Apply both parts of Theorem~\ref{thm:C}.
 
 \section{Further consequences}\label{sec:extensions}
 \subsection{Appending a large degree}
-\begin{corollary}\label{cor:append}
+\begin{corollary}[Caviglia--De Stefani, {\cite[Theorem~3.6]{CDS}}]\label{cor:append}
+Let $n\ge1$ and $2\le d_1\le\cdots\le d_n$.
 Suppose $\EGH(d_1,\ldots,d_n)$ holds. Then
 $\EGH(d_1,\ldots,d_n,c)$ holds if $c\ge d_n$ and
 \begin{equation}\label{eq:append}
                         c\ge\sum_{i=1}^n(d_i-1).
 \end{equation}
-This can be iterated. The same implication works for families of forms
-stable under the operations in Proposition~\ref{prop:slice}, provided the
-comparison is known for that family over the fields in question.
+This can be iterated. For a given full sequence it suffices to know EGH
+for every homogeneous ideal containing a fixed Artinian reduction of its
+prefix by a regular linear form. The family formulation follows under
+the stability hypotheses of Proposition~\ref{prop:slice}.
 \end{corollary}
 \begin{proof}
 Reduce to a full sequence. Use the proof of Section~\ref{sec:induction}
@@ -1335,8 +1465,9 @@ the given equations. Here it matters that the equations themselves are
 powers, not just that their degrees have a common divisor.
 
 \begin{theorem}\label{thm:actualpowers}
-Let $g_1,\ldots,g_n$ be regular of common degree $d\ge2$, and let
-$1\le m_1\le\cdots\le m_n$. EGH holds for
+Let $1\le n\le q$, let $g_1,\ldots,g_n\in S_d$ be a homogeneous regular
+sequence of common degree $d\ge2$ over $k$, and let
+$1\le m_1\le\cdots\le m_n$ be integers. EGH holds for
 $g_1^{m_1},\ldots,g_n^{m_n}$ if $n=1$, or under the following conditions
 for $n\ge2$:
 \begin{enumerate}
@@ -1474,10 +1605,12 @@ On the other hand, for $\bd=2^{[4]}$, $\bd'=3^{[4]}$, $t=1$, $u=2$,
 the required bound is $5$ and the two terms are $3$ and $7-4=3$.
 
 \section{Finite checks}\label{sec:checks}
-The accompanying \texttt{verify.py} uses exact arithmetic. We describe
-the inputs and counts to distinguish checks on finite flags from
-exhaustive calculations. None of the tests certifies the generic division
-argument, a Chow or $K$-theory assertion, or a universal shadow inequality.
+The accompanying \texttt{verify.py} uses exact arithmetic with assertions
+enabled. The sampled counts use CPython, source revision
+\texttt{3d8993a744} (May 3, 2021); the companion \texttt{README.md}
+records the exact Python release. The script prints the interpreter and
+seeds. None of the tests certifies generic division, a Chow or $K$-theory
+assertion, or a universal shadow inequality.
 
 \paragraph{Cyclic products.}
 For $d=2,\ldots,6$ in characteristics $0,2,3,5,7$, the script computes
@@ -1515,7 +1648,9 @@ $x_n^d+x_n^{d-2}x_1(x_1-x_2)$. The second is cyclic, with forms
 \]
 Here $d_i=d$ in the table. All monomial multiples of the equations in
 each degree are put in echelon form, without assuming that box monomials
-are a basis. The resulting dimensions through the first zero are
+are a basis. The script prints box dimensions and checks them against the
+computed quotient dimensions in every tested degree. Through the first
+zero these are
 \begin{center}
 \begin{tabular}{ccl}
 \toprule
@@ -1538,6 +1673,15 @@ reduced row echelon enumeration: $69{,}796$ instances across systems and
 degrees. Three all-ones cycles retain a nonzero degree-seven piece, as
 expected for the nonregular controls.
 
+In increasing degree the script takes all nonempty prefixes of the
+nonpivot monomial basis in descending lex order, its reverse, and a
+mixed flag. For the latter, restart \texttt{Random} with seed $202612+p$
+once per system in characteristic $p$ (zero over $\QQ$). Shuffle the basis
+indices in each degree. To each pivot add a uniform sample without
+replacement of three later vectors (all if fewer remain), with independent
+coefficients chosen uniformly from $(-1,1,2)$ before field reduction.
+The prefixes of a flag are nested, not independent samples.
+
 Further tests over the same five fields use $x_1^6$, the ternary cycles
 of degrees two and six, and $x_i^{d-1}(x_i-x_{i+1})$ for $i=1,2$ in
 four variables for $d=2$ and three variables for $d=6$. The partial
@@ -1545,7 +1689,8 @@ systems are checked through degree $2d+1$, with the unbounded coordinates
 truncated beyond that degree. These $15$ full and $10$ partial systems
 give $8{,}385$ more flag prefixes. Separately the script tests $2{,}416$
 subsets of box layers and every proper segment length for five instances
-of \eqref{eq:critical}.
+of \eqref{eq:critical}. The unsorted $(3,2)$ example in the introduction
+is a separate negative control.
 
 \paragraph{A noncommutative section.}
 In Hamilton's quaternion division algebra over $\QQ$ use
@@ -1560,28 +1705,44 @@ quaternion unit, the script checks the central equations and commutation
 of the variable maps on all $1{,}152$ rational basis columns. Scalar
 monomials and their four right translates generate with full rank, and
 the pencil action is checked on the scalar monomials. This tests the
-coordinate description independently by dimension. The script checks
-both inclusions of \eqref{eq:incoming} and the small and full shadow
-bounds, with $113$ leading layers and $1{,}244$ incoming rational basis
-rows. The residual list $(2,3,3)$ is an equality case. This example is
-not asserted to specialize the generic division algebra.
+coordinate description independently by dimension.
+
+In each nonempty layer of size $h$ in the scalar box, take the first
+$\max(1,\lfloor h/3\rfloor)$ scalar monomials in descending lex order.
+For a second space shuffle the entire layer and take as many successive
+differences, retaining the last monomial itself if it has no successor.
+Use a single \texttt{Random} stream seeded with $11235$ through increasing
+degrees. Take all four right translates of each generator. The script
+checks both inclusions of \eqref{eq:incoming} and the small and full
+shadow bounds, with $113$ leading layers and $1{,}244$ incoming rational
+basis rows. Of the $23$ layers in residual degree two for $(2,3,3)$,
+$22$ are nonzero proper subspaces and $17$ of these attain $u+1$.
+This example is not asserted to specialize the generic division algebra.
+
+\clearpage
 
 \paragraph{Author contributions and use of AI.} Peiwei Wu and Qian Peng conceived the project, designed the research strategy, and supervised the verification and manuscript preparation. Large language models (Antigravity) were used as research assistants for proof exploration, computational verification scripts, and LaTeX drafting; all mathematical arguments and final claims were reviewed and verified by the authors.
 
-\clearpage
 \begin{thebibliography}{CDSS}
 \small\raggedright
+\setlength{\itemsep}{3pt}
 \bibitem[Ab]{Ab}
 A. Abedelfatah, \emph{Quadratic ideals in six variables and the
-Eisenbud--Green--Harris conjecture}, arXiv:2607.20035 (2026).
+Eisenbud--Green--Harris conjecture}, preprint, arXiv:2607.20035,
+July 22, 2026.
 
 \bibitem[CDS]{CDS}
 G. Caviglia and A. De Stefani, \emph{The Eisenbud--Green--Harris conjecture
-for fast-growing degree sequences}, arXiv:2007.15467 (2020).
+for fast-growing degree sequences}, Ann. Sc. Norm. Super. Pisa Cl. Sci.
+(5) \textbf{25} (2024), no.~3, 1753--1762,
+doi:\texttt{10.2422/2036-2145.202203\_025}.
+Numbering follows arXiv:2007.15467, November 18, 2020.
 
 \bibitem[CDSS]{CDSS}
 G. Caviglia, A. De Stefani and E. Sbarra, \emph{The Eisenbud--Green--Harris
-conjecture}, arXiv:2106.14759 (2022).
+conjecture}, in \emph{Commutative Algebra}, Springer, Cham, 2021,
+159--187, doi:\texttt{10.1007/978-3-030-89694-2\_5}.
+Numbering follows arXiv:2106.14759, January 17, 2022.
 
 \bibitem[CL]{CL}
 G. F. Clements and B. Lindstr\"om, \emph{A generalization of a combinatorial
@@ -1590,16 +1751,24 @@ theorem of Macaulay}, J. Combinatorial Theory \textbf{7} (1969), 230--238.
 \bibitem[CM]{CM}
 G. Caviglia and D. Maclagan, \emph{Some cases of the Eisenbud--Green--Harris
 conjecture}, Math. Res. Lett. \textbf{15} (2008), 427--433.
+Numbering follows arXiv:math/0611488, November 16, 2006.
+
+\bibitem[Chi5]{ChiEarly}
+B. Chi, \emph{Homological Transfer and the Eisenbud--Green--Harris
+Conjecture in Arbitrary Characteristic}, preprint, December 5, 2026,
+doi:\texttt{10.5281/zenodo.24874825}.
 
 \bibitem[Chi]{Chi}
 B. Chi, \emph{The Eisenbud--Green--Harris and Lex-Plus-Powers conjectures
-in arbitrary characteristic}, preprint, December 13, 2026,
+in arbitrary characteristic}, preliminary working note, December 13, 2026,
 doi:\texttt{10.5281/zenodo.25142464}.
 
 \bibitem[DC]{DC}
+\href{https://ror.org/05wx9n238}{Corporate author: ROR \texttt{05wx9n238}},
 \emph{Commuting Division-Coefficient Forms and the Artinian
-Eisenbud--Green--Harris Conjecture}, preprint, September 23, 2026,
-MathDB problem \texttt{of155e8629a9}, manuscript 200-02.
+Eisenbud--Green--Harris Conjecture}, preprint, September 23, 2026.
+Math Release, item~200, Git revision
+\texttt{adc7f1241b42e322a6451854ab7e4b4c146bf78a}.
 
 \bibitem[EGH93]{EGH93}
 D. Eisenbud, M. Green and J. Harris, \emph{Higher Castelnuovo theory},
@@ -1618,8 +1787,10 @@ S. G\"unt\"urk\"un and M. Hochster, \emph{The Eisenbud--Green--Harris conjecture
 for defect two quadratic ideals}, Math. Res. Lett. \textbf{27} (2020), 1341--1365.
 
 \bibitem[LPP]{LPP}
+\href{https://ror.org/05wx9n238}{Corporate author: ROR \texttt{05wx9n238}},
 \emph{The Artinian Lex-Plus-Powers Betti Theorem}, preprint,
-September 23, 2026, MathDB problem \texttt{of155e8629a9}, manuscript 200-01.
+September 23, 2026. Math Release, item~200, Git revision
+\texttt{adc7f1241b42e322a6451854ab7e4b4c146bf78a}.
 
 \bibitem[MP]{MP}
 J. Mermin and I. Peeva, \emph{Hilbert functions and lex ideals},
