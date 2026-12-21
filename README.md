@@ -1,9 +1,9 @@
 # The Eisenbud–Green–Harris conjecture for equal degrees in arbitrary characteristic
 
-**Peiwei Wu and Qian Peng** · Preprint · **Version 2.1.0** · December 19, 2026  
+**Peiwei Wu and Qian Peng** · Preprint · **Version 2.2.0** · December 19, 2026  
 Corresponding author: Qian Peng (qianpeng@student.unimelb.edu.au)
 
-[Read the manuscript](main.pdf) · [LaTeX source](main.tex) · [Exact checks](verify.py)
+[Read the manuscript](main.pdf) · [LaTeX source](main.tex) · [Exact checks](verify.py) · [Lean 4 formalization](EGHAllEqualDegLean_4K.tar.gz)
 
 ## Results
 
@@ -119,14 +119,40 @@ status 0 and ends with `PASS: finite checks only; no generic division or EGH cer
 These calculations do not prove the geometric lift, generic division, or the
 universal theorems.
 
+## Lean 4 formalization
+
+The archive `EGHAllEqualDegLean_4K.tar.gz` (17 `.lean` files, 50,877 lines,
+Lean `4.35.0`, Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`) formally
+proves Theorems A, B, and C, Theorem `thm:rank`, Theorem `thm:actualpowers`,
+Corollary `cor:append`, Corollary `cor:words` (over an algebraically closed
+field), the degree-padding bound, the unsorted `(3,2)` counterexample, the
+five-variable quadratic-nilpotence obstruction statement (without formally
+bundling the regularity proof for the five defining forms), and all supporting
+combinatorial, duality, slicing, layer-transfer, and skew-sum lemmas. The
+rank-divisibility theorem is proved self-containedly via graded `G_0`
+localization on affine/Rees coordinates rather than Quillen–Weibel `G_0` on
+general schemes, Fulton's rational Chow groups, or scheme-theoretic smoothness
+of `X^∘`. Weaker per-sequence remark variants are represented internally
+(`lem_layer`) or omitted as separate specification locks; left-sided cases of
+Theorem C(2) and `prop:bases` follow via the formalized opposite-ring
+equivalence; expository examples and finite `verify.py` checks are not
+formalized. All 77 audited declarations (including 26 `rfl` vocabulary locks,
+the unfolded raw-Mathlib statement of equal-degree EGH, and 17 exact headline
+type-locks in `SpecGate.lean`) contain zero `sorry`, zero `admit`, zero custom
+axioms, and zero `native_decide`, depend solely on
+`[propext, Classical.choice, Quot.sound]`, and pass four independent kernels:
+`lake --wfail build`, `leanchecker --from-export`,
+`leanchecker-paranoid --from-export`, and Rust `nanoda_bin`
+(`Checked 50555 declarations with no errors`).
+
 ## Citation
 
 Peiwei Wu and Qian Peng. *The Eisenbud–Green–Harris conjecture for equal
-degrees in arbitrary characteristic*. Preprint, version 2.1.0, December 19, 2026.
+degrees in arbitrary characteristic*. Preprint, version 2.2.0, December 19, 2026.
 See `CITATION.cff` for the preferred citation and `.zenodo.json` for the
 deposit metadata.
 
 - Concept DOI (all versions): `10.5281/zenodo.25393457`.
-- Previous version (2.0.0) only: `10.5281/zenodo.25394612`.
+- Previous version (2.1.0) only: `10.5281/zenodo.25395912`.
 
-Neither DOI is specific to version 2.1.0. No new version DOI is assigned here.
+Neither DOI is specific to version 2.2.0. No new version DOI is assigned here.

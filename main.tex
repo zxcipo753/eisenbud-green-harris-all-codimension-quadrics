@@ -1719,6 +1719,40 @@ basis rows. Of the $23$ layers in residual degree two for $(2,3,3)$,
 $22$ are nonzero proper subspaces and $17$ of these attain $u+1$.
 This example is not asserted to specialize the generic division algebra.
 
+\paragraph{Lean 4 formalization.}
+{\emergencystretch=3em\tolerance=1000
+An accompanying Lean~4 formalization (\texttt{EGHAllEqualDegLean}, $17$ files,
+$50{,}877$ lines, Lean~4.35.0 with pinned Mathlib
+\texttt{56a00585\allowbreak 5ea17e0b\allowbreak 0958f73e\allowbreak c801ae14\allowbreak 0b0a1679})
+formally proves Theorems~A,
+B, and~C, Theorem~\ref{thm:rank}, Theorem~\ref{thm:actualpowers},
+Corollary~\ref{cor:append}, Corollary~\ref{cor:words} (over an algebraically
+closed field), the degree-padding bound~\eqref{eq:padding}, the unsorted
+$(3,2)$ counterexample, the five-variable quadratic-nilpotence obstruction
+statement (without formally bundling the regularity proof for the five
+defining forms), and all supporting combinatorial, duality, slicing,
+layer-transfer, and skew-sum lemmas. In contrast to the geometric exposition
+of Section~\ref{sec:rank}, the formalization proves the exact same
+rank-divisibility theorem self-containedly via graded $G_0$ localization on
+affine/Rees coordinates, without formalizing Quillen--Weibel $G_0$ on
+general schemes, Fulton's rational Chow groups, or scheme-theoretic
+smoothness of $\cX^\circ$. Likewise, the weaker per-sequence variants noted
+in remarks to Theorem~C(1) and Corollary~\ref{cor:append} are represented
+internally (\texttt{lem\_layer}) or omitted as separate specification locks,
+the left-sided cases of Theorem~C(2) and Proposition~\ref{prop:bases} follow
+via the formalized opposite-ring equivalence rather than separate wrapper
+theorems, and expository examples and finite \texttt{verify.py} checks are
+not formalized. All $77$ audited declarations (including $26$ \texttt{rfl}
+vocabulary locks, the unfolded raw-Mathlib statement of equal-degree EGH,
+and $17$ exact headline type-locks in \texttt{SpecGate.lean}) contain zero
+\texttt{sorry}, zero \texttt{admit}, zero custom axioms, and zero
+\texttt{native\_decide}, depend solely on the standard axioms
+\texttt{[propext, Classical.choice, Quot.sound]}, and pass four independent
+kernel checks: \texttt{lake --wfail build},
+\texttt{leanchecker --from-export},
+\texttt{leanchecker-paranoid --from-export}, and Rust \texttt{nanoda\_bin}
+(``Checked 50555 declarations with no errors'').\par}
+
 \clearpage
 
 \paragraph{Author contributions and use of AI.} Peiwei Wu and Qian Peng conceived the project, designed the research strategy, and supervised the verification and manuscript preparation. Large language models (Antigravity) were used as research assistants for proof exploration, computational verification scripts, and LaTeX drafting; all mathematical arguments and final claims were reviewed and verified by the authors.

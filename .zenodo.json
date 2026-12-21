@@ -2,7 +2,7 @@
   "title": "The Eisenbud–Green–Harris conjecture for equal degrees in arbitrary characteristic",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "publication_date": "2026-12-19",
   "language": "eng",
   "creators": [
@@ -23,7 +23,7 @@
     }
   ],
   "notes": "Corresponding author: Qian Peng (qianpeng@student.unimelb.edu.au). Zenodo concept DOI (all versions): 10.5281/zenodo.25393457.",
-  "description": "<p>We give an independent proof of the Eisenbud–Green–Harris Hilbert function conjecture for homogeneous regular sequences of any common degree d &ge; 2 over every field, allowing extra variables. Cyclic products and integral rank divisibility in K-theory give commuting pencils over a division ring with independent generic powers. We explain how the existence assertion also follows conditionally from Proposition 2.2 of B. Chi's preliminary note of December 13, 2026. Our proof does not assume that proposition.</p><p>For mixed degrees we reduce removal of the largest equal-degree block to a shadow inequality for central-power sections. We prove the inequality for arbitrary one-sided subspaces over any division ring when the residual list is separated: it is empty or nondecreasing with entries at least two, each at least the sum of the preceding entries minus their number. The residual forms and positive powers of the pairwise commuting linear pencils must together form a homogeneous regular sequence over a central subfield. General mixed degrees remain open in this approach. The accompanying Python verifier performs exact finite checks, not a certification of the universal results.</p>",
+  "description": "<p>We give an independent proof of the Eisenbud–Green–Harris Hilbert function conjecture for homogeneous regular sequences of any common degree d &ge; 2 over every field, allowing extra variables. Cyclic products and integral rank divisibility in K-theory give commuting pencils over a division ring with independent generic powers. We explain how the existence assertion also follows conditionally from Proposition 2.2 of B. Chi's preliminary note of December 13, 2026. Our proof does not assume that proposition.</p><p>For mixed degrees we reduce removal of the largest equal-degree block to a shadow inequality for central-power sections. We prove the inequality for arbitrary one-sided subspaces over any division ring when the residual list is separated: it is empty or nondecreasing with entries at least two, each at least the sum of the preceding entries minus their number. The residual forms and positive powers of the pairwise commuting linear pencils must together form a homogeneous regular sequence over a central subfield. General mixed degrees remain open in this approach. The accompanying Python verifier performs exact finite checks, not a certification of the universal results.</p><p><strong>Lean 4 formalization:</strong> The companion archive <code>EGHAllEqualDegLean_4K.tar.gz</code> (17 files, 50,877 lines, Lean 4.35.0, pinned Mathlib <code>56a005855ea17e0b0958f73ec801ae140b0a1679</code>) formally proves Theorems A, B, and C, the rank-divisibility theorem (via self-contained graded G<sub>0</sub> localization on affine/Rees coordinates rather than Quillen–Weibel G<sub>0</sub> on general schemes, Fulton's rational Chow groups, or scheme-theoretic smoothness of X<sup>&circ;</sup>), the theorem on actual powers of equal-degree forms, the append corollary, the short-word independence corollary (over an algebraically closed field), the degree-padding bound, the unsorted (3,2) counterexample, the five-variable quadratic-nilpotence obstruction statement (without formally bundling the regularity proof for the five defining forms), and all supporting combinatorial, duality, slicing, layer-transfer, and skew-sum lemmas. Weaker per-sequence remark variants are represented internally (<code>lem_layer</code>) or omitted as separate specification locks; left-sided cases of Theorem C(2) and the section-basis proposition follow via the formalized opposite-ring equivalence; expository examples and finite <code>verify.py</code> checks are not formalized. All 77 audited declarations (including 26 <code>rfl</code> vocabulary locks, the unfolded raw-Mathlib statement of equal-degree EGH, and 17 exact headline type-locks in <code>SpecGate.lean</code>) contain 0 <code>sorry</code>, 0 custom axioms, and 0 <code>native_decide</code>, depend strictly on <code>[propext, Classical.choice, Quot.sound]</code>, and pass four independent kernel checks: <code>lake --wfail build</code>, <code>leanchecker --from-export</code>, <code>leanchecker-paranoid --from-export</code>, and Rust <code>nanoda_bin</code> (<code>Checked 50555 declarations with no errors</code>).</p>",
   "keywords": [
     "Eisenbud–Green–Harris conjecture",
     "Hilbert functions",
@@ -35,7 +35,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "10.5281/zenodo.25394612",
+      "identifier": "10.5281/zenodo.25395912",
       "scheme": "doi",
       "relation": "isNewVersionOf",
       "resource_type": "publication-preprint"

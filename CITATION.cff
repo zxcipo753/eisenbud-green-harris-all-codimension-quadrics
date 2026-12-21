@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the accompanying preprint using the preferred citation below."
 type: software
 title: "The Eisenbud–Green–Harris conjecture for equal degrees in arbitrary characteristic"
-version: "2.1.0"
+version: "2.2.0"
 date-released: "2026-12-19"
 identifiers:
   - type: doi
@@ -41,5 +41,5 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0009-2486-2485"
   year: 2026
   date-released: "2026-12-19"
-  version: "2.1.0"
-  notes: "Preprint. Concept DOI (all versions): 10.5281/zenodo.25393457. Previous version (2.0.0) only: 10.5281/zenodo.25394612."
+  version: "2.2.0"
+  notes: "Preprint. Concept DOI (all versions): 10.5281/zenodo.25393457. Previous version (2.1.0) only: 10.5281/zenodo.25395912."
