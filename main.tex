@@ -55,20 +55,20 @@
 \maketitle
 
 \begin{abstract}
-We give an independent proof of the Eisenbud--Green--Harris Hilbert
-function conjecture for regular sequences of any length and common
-degree $d\ge2$ over every field, allowing extra variables. We construct
-commuting linear pencils over a division ring whose $d$th powers are
-independent generic members of a basepoint-free system. Cyclic products
-work even when the characteristic divides $d$. Over the algebraic closure,
-an integral $K$-theory calculation on a product of projective lines forces
-full rank for nonzero equivariant rational matrices. Graded exact sequences
-then give a basis for comparing monomial shadows.
-For mixed degrees we reduce removal of the entire largest-degree block
-to a shadow inequality for modules with noncentral linear relations.
-We prove this inequality for separated prefixes, including equality in
-the separation condition. We do not prove the unrestricted mixed-degree
-case.
+Over every field, the Eisenbud--Green--Harris conjecture holds for
+homogeneous regular sequences of arbitrary length and common degree
+$d\ge2$, with any number of extra variables. More generally, a constant
+block of degree $d$ may be preceded by any nondecreasing prefix
+$2\le e_1\le\cdots\le e_m\le d$ satisfying $e_j\ge\sum_{i<j}(e_i-1)$,
+and the comparison ideal can be taken lex-plus-powers. The proof
+constructs commuting linear pencils over a division ring whose $d$th
+powers span independent generic members of a basepoint-free system,
+establishes generic full rank by an integral $K$-theory calculation on
+a product of projective lines, and extracts Hilbert-function bounds via
+graded exact sequences and a shadow inequality for one-sided modules
+over division rings. Unrestricted mixed degree sequences remain open
+in this approach. The main theorems are accompanied by a Lean~4
+formalization.
 \end{abstract}
 
 \section{Introduction}
@@ -218,7 +218,7 @@ concerns an intermediate assertion, not the defect-two bound or EGH;
 we do not use that assertion.
 
 \paragraph{Earlier preprints.}
-The two preprints of September 23, 2026 already claim the full scalar
+The two companion preprints of September 23, 2026 claim the full scalar
 results in characteristic zero. In the full complex case
 \cite[Theorem~1.1]{DC} gives triangular relations and an ordered basis
 of the polynomial algebra using commuting forms with division
@@ -232,13 +232,12 @@ coefficients and proving division by divisibility of ranks. Our proof
 does not use its existence theorem or its geometric and topological
 arguments.
 
-B.~Chi announced arbitrary-characteristic EGH on December 5, 2026
-\cite{ChiEarly}. The preliminary note of December 13
-\cite[Theorem~A, p.~2]{Chi} claims EGH and the lex-plus-powers Betti
-comparison for arbitrary degrees over every field. This includes all
-our scalar conclusions, even those for actual powers in
-Section~\ref{sec:extensions}. We make no priority claim for these
-statements and prove no Betti comparison.
+The preliminary note of B.~Chi dated December 13, 2026
+\cite[Theorem~A, p.~2]{Chi} states EGH and the lex-plus-powers
+Betti bound over the polynomial ring for arbitrary degrees over every
+field. This includes the scalar Hilbert-function statements here,
+including the actual-power cases in Section~\ref{sec:extensions}.
+We do not prove a Betti comparison here.
 
 \paragraph{The relative root assertion and Theorem~\ref{thm:B}.}
 There is a more specific overlap. Chi's relative root assertion
@@ -270,13 +269,13 @@ $L=K_r(s_1,\ldots,s_r)$. Replace each $Y_\nu$ by $s_\nu Y_\nu$.
 The first coordinates $a_\nu s_\nu^d$ are independent over $K_r$ since
 multiplication of exponent vectors by $d$ is injective. The new coordinates
 generate over $k$ the same field as these first coordinates and the ratios,
-of transcendence degree $rb$. This proves affine independence, even for
+of transcendence degree $rb$. This proves algebraic independence of all the coordinates, even for
 $b=1$ or in characteristic dividing $d$, without extracting separable roots.
 
 \paragraph{What we prove independently.}
 The deduction concerns existence, not our $d$-slot cyclic construction,
 matrix size, integral rotation argument or short-word property
-(Corollary~\ref{cor:words}). Our self-contained proof of
+(Corollary~\ref{cor:words}). Our proof of
 Theorem~\ref{thm:B} uses none of the preceding preprint claims. Unlike
 the reduction to binary forms in \cite[\S\S2--4]{Chi}, our method
 requires no index theorem for compactified Jacobians or field gerbes.
@@ -294,12 +293,14 @@ lift in $K$-theory is used \emph{only for this rank statement}. In
 Section~\ref{sec:graded}, graded exact sequences and homogeneous bases
 give the equal-degree assertion independently of the section inequality.
 Sections~\ref{sec:layers}--\ref{sec:induction} prove Theorem~\ref{thm:C}
-and finish Theorem~\ref{thm:A}. The finite checks of
-Section~\ref{sec:checks} are not inputs to any proof.
+and finish Theorem~\ref{thm:A}. Section~\ref{sec:extensions} treats
+powers of equal-degree forms, Section~\ref{sec:limits} describes the
+limits of the shadow method, and Section~\ref{sec:checks} specifies the
+scope of the formalization and finite checks.
 
 \section{Shadows and Hilbert functions}\label{sec:box}
 Write $A=S/(f_1,\ldots,f_n)$ and
-$B=k[y_1,\ldots,y_q]/(y_1^{d_1},\ldots,y_n^{d_n})$. For $a\ge1$ set
+$B=k[y_1,\ldots,y_q]/(y_1^{d_1},\ldots,y_n^{d_n})$. In Hilbert series $T$ denotes an indeterminate. For $a\ge1$ set
 $\ci a=1+T+\cdots+T^{a-1}$. The short exact sequence for multiplication
 by each successive regular form gives
 \begin{equation}\label{eq:hilbert}
@@ -315,7 +316,8 @@ the first $u$ of these in descending lex order, $y_1>\cdots>y_q$, and put
 \]
 We subscript $L$ by the list of bounds on the powers when needed, including
 $\infty$ for unbounded coordinates. The empty box of variables has just the
-unit in degree zero. Empty layers and subspaces have shadow size zero.
+unit in degree zero. We take all negative graded pieces and layers to be zero or empty,
+as appropriate. Empty layers and zero subspaces have shadow size zero.
 
 We recall the compression argument, since the same union of nested
 segments will be used for modules. Compare \cite{MP} and the ideal
@@ -617,9 +619,15 @@ If $\rho=\dim_K U_K$, then $d^{Nr}\mid\rho$.
 In particular $\rho$ is zero or $M$.
 \end{theorem}
 
+The key coefficient will pick one projective line in each block.
+We need it twice: rotations identify its values on all choices, and a
+diagonal sums these values to the rank. With $r$ families the coefficient
+has total degree $Nr$, although we may delete loci of codimension only
+$N+1$. Keeping track of the degree in each family resolves this discrepancy.
+
 We use ordinary, nonequivariant groups. Coherent $G_0$ restricts
 surjectively to opens by localization \cite[\S7]{Quillen},
-\cite[Ch.~V, \S2.6, scheme localization]{Weibel}. On smooth quasi-projective varieties finite
+\cite[V.2.6.2]{Weibel}. On smooth quasi-projective varieties finite
 locally free resolutions identify vector-bundle $K_0$ with $G_0$
 \cite[V.3.4]{Weibel}. Here vector-bundle pullback is an isomorphism:
 compactify the bundle by a hyperplane at infinity and apply the projective
@@ -1178,7 +1186,7 @@ images to their extensions. Thus the inequality upstairs implies the
 original one. The same holds on the left.
 
 \begin{lemma}\label{lem:generic}
-Let a matrix with entries in $D[t_1,\ldots,t_h]$, with central
+Assume $L$ infinite. Let a matrix with entries in $D[t_1,\ldots,t_h]$, with central
 indeterminates, have full column rank at one point of $L^h$. It has full
 column rank on a nonempty Zariski open of $L^h$.
 \end{lemma}
@@ -1215,7 +1223,7 @@ $(z\varphi)(f)=\varphi(zf)$ to $\mathcal D_{a-1}$. These are divided
 powers, so contraction has no integer differentiation factors.
 
 \begin{lemma}\label{lem:contraction}
-If $E'\subseteq\mathcal D_a$ is a right subspace of dimension at most $a$,
+Assume $L$ infinite. If $E'\subseteq\mathcal D_a$ is a right subspace of dimension at most $a$,
 then contraction by a general $z\in L[x]_1$ is injective on $E'$.
 \end{lemma}
 \begin{proof}
@@ -1349,6 +1357,12 @@ one), so the top is indeed added. Hence
 The full-space assertion on the module side holds by generation in degree
 zero. We prove strict growth for every nonzero proper subspace.
 
+The issue is that the last equation can erase a dimension of growth.
+After inverting $z$, a subspace that gains only one dimension in the
+first step gains at most one in each subsequent step. Duality then
+leaves a small subspace on the other side, where
+Lemma~\ref{lem:strict} rules out equality.
+
 \subsection{Dehomogenizing along the regular form}
 Localize at $z$ and write
 \begin{equation}\label{eq:dehom}
@@ -1452,6 +1466,10 @@ form $z$. After eliminating $z$, the restricted forms are regular in
 $n$ variables, so the hypothesis supplies this input by
 Proposition~\ref{prop:shadow}. The equality argument of
 Proposition~\ref{prop:border} needs no further hypothesis on the prefix.
+For a fixed reduction, use the given regular form directly over its
+ground field, even if finite. Any extension needed for strict growth
+tests just the subspace in question, whose dimensions descend. We
+never need EGH for all ideals of the base-changed reduction.
 \end{proof}
 
 For example, $\EGH(3,4,5,20^{[r]})$ holds for every $r\ge1$ since
@@ -1479,7 +1497,8 @@ for $n\ge2$:
 \begin{proof}
 This family is stable under slicing, as regularity of the restricted
 powers implies regularity of the restricted bases. Reduce to $q=n$;
-the one-variable case is immediate. As in the equal-degree proof apply
+for $n=1$ one can take $Y_1=x_1$ and $g_1$ is a scalar multiple of
+$Y_1^d$. For $n\ge2$ apply
 Theorem~\ref{thm:B} to the span of the $g_i$. There are invertible linear
 coordinates $\lambda_i$ over $L$ such that
 \[
@@ -1604,213 +1623,104 @@ all surviving increments, so the first bound is exact as a box comparison.
 On the other hand, for $\bd=2^{[4]}$, $\bd'=3^{[4]}$, $t=1$, $u=2$,
 the required bound is $5$ and the two terms are $3$ and $7-4=3$.
 
-\section{Finite checks}\label{sec:checks}
-The accompanying \texttt{verify.py} uses exact arithmetic with assertions
-enabled. The sampled counts use CPython, source revision
-\texttt{3d8993a744} (May 3, 2021); the companion \texttt{README.md}
-records the exact Python release. The script prints the interpreter and
-seeds. None of the tests certifies generic division, a Chow or $K$-theory
-assertion, or a universal shadow inequality.
+\section{Scope of the verification}\label{sec:checks}
+The proofs above are independent of the accompanying computations.
 
-\paragraph{Cyclic products.}
-For $d=2,\ldots,6$ in characteristics $0,2,3,5,7$, the script computes
-the Gaussian row at $d$ and expands the two-block pencil on every state,
-regarding the slot labels as independent commuting indeterminates. For
-$d=3,4$ it also uses three blocks. Coefficients in the clock variable
-are reduced modulo the cyclotomic polynomial of its prime-to-characteristic
-order, then modulo the characteristic if positive. This checks $25$ rows
-and $35$ pencil identities, including the torus weights, wrap and rotation
-correction. A wrong clock and an omitted nontrivial correction serve as
-controls. For $(d,N,r)=(3,4,1),(3,2,2),(4,2,2),(4,3,1)$ it enumerates
-$3{,}030$ squarefree terms of total degree $Nr$ in all, comparing the
-survivors on the diagonal with the four independent-rotation orbits.
+\paragraph{Lean 4.}
+The formalization proves Theorems~\ref{thm:A} and~\ref{thm:B},
+the implication and the separated-section assertion of
+Theorem~\ref{thm:C}, Theorems~\ref{thm:rank} and~\ref{thm:actualpowers},
+the append implication of Corollary~\ref{cor:append} and, over an
+algebraically closed field, Corollary~\ref{cor:words}. It also proves
+\eqref{eq:padding}, the unsorted $(3,2)$ counterexample and the
+five-variable obstruction to a nonzero pencil of square zero.
+The last formal statement does not include homogeneity or regularity
+of the five equations.
 
-\paragraph{Incidence.}
-For binary cubics modulo $\langle x^3,y^3\rangle$ take retained factors
-$ax+by,cx+dy$. At a dual obstruction $(1,t)$ the two contractions are
-\[
-              A=ad+bc+tbd,\qquad B=ac+t(ad+bc).
-\]
-The leading monomials of $A$ and $cA-dB$ for weights $(3,0,2,0)$ on
-$(a,b,c,d)$ are $ad$ and $bc^2$, both with coefficient one. The script
-checks this coprime pair over $\ZZ$ on both charts, interchanging the
-coordinates for the second. It witnesses the codimension bound for this
-example, not the entire determinantal scheme.
+The formal proof of rank divisibility uses graded $G_0$ localization
+in affine and Rees coordinates. The kernel bundle and smoothness
+statements of Proposition~\ref{prop:chart}, the scheme-theoretic
+argument and the Chow-group calculation in Section~\ref{sec:rank}
+belong to the proof on paper. For Theorem~\ref{thm:C}(2) and
+Proposition~\ref{prop:bases}, the left statements follow by the
+opposite-ring construction. The single-section hypothesis in
+Theorem~\ref{thm:C}(1) is used in the formal layer lemma. The
+single-reduction and family variants of Corollary~\ref{cor:append}
+are not separate formal theorems.
 
-\paragraph{Scalar quotients.}
-For each of the following six pairs $(n,d)$ the script uses two systems
-over $\QQ,\FF_2,\FF_3,\FF_5,\FF_7$. The first consists of
-$x_i^{d-1}(x_i-x_{i+1})$ for $i<n$ and
-$x_n^d+x_n^{d-2}x_1(x_1-x_2)$. The second is cyclic, with forms
-\[
-      x_i^{d_i}-\lambda_i x_i^{d_i-2}x_{i+1}x_{i+2},\qquad
-      \lambda_i=1\ (i<n),\quad\lambda_n=2.
-\]
-Here $d_i=d$ in the table. All monomial multiples of the equations in
-each degree are put in echelon form, without assuming that box monomials
-are a basis. The script prints box dimensions and checks them against the
-computed quotient dimensions in every tested degree. Through the first
-zero these are
-\begin{center}
-\begin{tabular}{ccl}
-\toprule
-$n$ & $d$ & Hilbert function from degree zero \\
-\midrule
-3 & 3 & $1,3,6,7,6,3,1,0$ \\
-3 & 4 & $1,3,6,10,12,12,10,6,3,1,0$ \\
-4 & 3 & $1,4,10,16,19,16,10,4,1,0$ \\
-4 & 4 & $1,4,10,20,31,40,44,40,31,20,10,4,1,0$ \\
-5 & 3 & $1,5,15,30,45,51,45,30,15,5,1,0$ \\
-5 & 4 & $1,5,15,35,65,101,135,155,155,135,101,65,35,15,5,1,0$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-The same cycle is used for $(2,3,4,4)$ and $(2,3,3,4,4)$. In these
-$70$ systems the computed multiplication maps commute and the script
-checks $56{,}610$ nonempty flag prefixes. For both ternary cubic systems
-over $\FF_2$ it also checks every subspace in each nonzero layer by
-reduced row echelon enumeration: $69{,}796$ instances across systems and
-degrees. Three all-ones cycles retain a nonzero degree-seven piece, as
-expected for the nonregular controls.
+The formalization does not cover the illustrative examples or the finite
+computations.
 
-In increasing degree the script takes all nonempty prefixes of the
-nonpivot monomial basis in descending lex order, its reverse, and a
-mixed flag. For the latter, restart \texttt{Random} with seed $202612+p$
-once per system in characteristic $p$ (zero over $\QQ$). Shuffle the basis
-indices in each degree. To each pivot add a uniform sample without
-replacement of three later vectors (all if fewer remain), with independent
-coefficients chosen uniformly from $(-1,1,2)$ before field reduction.
-The prefixes of a flag are nested, not independent samples.
+\paragraph{Finite checks.}
+The accompanying \texttt{verify.py} tests the skew sums and cyclic
+pencils in degrees two through six, the diagonal orbit count in four
+small cases, and the contraction calculation for binary cubics.
+It also compares shadows in finite boxes and in sampled complete
+intersections over $\QQ,\FF_2,\FF_3,\FF_5,\FF_7$. Exhaustive subspace
+enumeration is confined to two ternary cubic systems over $\FF_2$.
 
-Further tests over the same five fields use $x_1^6$, the ternary cycles
-of degrees two and six, and $x_i^{d-1}(x_i-x_{i+1})$ for $i=1,2$ in
-four variables for $d=2$ and three variables for $d=6$. The partial
-systems are checked through degree $2d+1$, with the unbounded coordinates
-truncated beyond that degree. These $15$ full and $10$ partial systems
-give $8{,}385$ more flag prefixes. Separately the script tests $2{,}416$
-subsets of box layers and every proper segment length for five instances
-of \eqref{eq:critical}. The unsorted $(3,2)$ example in the introduction
-is a separate negative control.
-
-\paragraph{A noncommutative section.}
-In Hamilton's quaternion division algebra over $\QQ$ use
+For a one-sided test over the rational Hamilton quaternions take
 $Y=\mathrm i x_1+\mathrm j x_2+\mathrm k x_4$ and $Z=x_5$.
-The norm is a positive sum of squares on nonzero elements and
-$Y^2=-(x_1^2+x_2^2+x_4^2)$. The central equations are
-\[
-        x_1^2,\ x_2^3,\ x_3^3,\ (x_1^2+x_2^2+x_4^2)^2,\ x_5^4.
-\]
-In proposed coordinates $Y^aZ^b x_1^i x_2^j x_3^k$ times a right
-quaternion unit, the script checks the central equations and commutation
-of the variable maps on all $1{,}152$ rational basis columns. Scalar
-monomials and their four right translates generate with full rank, and
-the pencil action is checked on the scalar monomials. This tests the
-coordinate description independently by dimension.
+Then $Y^2=-(x_1^2+x_2^2+x_4^2)$, and with central equations
+$x_1^2,x_2^3,x_3^3,Y^4,Z^4$ the section has residual degrees
+$(2,3,3)$. The script checks both inclusions in \eqref{eq:incoming}.
+In residual degree two, 17 of the 22 nonzero proper layers tested attain
+the bound $u+1$ of \eqref{eq:critical}. These tests use exact arithmetic.
+They give no general rank or shadow comparison.
 
-In each nonempty layer of size $h$ in the scalar box, take the first
-$\max(1,\lfloor h/3\rfloor)$ scalar monomials in descending lex order.
-For a second space shuffle the entire layer and take as many successive
-differences, retaining the last monomial itself if it has no successor.
-Use a single \texttt{Random} stream seeded with $11235$ through increasing
-degrees. Take all four right translates of each generator. The script
-checks both inclusions of \eqref{eq:incoming} and the small and full
-shadow bounds, with $113$ leading layers and $1{,}244$ incoming rational
-basis rows. Of the $23$ layers in residual degree two for $(2,3,3)$,
-$22$ are nonzero proper subspaces and $17$ of these attain $u+1$.
-This example is not asserted to specialize the generic division algebra.
-
-\paragraph{Lean 4 formalization.}
-{\emergencystretch=3em\tolerance=1000
-An accompanying Lean~4 formalization (\texttt{EGHAllEqualDegLean}, $17$ files,
-$50{,}877$ lines, Lean~4.35.0 with pinned Mathlib
-\texttt{56a00585\allowbreak 5ea17e0b\allowbreak 0958f73e\allowbreak c801ae14\allowbreak 0b0a1679})
-formally proves Theorems~A,
-B, and~C, Theorem~\ref{thm:rank}, Theorem~\ref{thm:actualpowers},
-Corollary~\ref{cor:append}, Corollary~\ref{cor:words} (over an algebraically
-closed field), the degree-padding bound~\eqref{eq:padding}, the unsorted
-$(3,2)$ counterexample, the five-variable quadratic-nilpotence obstruction
-statement (without formally bundling the regularity proof for the five
-defining forms), and all supporting combinatorial, duality, slicing,
-layer-transfer, and skew-sum lemmas. In contrast to the geometric exposition
-of Section~\ref{sec:rank}, the formalization proves the exact same
-rank-divisibility theorem self-containedly via graded $G_0$ localization on
-affine/Rees coordinates, without formalizing Quillen--Weibel $G_0$ on
-general schemes, Fulton's rational Chow groups, or scheme-theoretic
-smoothness of $\cX^\circ$. Likewise, the weaker per-sequence variants noted
-in remarks to Theorem~C(1) and Corollary~\ref{cor:append} are represented
-internally (\texttt{lem\_layer}) or omitted as separate specification locks,
-the left-sided cases of Theorem~C(2) and Proposition~\ref{prop:bases} follow
-via the formalized opposite-ring equivalence rather than separate wrapper
-theorems, and expository examples and finite \texttt{verify.py} checks are
-not formalized. All $77$ audited declarations (including $26$ \texttt{rfl}
-vocabulary locks, the unfolded raw-Mathlib statement of equal-degree EGH,
-and $17$ exact headline type-locks in \texttt{SpecGate.lean}) contain zero
-\texttt{sorry}, zero \texttt{admit}, zero custom axioms, and zero
-\texttt{native\_decide}, depend solely on the standard axioms
-\texttt{[propext, Classical.choice, Quot.sound]}, and pass four independent
-kernel checks: \texttt{lake --wfail build},
-\texttt{leanchecker --from-export},
-\texttt{leanchecker-paranoid --from-export}, and Rust \texttt{nanoda\_bin}
-(``Checked 50555 declarations with no errors'').\par}
-
-\clearpage
-
-\paragraph{Author contributions and use of AI.} Peiwei Wu and Qian Peng conceived the project, designed the research strategy, and supervised the verification and manuscript preparation. Large language models (Antigravity) were used as research assistants for proof exploration, computational verification scripts, and LaTeX drafting; all mathematical arguments and final claims were reviewed and verified by the authors.
+\paragraph{Author contributions and use of AI.} Peiwei Wu and Qian Peng conceived the project, designed the research strategy, and supervised the verification and manuscript preparation. Large language models (Antigravity) were used as research assistants for proof exploration, computational verification scripts, Lean 4 formalization, and LaTeX drafting; all mathematical arguments and final claims were reviewed and verified by the authors.
 
 \begin{thebibliography}{CDSS}
-\small\raggedright
+\footnotesize\raggedright
 \setlength{\itemsep}{3pt}
 \bibitem[Ab]{Ab}
 A. Abedelfatah, \emph{Quadratic ideals in six variables and the
-Eisenbud--Green--Harris conjecture}, preprint, arXiv:2607.20035,
+Eisenbud--Green--Harris conjecture}, preprint, \href{https://arxiv.org/abs/2607.20035}{arXiv:2607.20035},
 July 22, 2026.
 
 \bibitem[CDS]{CDS}
 G. Caviglia and A. De Stefani, \emph{The Eisenbud--Green--Harris conjecture
 for fast-growing degree sequences}, Ann. Sc. Norm. Super. Pisa Cl. Sci.
 (5) \textbf{25} (2024), no.~3, 1753--1762,
-doi:\texttt{10.2422/2036-2145.202203\_025}.
-Numbering follows arXiv:2007.15467, November 18, 2020.
+\href{https://doi.org/10.2422/2036-2145.202203_025}{doi:\texttt{10.2422/2036-2145.202203\_025}}.
+Numbering follows \href{https://arxiv.org/abs/2007.15467}{arXiv:2007.15467}, November 18, 2020.
 
 \bibitem[CDSS]{CDSS}
 G. Caviglia, A. De Stefani and E. Sbarra, \emph{The Eisenbud--Green--Harris
 conjecture}, in \emph{Commutative Algebra}, Springer, Cham, 2021,
-159--187, doi:\texttt{10.1007/978-3-030-89694-2\_5}.
-Numbering follows arXiv:2106.14759, January 17, 2022.
+159--187, \href{https://doi.org/10.1007/978-3-030-89694-2_5}{doi:\texttt{10.1007/978-3-030-89694-2\_5}}.
+Numbering follows \href{https://arxiv.org/abs/2106.14759}{arXiv:2106.14759}, January 17, 2022.
 
 \bibitem[CL]{CL}
 G. F. Clements and B. Lindstr\"om, \emph{A generalization of a combinatorial
-theorem of Macaulay}, J. Combinatorial Theory \textbf{7} (1969), 230--238.
+theorem of Macaulay}, J. Combinatorial Theory \textbf{7} (1969),
+no.~3, \href{https://doi.org/10.1016/S0021-9800(69)80016-5}{230--238}.
 
 \bibitem[CM]{CM}
 G. Caviglia and D. Maclagan, \emph{Some cases of the Eisenbud--Green--Harris
-conjecture}, Math. Res. Lett. \textbf{15} (2008), 427--433.
-Numbering follows arXiv:math/0611488, November 16, 2006.
-
-\bibitem[Chi5]{ChiEarly}
-B. Chi, \emph{Homological Transfer and the Eisenbud--Green--Harris
-Conjecture in Arbitrary Characteristic}, preprint, December 5, 2026,
-doi:\texttt{10.5281/zenodo.24874825}.
+conjecture}, Math. Res. Lett. \textbf{15} (2008), no.~3,
+\href{https://doi.org/10.4310/MRL.2008.v15.n3.a3}{427--433}.
+Numbering follows \href{https://arxiv.org/abs/math/0611488}{arXiv:math/0611488}, November 16, 2006.
 
 \bibitem[Chi]{Chi}
 B. Chi, \emph{The Eisenbud--Green--Harris and Lex-Plus-Powers conjectures
 in arbitrary characteristic}, preliminary working note, December 13, 2026,
-doi:\texttt{10.5281/zenodo.25142464}.
+\href{https://doi.org/10.5281/zenodo.25142464}{doi:10.5281/zenodo.25142464}.
 
 \bibitem[DC]{DC}
-\href{https://ror.org/05wx9n238}{Corporate author: ROR \texttt{05wx9n238}},
-\emph{Commuting Division-Coefficient Forms and the Artinian
-Eisenbud--Green--Harris Conjecture}, preprint, September 23, 2026.
-Math Release, item~200, Git revision
-\texttt{adc7f1241b42e322a6451854ab7e4b4c146bf78a}.
+OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Commuting-Division-Coefficient-Forms-and-the-Artinian-Eisenbud-Green-Harris-Conjecture-September-23-2026/paper.pdf}{\emph{Commuting Division-Coefficient Forms and the Artinian
+Eisenbud--Green--Harris Conjecture}}, preprint, September 23, 2026.
 
 \bibitem[EGH93]{EGH93}
 D. Eisenbud, M. Green and J. Harris, \emph{Higher Castelnuovo theory},
-Ast\'erisque \textbf{218} (1993), 187--202.
+Ast\'erisque \textbf{218} (1993),
+\href{https://www.numdam.org/item/AST_1993__218__187_0/}{187--202}.
 
 \bibitem[EGH96]{EGH96}
 D. Eisenbud, M. Green and J. Harris, \emph{Cayley--Bacharach theorems and
-conjectures}, Bull. Amer. Math. Soc. (N.S.) \textbf{33} (1996), 295--324.
+conjectures}, Bull. Amer. Math. Soc. (N.S.) \textbf{33} (1996), no.~3,
+\href{https://doi.org/10.1090/S0273-0979-96-00666-0}{295--324}.
 
 \bibitem[Fu]{Fulton}
 W. Fulton, \emph{Intersection Theory}, second edition, Ergebnisse der
@@ -1818,17 +1728,18 @@ Mathematik und ihrer Grenzgebiete (3), vol.~2, Springer, 1998.
 
 \bibitem[GH]{GH}
 S. G\"unt\"urk\"un and M. Hochster, \emph{The Eisenbud--Green--Harris conjecture
-for defect two quadratic ideals}, Math. Res. Lett. \textbf{27} (2020), 1341--1365.
+for defect two quadratic ideals}, Math. Res. Lett. \textbf{27} (2020), no.~5,
+\href{https://doi.org/10.4310/MRL.2020.v27.n5.a4}{1341--1365}.
 
 \bibitem[LPP]{LPP}
-\href{https://ror.org/05wx9n238}{Corporate author: ROR \texttt{05wx9n238}},
-\emph{The Artinian Lex-Plus-Powers Betti Theorem}, preprint,
-September 23, 2026. Math Release, item~200, Git revision
-\texttt{adc7f1241b42e322a6451854ab7e4b4c146bf78a}.
+OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-Artinian-Lex-Plus-Powers-Betti-Theorem-September-23-2026/paper.pdf}{\emph{The Artinian Lex-Plus-Powers Betti Theorem}}, preprint,
+September 23, 2026.
 
 \bibitem[MP]{MP}
 J. Mermin and I. Peeva, \emph{Hilbert functions and lex ideals},
-J. Algebra \textbf{313} (2007), 642--656.
+J. Algebra \textbf{313} (2007), no.~2,
+\href{https://doi.org/10.1016/j.jalgebra.2007.03.036}{642--656}.
 
 \bibitem[Qu]{Quillen}
 D. Quillen, \emph{Higher algebraic $K$-theory I}, in \emph{Algebraic
@@ -1838,6 +1749,6 @@ Springer, 1973, 85--147.
 \bibitem[We]{Weibel}
 C. A. Weibel, \emph{The $K$-book: An Introduction to Algebraic $K$-theory},
 Graduate Studies in Mathematics \textbf{145}, American Mathematical Society,
-2013.
+2013. \href{https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.V.pdf}{Chapter~V}.
 \end{thebibliography}
 \end{document}

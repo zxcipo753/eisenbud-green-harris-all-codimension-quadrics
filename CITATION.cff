@@ -1,45 +1,25 @@
-cff-version: 1.2.0
-message: "Please cite the accompanying preprint using the preferred citation below."
-type: software
+cff-version: "1.2.0"
+message: "If you use or cite this work, please use the metadata below."
+type: article
 title: "The Eisenbud–Green–Harris conjecture for equal degrees in arbitrary characteristic"
-version: "2.2.0"
-date-released: "2026-12-19"
-identifiers:
-  - type: doi
-    value: "10.5281/zenodo.25393457"
-    description: "Zenodo concept DOI for all versions of the preprint and accompanying files."
 authors:
-  - family-names: Wu
-    given-names: Peiwei
+  - family-names: "Wu"
+    given-names: "Peiwei"
     orcid: "https://orcid.org/0009-0008-3096-1669"
-  - family-names: Peng
-    given-names: Qian
-    email: qianpeng@student.unimelb.edu.au
+  - family-names: "Peng"
+    given-names: "Qian"
     orcid: "https://orcid.org/0009-0009-2486-2485"
-contact:
-  - family-names: Peng
-    given-names: Qian
-    email: qianpeng@student.unimelb.edu.au
+    email: "qianpeng@student.unimelb.edu.au"
+version: "2.3.0"
+doi: "10.5281/zenodo.25625325"
+date-released: "2026-12-19"
+license: "CC-BY-4.0"
+repository-code: "https://github.com/zxcipo753/eisenbud-green-harris-all-codimension-quadrics"
 keywords:
-  - Eisenbud–Green–Harris conjecture
-  - Hilbert functions
-  - complete intersections
-  - lex-plus-powers ideals
-  - division rings
-  - cyclic pencils
-  - algebraic K-theory
-preferred-citation:
-  type: unpublished
-  title: "The Eisenbud–Green–Harris conjecture for equal degrees in arbitrary characteristic"
-  authors:
-    - family-names: Wu
-      given-names: Peiwei
-      orcid: "https://orcid.org/0009-0008-3096-1669"
-    - family-names: Peng
-      given-names: Qian
-      email: qianpeng@student.unimelb.edu.au
-      orcid: "https://orcid.org/0009-0009-2486-2485"
-  year: 2026
-  date-released: "2026-12-19"
-  version: "2.2.0"
-  notes: "Preprint. Concept DOI (all versions): 10.5281/zenodo.25393457. Previous version (2.1.0) only: 10.5281/zenodo.25395912."
+  - "Eisenbud-Green-Harris conjecture"
+  - "complete intersections"
+  - "lex-plus-powers"
+  - "Hilbert functions"
+  - "division rings"
+  - "cyclic pencils"
+  - "K-theory"

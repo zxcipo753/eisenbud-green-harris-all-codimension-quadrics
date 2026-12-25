@@ -1,7 +1,8 @@
 # The Eisenbud–Green–Harris conjecture for equal degrees in arbitrary characteristic
 
-**Peiwei Wu and Qian Peng** · Preprint · **Version 2.2.0** · December 19, 2026  
-Corresponding author: Qian Peng (qianpeng@student.unimelb.edu.au)
+**Peiwei Wu and Qian Peng** · First posted December 19, 2026
+
+Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 [Read the manuscript](main.pdf) · [LaTeX source](main.tex) · [Exact checks](verify.py) · [Lean 4 formalization](EGHAllEqualDegLean_4K.tar.gz)
 
@@ -37,7 +38,7 @@ $Y_j^{p_j}\in L[x]_{p_j}$ for arbitrary integers $p_j\ge 1$. The $g_i$
 and these powers must together be a regular sequence in $L[x]$. Both $m$
 and $\ell$ may be zero. The inequality holds for all graded pieces and all
 right $D$-subspaces of $P/(\sum_i g_iP+\sum_jY_jP)$, and dually on the
-left, when the ordered list is **separated**:
+left, under the following separation condition.
 
 $$
 e_j \ge \sum_{i<j}(e_i-1) \quad\text{for every }j.
@@ -46,17 +47,15 @@ $$
 Consequently any such prefix with $2\le e_i\le d$ may be followed by any
 positive number of copies of $d$. For example, $(3,4,5,20,20)$ attains equality
 at the third prefix entry. **General mixed degree sequences remain open in
-this approach.** The paper does not claim unrestricted EGH or a Betti-number
-comparison.
+this approach.**
 
 ## Relation to earlier work
 
 The September 23, 2026 companion preprints [DC] and [LPP] in Math Release
-no. 200 claim characteristic-zero EGH and the graded Betti comparison;
+no. 200 claim characteristic-zero EGH and the ambient graded Betti comparison.
 [LPP] uses the construction of [DC]. B. Chi announced arbitrary-characteristic
-EGH on December 5 (`10.5281/zenodo.24874825`). Theorem A of Chi's preliminary
-note of December 13 (`10.5281/zenodo.25142464`) claims all the scalar
-conclusions here and more.
+EGH on December 5, 2026. Theorem A of [Chi's December 13 note](https://doi.org/10.5281/zenodo.25142464) states the scalar Hilbert-function result and the ambient Betti bound
+for cyclic quotients in arbitrary degrees; this paper does not treat Betti comparisons.
 
 Section 1 explains why **if Chi's Proposition 2.2 holds**, its relative
 division condition permits iterating the root construction, and independent
@@ -76,18 +75,18 @@ is being inferred from a scalar EGH assertion. The scalar append result
 | 6 | Power replacement and the equal-degree proof, independent of Theorem C |
 | 7–9 | Largest-block transfer, left/right duality, strict growth, and the equality case |
 | 10–11 | Further regular extensions, powers of forms, and the remaining mixed-degree interval |
-| 12 | Inputs, scope, and counts of the exact checks |
+| 12 | Scope of the formalization and finite checks |
 
 ## Reproduce
 
-Run from the directory containing `main.tex` and `verify.py`:
+The following commands build the manuscript and run the scalar and pencil checks.
 
 ```sh
 tectonic main.tex
 python3 verify.py
 ```
 
-Tectonic produces `main.pdf`; the bibliography is in the source. A first
+Tectonic produces `main.pdf`. The bibliography is in the source. A first
 build may require access to the TeX bundle. The verifier uses Python 3.8 or
 later, only the standard library, and no network access. Run with assertions
 enabled (no `-O` or `PYTHONOPTIMIZE`). All arithmetic is exact.
@@ -100,8 +99,9 @@ degree it checks all prefixes in lex and reverse order and in a shuffled
 triangular flag. Each mixed pivot receives up to three sampled later basis
 vectors without replacement, with coefficients drawn from `(-1, 1, 2)`.
 The quaternion check uses one `Random(11235)` stream across degrees, testing
-both an initial segment and adjacent differences in a shuffled list. Section
-12 gives the sizes and endpoint convention.
+both an initial segment and adjacent differences in a shuffled list. The scalar flags include every nonempty prefix. Each of the two
+quaternion inputs uses $\max(1,\lfloor H_t/3\rfloor)$ columns of a layer
+of size $H_t$.
 
 | Check | Expected coverage |
 | --- | --- |
@@ -112,47 +112,42 @@ both an initial segment and adjacent differences in a shuffled list. Section
 | Cubic, quartic, and mixed quotients | 70 systems, 56,610 flag prefixes, 69,796 exhaustive binary subspace instances, 3 nonregular controls |
 | Further full and partial quotients | 15 full and 10 partial systems, 8,385 flag prefixes, including degree 6 |
 
-The scalar tests use the rationals and the prime fields of orders 2, 3, 5,
-and 7. Exhaustive subspace enumeration covers the two ternary cubic systems
-over the field of order two, not all systems. A successful run exits with
-status 0 and ends with `PASS: finite checks only; no generic division or EGH certification.`
-These calculations do not prove the geometric lift, generic division, or the
-universal theorems.
+The cyclic tests use $d=2,\ldots,6$, two blocks in all cases and three
+for $d=3,4$. They reduce the clock polynomial at the prime-to-characteristic
+order. The diagonal tests use $(d,N,r)=(3,4,1),(3,2,2),(4,2,2),(4,3,1)$.
+The binary cubic calculation gives the leading monomials $ad,bc^2$
+in both charts.
+
+The scalar tests use the rationals and prime fields of orders 2, 3, 5
+and 7. For $n=3,4,5$ and $d=3,4$ the two families in the function
+`equations` are `feedback` and `cycle`. The mixed cycles use $(2,3,4,4)$
+and $(2,3,3,4,4)$. The script forms the degree pieces from all multiples
+of the equations, checks dimensions and commuting products, and computes
+shadows in the quotient. Only the two ternary cubic systems over the
+two-element field have exhaustive subspace tests. Extra-variable tests
+go through degree $2d+1$. The full systems go through the first zero.
+The finite checks do not establish the general theorems.
 
 ## Lean 4 formalization
 
-The archive `EGHAllEqualDegLean_4K.tar.gz` (17 `.lean` files, 50,877 lines,
-Lean `4.35.0`, Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`) formally
-proves Theorems A, B, and C, Theorem `thm:rank`, Theorem `thm:actualpowers`,
-Corollary `cor:append`, Corollary `cor:words` (over an algebraically closed
-field), the degree-padding bound, the unsorted `(3,2)` counterexample, the
-five-variable quadratic-nilpotence obstruction statement (without formally
-bundling the regularity proof for the five defining forms), and all supporting
-combinatorial, duality, slicing, layer-transfer, and skew-sum lemmas. The
-rank-divisibility theorem is proved self-containedly via graded `G_0`
-localization on affine/Rees coordinates rather than Quillen–Weibel `G_0` on
-general schemes, Fulton's rational Chow groups, or scheme-theoretic smoothness
-of `X^∘`. Weaker per-sequence remark variants are represented internally
-(`lem_layer`) or omitted as separate specification locks; left-sided cases of
-Theorem C(2) and `prop:bases` follow via the formalized opposite-ring
-equivalence; expository examples and finite `verify.py` checks are not
-formalized. All 77 audited declarations (including 26 `rfl` vocabulary locks,
-the unfolded raw-Mathlib statement of equal-degree EGH, and 17 exact headline
-type-locks in `SpecGate.lean`) contain zero `sorry`, zero `admit`, zero custom
-axioms, and zero `native_decide`, depend solely on
-`[propext, Classical.choice, Quot.sound]`, and pass four independent kernels:
-`lake --wfail build`, `leanchecker --from-export`,
-`leanchecker-paranoid --from-export`, and Rust `nanoda_bin`
-(`Checked 50555 declarations with no errors`).
+The accompanying archive uses Lean 4.35.0 and Mathlib
+`56a005855ea17e0b0958f73ec801ae140b0a1679`. It proves Theorems A–C,
+4.1 and 10.2, the global implication in Corollary 10.1, the short-word
+assertion of Corollary 5.2 over an algebraically closed field and
+the padding inequality (11.1). It also proves the unsorted example
+and the nonexistence of a nonzero square-zero pencil in the five-variable
+example. The regularity and homogeneity of those five equations are
+checked in the manuscript.
 
-## Citation
+The formal argument for Theorem 4.1 uses graded $G_0$ localization in
+affine and Rees coordinates. Section 4 gives the geometric argument
+using Chow groups. The passage to the left module uses the opposite
+division ring. The per-section hypothesis in Theorem C(1) occurs in
+`lem_layer`. The restricted hypotheses in the remarks accompanying
+Corollary 10.1 are outside the exported global implication.
 
-Peiwei Wu and Qian Peng. *The Eisenbud–Green–Harris conjecture for equal
-degrees in arbitrary characteristic*. Preprint, version 2.2.0, December 19, 2026.
-See `CITATION.cff` for the preferred citation and `.zenodo.json` for the
-deposit metadata.
-
-- Concept DOI (all versions): `10.5281/zenodo.25393457`.
-- Previous version (2.1.0) only: `10.5281/zenodo.25395912`.
-
-Neither DOI is specific to version 2.2.0. No new version DOI is assigned here.
+The archive covers all main theorems (Theorems A–C, 4.1, and 10.2,
+Corollaries 5.2 and 10.1, (11.1), and both counterexamples); it does not
+formalize the illustrative examples or finite computations. Its verification
+manifest records the toolchain, source checksums, declarations selected
+for audit and previous kernel checks.
